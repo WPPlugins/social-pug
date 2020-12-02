@@ -26,8 +26,8 @@
  * Register the Inline Content hooks.
  */
 function dpsp_register_inline_content() {
-	\Mediavine\Grow\Frontend_Content::get_instance();
 	add_filter( 'dpsp_get_tools', 'dpsp_tool_share_inline_content', 15 );
 	add_action( 'admin_menu', 'dpsp_register_content_subpage', 30 );
 	add_action( 'admin_init', 'dpsp_content_register_settings' );
+	\Mediavine\Grow\Frontend_Content::get_instance();
 }

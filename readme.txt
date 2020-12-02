@@ -106,7 +106,11 @@ You can place both the inline social share buttons and the floating sidebar soci
 == Changelog ==
 [Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
 
-= 1.8.0 =
+= 1.18.1
+* FIX: Issues were some tools would not be active after upgrading.
+* FIX: Prevent unnecessary calls to `wp_remote_get()` that were causing timeouts and high CPU spikes
+
+= 1.18.0 =
 * FEATURE: Recommended PHP and WordPress versions have been updated to PHP 7.4 and WordPress 5.2
 * FEATURE: Add button styles and custom colors to share buttons
 * FEATURE: Rewrite button markup to be more accessible

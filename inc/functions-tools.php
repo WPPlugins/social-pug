@@ -49,11 +49,15 @@ function dpsp_get_tools( $type = 'all', $only_slugs = false ) {
  *
  */
 function dpsp_get_active_tools() {
-
 	$active_tools = Mediavine\Grow\Settings::get_setting( 'dpsp_active_tools', [] );
-
+	// Get legacy active tools
+	$tools = dpsp_get_tools();
+	foreach( $tools as $tool_slug => $tool ) {
+		if ( dpsp_is_legacy_tool_active( $tool_slug, $tool ) ) {
+			$active_tools[] = $tool_slug;
+		}
+	}
 	return $active_tools;
-
 }
 
 
@@ -66,34 +70,32 @@ function dpsp_get_active_tools() {
  *
  */
 function dpsp_is_tool_active( $tool_slug ) {
-
-	$tools = dpsp_get_tools();
-
-	// Handle if there is no particular activation setting for the tool
-	if ( empty( $tools[ $tool_slug ]['activation_setting'] ) ) {
-
-		$active_tools = dpsp_get_active_tools();
-
-		if ( in_array( $tool_slug, $active_tools ) ) {
-			return true;
-		} else {
-			return false;
-		}
+	$active_tools = dpsp_get_active_tools();
+	if ( in_array( $tool_slug, $active_tools ) ) {
+		return true;
+	} else {
+		return false;
 	}
+}
 
-	$setting = $tools[ $tool_slug ]['activation_setting'];
-
+/**
+ * Checks to see if the legacy (non-db check) tool setting is active or not
+ *
+ * @param string $tool_slug
+ *
+ * @return bool
+ *
+ */
+function dpsp_is_legacy_tool_active( $tool_slug, $tool ) {
+	$setting = $tool['activation_setting'];
 	$option_name = explode( '[', $setting );
 	$option_name = $option_name[0];
-
 	$settings = Mediavine\Grow\Settings::get_setting( $option_name );
-
 	if ( isset( $settings[ str_replace( [ $option_name, '[', ']' ], '', $setting ) ] ) ) {
 		return true;
 	} else {
 		return false;
 	}
-
 }
 
 

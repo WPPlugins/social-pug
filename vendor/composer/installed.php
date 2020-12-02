@@ -6,7 +6,7 @@
     'aliases' => 
     array (
     ),
-    'reference' => '74ab8b16b39288511880211bf663a7768bb92696',
+    'reference' => '78e951e82af7239a6a919831aea6943a59d00a2b',
     'name' => 'mediavine/mediavine-grow-pro',
   ),
   'versions' => 
@@ -18,7 +18,7 @@
       'aliases' => 
       array (
       ),
-      'reference' => '74ab8b16b39288511880211bf663a7768bb92696',
+      'reference' => '78e951e82af7239a6a919831aea6943a59d00a2b',
     ),
   ),
 );

@@ -3,7 +3,7 @@
  * Plugin Name: Grow Social by Mediavine
  * Plugin URI: https://marketplace.mediavine.com/grow-social-pro/
  * Description: Add beautiful social sharing buttons to your posts, pages and custom post types.
- * Version: 1.18.0
+ * Version: 1.18.1
  * Author: Mediavine
  * Text Domain: social-pug
  * Author URI: https://marketplace.mediavine.com/

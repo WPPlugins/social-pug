@@ -403,20 +403,25 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 			}
 
 			if ( empty( $access_token ) ) {
-				$url = 'https://graph.facebook.com/?id=' . $page_url;
+				$remote_url = 'https://graph.facebook.com/?id=' . $page_url;
 			} else {
-				$url = 'https://graph.facebook.com/v2.12/?id=' . $page_url . '&access_token=' . $access_token . '&fields=engagement';
+				$remote_url = 'https://graph.facebook.com/v2.12/?id=' . $page_url . '&access_token=' . $access_token . '&fields=engagement';
 			}
 			break;
 
 		default:
 			if ( function_exists( 'dpsp_get_pro_url_network_share_count' ) ) {
-				$url = dpsp_get_pro_url_network_share_count( $network_slug, $page_url, $settings );
+				$remote_url = dpsp_get_pro_url_network_share_count( $network_slug, $page_url, $settings );
 			}
 	}
 
+	// If we have no remote URL, then return false early
+	if ( empty( $remote_url ) ) {
+		return false;
+	}
+
 	// Get response from the api call
-	$response = wp_remote_get( $url, $args );
+	$response = wp_remote_get( $remote_url, $args );
 
 	// Continue only if response code is 200
 	if ( wp_remote_retrieve_response_code( $response ) == 200 ) {

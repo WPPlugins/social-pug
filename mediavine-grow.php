@@ -3,7 +3,7 @@
 class Social_Pug {
 
 	/** @var string|null Build tool sets this. */
-	const VERSION = '1.18.0';
+	const VERSION = '1.18.1';
 
 	/** @var string|null Version number for this release. */
 	public static $VERSION;
