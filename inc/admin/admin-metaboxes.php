@@ -21,8 +21,10 @@ function dpsp_meta_boxes() {
 	}
 
 	foreach ( $screens as $screen ) {
-		// Share option meta-box
-		add_meta_box( 'dpsp_share_options', __( 'Grow: Share Options', 'social-pug' ), 'dpsp_share_options_output', $screen, 'normal', 'core' );
+		// Share option meta-box (Pro only)
+		if ( ! Social_Pug::is_free() ) {
+			add_meta_box( 'dpsp_share_options', __( 'Grow: Share Options', 'social-pug' ), 'dpsp_share_options_output', $screen, 'normal', 'core' );
+		}
 
 		// Share statistics meta-box
 		add_meta_box( 'dpsp_share_statistics', __( 'Grow: Share Statistics', 'social-pug' ), 'dpsp_share_statistics_output', $screen, 'normal', 'core' );

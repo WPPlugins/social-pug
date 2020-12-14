@@ -61,7 +61,7 @@ class Toolkit {
 		$valid_tools = array_filter( $tools, 'self::validate' );
 
 		// Create an associative array by pulling slugs off of each tool;
-		$keyed_tools = array_combine( array_column( $valid_tools, 'slug' ), $valid_tools );
+		$keyed_tools = array_combine( wp_list_pluck( $valid_tools, 'slug' ), $valid_tools );
 
 		// Merge tools into new tools
 		$this->tools = array_merge( $this->tools, $keyed_tools );

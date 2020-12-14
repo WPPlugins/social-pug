@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-12-02T20:16:02+00:00\n"
+"POT-Creation-Date: 2020-12-09T20:37:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: social-pug\n"
@@ -34,178 +34,178 @@ msgstr ""
 msgid "https://marketplace.mediavine.com/"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:25
+#: inc/admin/admin-metaboxes.php:26
 msgid "Grow: Share Options"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:28
+#: inc/admin/admin-metaboxes.php:30
 msgid "Grow: Share Statistics"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:32
+#: inc/admin/admin-metaboxes.php:34
 msgid "Grow: Debug Log"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:69
+#: inc/admin/admin-metaboxes.php:71
 msgid "Social Media Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:70
+#: inc/admin/admin-metaboxes.php:72
 msgid "Add an image that will populate the \"og:image\" Open Graph meta tag. For maximum exposure on Facebook, Google+ or LinkedIn we recommend an image size of 1200px X 630px."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:95
-#: inc/admin/admin-metaboxes.php:163
+#: inc/admin/admin-metaboxes.php:97
+#: inc/admin/admin-metaboxes.php:165
 #: inc/functions-admin.php:289
 msgid "Select Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:96
-#: inc/admin/admin-metaboxes.php:164
+#: inc/admin/admin-metaboxes.php:98
+#: inc/admin/admin-metaboxes.php:166
 #: inc/functions-admin.php:290
 msgid "Remove Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:111
+#: inc/admin/admin-metaboxes.php:113
 msgid "Social Media Title"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:111
-#: inc/admin/admin-metaboxes.php:124
-#: inc/admin/admin-metaboxes.php:179
-#: inc/admin/admin-metaboxes.php:191
-#: inc/admin/admin-metaboxes.php:209
+#: inc/admin/admin-metaboxes.php:113
+#: inc/admin/admin-metaboxes.php:126
+#: inc/admin/admin-metaboxes.php:181
+#: inc/admin/admin-metaboxes.php:193
+#: inc/admin/admin-metaboxes.php:211
 msgid "Characters Remaining"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:112
+#: inc/admin/admin-metaboxes.php:114
 msgid "Add a title that will populate the \"og:title\" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn. The title of the post will be used if this field is empty."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:114
+#: inc/admin/admin-metaboxes.php:116
 msgid "Write a social media title..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:124
+#: inc/admin/admin-metaboxes.php:126
 msgid "Social Media Description"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:125
+#: inc/admin/admin-metaboxes.php:127
 msgid "Add a description that will populate the \"og:description\" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:127
+#: inc/admin/admin-metaboxes.php:129
 msgid "Write a social media description..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:137
+#: inc/admin/admin-metaboxes.php:139
 msgid "Pinterest Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:138
+#: inc/admin/admin-metaboxes.php:140
 msgid "Add an image that will be used when this post is shared on Pinterest. For maximum exposure we recommend using an image that has a 2:3 aspect ratio, for example 800px X 1200px."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:179
+#: inc/admin/admin-metaboxes.php:181
 msgid "Pinterest Title"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:180
+#: inc/admin/admin-metaboxes.php:182
 msgid "Write a custom Pinterest title..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:181
+#: inc/admin/admin-metaboxes.php:183
 msgid "Please note: Pinterest does not yet support pin titles. Pinterest is still in the process of releasing this feature. We've added the field in advance, to make sure you're ready for when the feature rolls out."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:191
+#: inc/admin/admin-metaboxes.php:193
 msgid "Pinterest Description"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:192
+#: inc/admin/admin-metaboxes.php:194
 msgid "Add a customized message that will be used when this post is shared on Pinterest."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:194
+#: inc/admin/admin-metaboxes.php:196
 msgid "Write a custom Pinterest description..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:209
+#: inc/admin/admin-metaboxes.php:211
 msgid "Custom Tweet"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:210
+#: inc/admin/admin-metaboxes.php:212
 msgid "Add a customized tweet that will be used when this post is shared on Twitter."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:212
+#: inc/admin/admin-metaboxes.php:214
 msgid "Write a custom tweet..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:213
+#: inc/admin/admin-metaboxes.php:215
 msgid "Maximum characters is based off of the Twitter maximum, the post permalink, and whether your Twitter username is included in the tweet."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:228
+#: inc/admin/admin-metaboxes.php:230
 msgid "Pinterest Hidden Images"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:248
+#: inc/admin/admin-metaboxes.php:250
 msgid "Remove image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:260
+#: inc/admin/admin-metaboxes.php:262
 msgid "Add images"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:272
+#: inc/admin/admin-metaboxes.php:274
 msgid "Display Options"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:274
+#: inc/admin/admin-metaboxes.php:276
 msgid "Hide buttons for the"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:277
+#: inc/admin/admin-metaboxes.php:279
 msgid "Show buttons for the"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:302
+#: inc/admin/admin-metaboxes.php:304
 msgid "Network"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:303
+#: inc/admin/admin-metaboxes.php:305
 #: inc/functions-admin.php:473
 msgid "Shares"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:335
+#: inc/admin/admin-metaboxes.php:337
 msgid "Total shares"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:341
+#: inc/admin/admin-metaboxes.php:343
 msgid "Refresh shares"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:361
+#: inc/admin/admin-metaboxes.php:363
 #: inc/tools/misc-social-shares-recovery/views/view-submenu-page-settings-general-tab-social-shares-recovery.php:5
 msgid "Social Shares Recovery"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:361
+#: inc/admin/admin-metaboxes.php:363
 msgid "If you have modified the permalink for this particular post, add the previous URL variations for the post, so that Grow can recover the social shares for each individual URL."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:365
+#: inc/admin/admin-metaboxes.php:367
 msgid "If you have ever modified the permalink for this particular post and want to recover lost shares for any previous links this post had, add the old links by pressing the Add Link button."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:377
-#: inc/admin/admin-metaboxes.php:393
+#: inc/admin/admin-metaboxes.php:379
+#: inc/admin/admin-metaboxes.php:395
 msgid "Remove"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:384
+#: inc/admin/admin-metaboxes.php:386
 msgid "Add Link"
 msgstr ""
 

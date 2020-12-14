@@ -2,7 +2,7 @@
 Contributors: Mediavine, iova.mihai
 Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
 Requires at least: 3.1
-Tested up to: 5.5.3
+Tested up to: 5.6.0
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -105,6 +105,12 @@ You can place both the inline social share buttons and the floating sidebar soci
 
 == Changelog ==
 [Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
+
+= 1.18.2
+* FIX: Fixes issue where Pinterest shares were not being calculated
+* FIX: Grow Social now checks if Facebook access token is invalid when used and marks it as expired
+* FIX: Prevents PHP notices on unique server configurations
+* FIX: Remove unneeded settings meta blocks
 
 = 1.18.1
 * FIX: Issues were some tools would not be active after upgrading.

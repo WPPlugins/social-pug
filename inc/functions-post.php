@@ -594,7 +594,4 @@ function dpsp_get_post_permalink( $post = 0, $permalink = '', $leavename = false
  */
 function dpsp_register_functions_post() {
 	add_action( 'wp', 'dpsp_cache_post_object' );
-	add_filter( 'dpsp_get_post_title', 'dpsp_add_custom_post_title', 10, 2 );
-	add_filter( 'dpsp_get_post_description', 'dpsp_add_custom_post_description', 10, 2 );
-	add_filter( 'dpsp_get_post_image_data', 'dpsp_add_custom_post_image_data', 10, 3 );
 }

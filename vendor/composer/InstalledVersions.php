@@ -1,5 +1,15 @@
 <?php
 
+
+
+
+
+
+
+
+
+
+
 namespace Composer;
 
 use Composer\Semver\VersionParser;
@@ -19,7 +29,7 @@ private static $installed = array (
     'aliases' => 
     array (
     ),
-    'reference' => '78e951e82af7239a6a919831aea6943a59d00a2b',
+    'reference' => 'ed720f45ddb9cceba796098a1233d54887a92b40',
     'name' => 'mediavine/mediavine-grow-pro',
   ),
   'versions' => 
@@ -31,7 +41,7 @@ private static $installed = array (
       'aliases' => 
       array (
       ),
-      'reference' => '78e951e82af7239a6a919831aea6943a59d00a2b',
+      'reference' => 'ed720f45ddb9cceba796098a1233d54887a92b40',
     ),
   ),
 );

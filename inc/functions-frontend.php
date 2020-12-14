@@ -262,11 +262,13 @@ function dpsp_output_meta_tags() {
 	}
 
 	/**
-	 * Get and set custom post Open Graph and Twitter values
+	 * Get and set custom post Open Graph and Twitter values (Pro only feature)
 	 */
-	$custom_og_title       = dpsp_get_post_custom_title( $current_post->ID );
-	$custom_og_description = dpsp_get_post_custom_description( $current_post->ID );
-	$custom_og_image_data  = dpsp_get_post_custom_image_data( $current_post->ID );
+	if ( ! Social_Pug::is_free() ) {
+		$custom_og_title       = dpsp_get_post_custom_title( $current_post->ID );
+		$custom_og_description = dpsp_get_post_custom_description( $current_post->ID );
+		$custom_og_image_data  = dpsp_get_post_custom_image_data( $current_post->ID );
+	}
 
 	$custom_twitter_title       = '';
 	$custom_twitter_description = '';

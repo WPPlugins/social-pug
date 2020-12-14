@@ -409,6 +409,10 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 			}
 			break;
 
+		case 'pinterest':
+			$remote_url = 'https://widgets.pinterest.com/v1/urls/count.json?source=6&url=' . $page_url;
+			break;
+
 		default:
 			if ( function_exists( 'dpsp_get_pro_url_network_share_count' ) ) {
 				$remote_url = dpsp_get_pro_url_network_share_count( $network_slug, $page_url, $settings );
@@ -463,9 +467,24 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 		return ( false !== $share_count ? (int) $share_count : $share_count );
 
 	} else {
+		// If we have a Facebook error, we need to possibly adjust the expires date
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if (
+			isset( $body['error']['code'] ) &&
+			190 === $body['error']['code']
+		) {
+			$facebook_access_token = Mediavine\Grow\Settings::get_setting( 'dpsp_facebook_access_token' );
+
+			// Adjust Facebook access token expiration if the token is marked as invalid by Facebook
+			if ( ! empty( $facebook_access_token ) ) {
+				$facebook_access_token['expires_in'] = time();
+
+				update_option( 'dpsp_facebook_access_token', $facebook_access_token );
+			}
+		}
 
 		return false;
-
 	}
 
 	return false;
