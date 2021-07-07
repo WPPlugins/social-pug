@@ -9,7 +9,7 @@
 
 		<!-- Page Title -->
 		<h1 class="dpsp-page-title">
-			<?php _e( 'Configure Content Sharing Buttons', 'social-pug' ); ?>
+			<?php esc_html_e( 'Configure Content Sharing Buttons', 'social-pug' ); ?>
 
 			<input type="hidden" name="dpsp_buttons_location" value="dpsp_location_content" />
 			<input type="hidden" name="dpsp_location_content[active]" value="<?php echo ( isset( $dpsp_location_content['active'] ) ? 1 : '' ); ?>" <?php echo ( ! isset( $dpsp_location_content['active'] ) ? 'disabled' : '' ); ?> />
@@ -20,19 +20,19 @@
 		<div id="dpsp-social-platforms-wrapper" class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Social Networks', 'social-pug' ); ?>
-				<a id="dpsp-select-networks" class="dpsp-button-secondary" href="#"><?php echo __( 'Select Networks', 'social-pug' ); ?></a>
+				<?php esc_html_e( 'Social Networks', 'social-pug' ); ?>
+				<a id="dpsp-select-networks" class="dpsp-button-secondary" href="#"><?php esc_html_e( 'Select Networks', 'social-pug' ); ?></a>
 			</div>
 
 			<div id="dpsp-sortable-networks-empty" class="dpsp-card-inner <?php echo ( empty( $dpsp_location_content['networks'] ) ? 'dpsp-active' : '' ); ?>">
-				<p><?php _e( 'Select which social buttons to display', 'social-pug' ); ?></p>
+				<p><?php esc_html_e( 'Select which social buttons to display', 'social-pug' ); ?></p>
 			</div>
 
-			<?php echo dpsp_output_sortable_networks( ( ! empty( $dpsp_location_content['networks'] ) ? $dpsp_location_content['networks'] : [] ), 'dpsp_location_content' ); ?>
+			<?php echo dpsp_output_sortable_networks( ( ! empty( $dpsp_location_content['networks'] ) ? $dpsp_location_content['networks'] : [] ), 'dpsp_location_content' ); // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 
 			<?php
 				$available_networks = dpsp_get_networks();
-				echo dpsp_output_selectable_networks( $available_networks, ( ! empty( $dpsp_location_content['networks'] ) ? $dpsp_location_content['networks'] : [] ) );
+				echo dpsp_output_selectable_networks( $available_networks, ( ! empty( $dpsp_location_content['networks'] ) ? $dpsp_location_content['networks'] : [] ) );  // @codingStandardsIgnoreLine — escaping is already being done in the function
 			?>
 
 		</div>
@@ -42,66 +42,65 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Button Style', 'social-pug' ); ?>
+				<?php esc_html_e( 'Button Style', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
-
 				<?php $settings = dpsp_get_back_end_display_option( 'dpsp_location_content' ); ?>
 
-				<input type="radio" id="dpsp-settings-button-style-input-1" name="dpsp_location_content[button_style]" value="1" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 1 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-1" name="dpsp_location_content[button_style]" value="1" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '1' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-1" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-1 dpsp-has-icon-background dpsp-has-button-background dpsp-column-1 <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-1 dpsp-has-icon-background dpsp-has-button-background dpsp-column-1 <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-2" name="dpsp_location_content[button_style]" value="2" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 2 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-2" name="dpsp_location_content[button_style]" value="2" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '2' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-2" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-2 dpsp-has-icon-background dpsp-has-icon-dark dpsp-has-button-background dpsp-column-1 <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-2 dpsp-has-icon-background dpsp-has-icon-dark dpsp-has-button-background dpsp-column-1 <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-3" name="dpsp_location_content[button_style]" value="3" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 3 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-3" name="dpsp_location_content[button_style]" value="3" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '3' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-3" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-3 dpsp-column-1 dpsp-has-icon-background dpsp-button-hover <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-3 dpsp-column-1 dpsp-has-icon-background dpsp-button-hover <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-4" name="dpsp_location_content[button_style]" value="4" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 4 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-4" name="dpsp_location_content[button_style]" value="4" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '4' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-4" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-4 dpsp-column-1 dpsp-has-button-background dpsp-icon-hover <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-4 dpsp-column-1 dpsp-has-button-background dpsp-icon-hover <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-5" name="dpsp_location_content[button_style]" value="5" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 5 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-5" name="dpsp_location_content[button_style]" value="5" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '5' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-5" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-5 dpsp-column-1 dpsp-button-hover <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-5 dpsp-column-1 dpsp-button-hover <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-6" name="dpsp_location_content[button_style]" value="6" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 6 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-6" name="dpsp_location_content[button_style]" value="6" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '6' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-6" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-6 dpsp-column-1 dpsp-has-icon-background <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-6 dpsp-column-1 dpsp-has-icon-background <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-7" name="dpsp_location_content[button_style]" value="7" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 7 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-7" name="dpsp_location_content[button_style]" value="7" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '7' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-7" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-7 dpsp-column-1 dpsp-icon-hover <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-7 dpsp-column-1 dpsp-icon-hover <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-8" name="dpsp_location_content[button_style]" value="8" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && $dpsp_location_content['button_style'] == 8 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-8" name="dpsp_location_content[button_style]" value="8" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_content['button_style'] ) && '8' === $dpsp_location_content['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-8" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-8 dpsp-column-1 <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings ); ?>
+					<div class="dpsp-button-style-8 dpsp-column-1 <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings );  // @codingStandardsIgnoreLine — escaping is already being done in the function ?>
 					</div>
 				</label>
 
@@ -114,7 +113,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Display Settings', 'social-pug' ); ?>
+				<?php esc_html_e( 'Display Settings', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -134,7 +133,7 @@
 						),
 					]
 				);
-?>
+			?>
 
 				<?php
 				dpsp_settings_field(
@@ -151,7 +150,7 @@
 						),
 					]
 				);
-?>
+			?>
 
 				<?php dpsp_settings_field( 'switch', 'dpsp_location_content[display][icon_animation]', ( isset( $dpsp_location_content['display']['icon_animation'] ) ? $dpsp_location_content['display']['icon_animation'] : '' ), __( 'Show icon animation', 'social-pug' ), [ 'yes' ], __( 'Will animate the social media icon when the user hovers over the button.', 'social-pug' ) ); ?>
 
@@ -203,6 +202,8 @@
 
 				<?php dpsp_settings_field( 'text', 'dpsp_location_content[display][screen_size]', ( isset( $dpsp_location_content['display']['screen_size'] ) ? $dpsp_location_content['display']['screen_size'] : '' ), __( 'Mobile screen width (pixels)', 'social-pug' ), '', __( 'For screen widths smaller than this value ( in pixels ) the buttons will be displayed on screen if the show on mobile option is checked.', 'social-pug' ) ); ?>
 
+				<?php dpsp_settings_field( 'switch', 'dpsp_location_content[display][double_inline_content_markup]', ( isset( $dpsp_location_content['display']['double_inline_content_markup'] ) ? $dpsp_location_content['display']['double_inline_content_markup'] : '' ), __( 'Enable second content render', 'social-pug' ), [ true ], __( 'By default, Grow displays the inline content buttons a single time. Some themes and plugins may cause Grow to display at an incorrect time and cause it not to appear. Enabling this setting can help with this issue.', 'social-pug' ) ); ?>
+
 			</div>
 
 		</div>
@@ -212,7 +213,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Buttons Share Counts', 'social-pug' ); ?>
+				<?php esc_html_e( 'Buttons Share Counts', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -252,7 +253,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Buttons Custom Colors', 'social-pug' ); ?>
+				<?php esc_html_e( 'Buttons Custom Colors', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -269,7 +270,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Post Type Display Settings', 'social-pug' ); ?>
+				<?php esc_html_e( 'Post Type Display Settings', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -283,7 +284,7 @@
 
 		<!-- Save Changes Button -->
 		<input type="hidden" name="action" value="update" />
-		<p class="submit"><input type="submit" class="dpsp-button-primary" value="<?php _e( 'Save Changes' ); ?>" /></p>
+		<p class="submit"><input type="submit" class="dpsp-button-primary" value="<?php esc_html_e( 'Save Changes' ); ?>" /></p>
 
 	</div>
 

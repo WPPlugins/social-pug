@@ -9,7 +9,7 @@
 
 		<!-- Page Title -->
 		<h1 class="dpsp-page-title">
-			<?php _e( 'Configure Sidebar Sharing Buttons', 'social-pug' ); ?>
+			<?php esc_html_e( 'Configure Sidebar Sharing Buttons', 'social-pug' ); ?>
 
 			<input type="hidden" name="dpsp_buttons_location" value="dpsp_location_sidebar" />
 			<input type="hidden" name="dpsp_location_sidebar[active]" value="<?php echo ( isset( $dpsp_location_sidebar['active'] ) ? 1 : '' ); ?>" <?php echo ( ! isset( $dpsp_location_sidebar['active'] ) ? 'disabled' : '' ); ?> />
@@ -20,19 +20,19 @@
 		<div id="dpsp-social-platforms-wrapper" class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Social Networks', 'social-pug' ); ?>
-				<a id="dpsp-select-networks" class="dpsp-button-secondary" href="#"><?php echo __( 'Select Networks', 'social-pug' ); ?></a>
+				<?php esc_html_e( 'Social Networks', 'social-pug' ); ?>
+				<a id="dpsp-select-networks" class="dpsp-button-secondary" href="#"><?php esc_html_e( 'Select Networks', 'social-pug' ); ?></a>
 			</div>
 
 			<div id="dpsp-sortable-networks-empty" class="dpsp-card-inner <?php echo ( empty( $dpsp_location_sidebar['networks'] ) ? 'dpsp-active' : '' ); ?>">
-				<p><?php _e( 'Select which social buttons to display', 'social-pug' ); ?></p>
+				<p><?php esc_html_e( 'Select which social buttons to display', 'social-pug' ); ?></p>
 			</div>
 
-			<?php echo dpsp_output_sortable_networks( ( ! empty( $dpsp_location_sidebar['networks'] ) ? $dpsp_location_sidebar['networks'] : [] ), 'dpsp_location_sidebar' ); ?>
+			<?php echo dpsp_output_sortable_networks( ( ! empty( $dpsp_location_sidebar['networks'] ) ? $dpsp_location_sidebar['networks'] : [] ), 'dpsp_location_sidebar' );  // @codingStandardsIgnoreLine — escaping is done in the function ?>
 
 			<?php
 				$available_networks = dpsp_get_networks();
-				echo dpsp_output_selectable_networks( $available_networks, ( ! empty( $dpsp_location_sidebar['networks'] ) ? $dpsp_location_sidebar['networks'] : [] ) );
+				echo dpsp_output_selectable_networks( $available_networks, ( ! empty( $dpsp_location_sidebar['networks'] ) ? $dpsp_location_sidebar['networks'] : [] ) );  // @codingStandardsIgnoreLine — escaping is done in the function
 			?>
 
 		</div>
@@ -42,31 +42,31 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Button Style', 'social-pug' ); ?>
+				<?php esc_html_e( 'Button Style', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
 
 				<?php $settings = dpsp_get_back_end_display_option( 'dpsp_location_sidebar' ); ?>
 
-				<input type="radio" id="dpsp-settings-button-style-input-1" name="dpsp_location_sidebar[button_style]" value="1" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_sidebar['button_style'] ) && $dpsp_location_sidebar['button_style'] == 1 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-1" name="dpsp_location_sidebar[button_style]" value="1" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_sidebar['button_style'] ) && '1' === $dpsp_location_sidebar['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-1" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-1 dpsp-has-button-background dpsp-column-1 <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings, 'share', 'sidebar' ); ?>
+					<div class="dpsp-button-style-1 dpsp-has-button-background dpsp-column-1 <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings, 'share', 'sidebar' );  // @codingStandardsIgnoreLine — escaping is done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-5" name="dpsp_location_sidebar[button_style]" value="5" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_sidebar['button_style'] ) && $dpsp_location_sidebar['button_style'] == 5 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-5" name="dpsp_location_sidebar[button_style]" value="5" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_sidebar['button_style'] ) && '5' === $dpsp_location_sidebar['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-5" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-5 dpsp-column-1 dpsp-button-hover <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings, 'share', 'sidebar' ); ?>
+					<div class="dpsp-button-style-5 dpsp-column-1 dpsp-button-hover <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings, 'share', 'sidebar' );  // @codingStandardsIgnoreLine — escaping is done in the function ?>
 					</div>
 				</label>
 
-				<input type="radio" id="dpsp-settings-button-style-input-8" name="dpsp_location_sidebar[button_style]" value="8" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_sidebar['button_style'] ) && $dpsp_location_sidebar['button_style'] == 8 ? 'checked="checked"' : ''; ?> />
+				<input type="radio" id="dpsp-settings-button-style-input-8" name="dpsp_location_sidebar[button_style]" value="8" class="dpsp-settings-button-style-input" <?php echo isset( $dpsp_location_sidebar['button_style'] ) && '8' === $dpsp_location_sidebar['button_style'] ? 'checked="checked"' : ''; ?> />
 				<label for="dpsp-settings-button-style-input-8" class="dpsp-settings-button-style dpsp-transition">
-					<div class="dpsp-button-style-8 dpsp-column-1 <?php echo ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' ); ?>">
-						<?php echo dpsp_get_output_network_buttons( $settings, 'share', 'sidebar' ); ?>
+					<div class="dpsp-button-style-8 dpsp-column-1 <?php echo( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . esc_attr( $settings['display']['shape'] ) : '' ); ?>">
+						<?php echo dpsp_get_output_network_buttons( $settings, 'share', 'sidebar' );  // @codingStandardsIgnoreLine — escaping is done in the function ?>
 					</div>
 				</label>
 
@@ -79,44 +79,44 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Display Settings', 'social-pug' ); ?>
+				<?php esc_html_e( 'Display Settings', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
 
 				<?php
-				dpsp_settings_field(
-					'select',
-					'dpsp_location_sidebar[display][shape]',
-					$dpsp_location_sidebar['display']['shape'],
-					__( 'Button shape', 'social-pug' ),
-					[
-						'rectangular' => __( 'Rectangular', 'social-pug' ),
-						'rounded'     => __( 'Rounded', 'social-pug' ),
-						'circle'      => __(
-							'Circle',
-							'social-pug'
-						),
-					]
-				);
-?>
+					dpsp_settings_field(
+						'select',
+						'dpsp_location_sidebar[display][shape]',
+						$dpsp_location_sidebar['display']['shape'],
+						__( 'Button shape', 'social-pug' ),
+						[
+							'rectangular' => __( 'Rectangular', 'social-pug' ),
+							'rounded'     => __( 'Rounded', 'social-pug' ),
+							'circle'      => __(
+								'Circle',
+								'social-pug'
+							),
+						]
+					);
+				?>
 
 				<?php
-				dpsp_settings_field(
-					'select',
-					'dpsp_location_sidebar[display][size]',
-					( isset( $dpsp_location_sidebar['display']['size'] ) ? $dpsp_location_sidebar['display']['size'] : '' ),
-					__( 'Button size', 'social-pug' ),
-					[
-						'small'  => __( 'Small', 'social-pug' ),
-						'medium' => __( 'Medium', 'social-pug' ),
-						'large'  => __(
-							'Large',
-							'social-pug'
-						),
-					]
-				);
-?>
+					dpsp_settings_field(
+						'select',
+						'dpsp_location_sidebar[display][size]',
+						( isset( $dpsp_location_sidebar['display']['size'] ) ? $dpsp_location_sidebar['display']['size'] : '' ),
+						__( 'Button size', 'social-pug' ),
+						[
+							'small'  => __( 'Small', 'social-pug' ),
+							'medium' => __( 'Medium', 'social-pug' ),
+							'large'  => __(
+								'Large',
+								'social-pug'
+							),
+						]
+					);
+				?>
 
 				<?php dpsp_settings_field( 'switch', 'dpsp_location_sidebar[display][icon_animation]', ( isset( $dpsp_location_sidebar['display']['icon_animation'] ) ? $dpsp_location_sidebar['display']['icon_animation'] : '' ), __( 'Show icon animation', 'social-pug' ), [ 'yes' ], __( 'Will animate the social media icon when the user hovers over the button.', 'social-pug' ) ); ?>
 
@@ -161,6 +161,10 @@
 
 				<?php dpsp_settings_field( 'text', 'dpsp_location_sidebar[display][scroll_distance]', ( isset( $dpsp_location_sidebar['display']['scroll_distance'] ) ? $dpsp_location_sidebar['display']['scroll_distance'] : '' ), __( 'Scroll distance (%)', 'social-pug' ), '30', __( 'The distance in percentage (%) of the total page height the user has to scroll before the buttons will appear.', 'social-pug' ) ); ?>
 
+				<?php dpsp_settings_field( 'switch', 'dpsp_location_sidebar[display][hide_at_stop_selector]', ( isset( $dpsp_location_sidebar['display']['hide_at_stop_selector'] ) ? $dpsp_location_sidebar['display']['hide_at_stop_selector'] : '' ), __( 'Hide after reaching Element', 'social-pug' ), [ 'yes' ] ); ?>
+
+				<?php dpsp_settings_field( 'text', 'dpsp_location_sidebar[display][stop_selector]', ( isset( $dpsp_location_sidebar['display']['stop_selector'] ) ? $dpsp_location_sidebar['display']['stop_selector'] : '' ), __( 'Hide Element Selector', 'social-pug' ), '30', __( 'Hides the floating sidebar when it reaches this element on the page. By default, an empty value here will make it so the floating sidebar will not hide when it reaches the footer area.', 'social-pug' ) ); ?>
+
 				<?php dpsp_settings_field( 'switch', 'dpsp_location_sidebar[display][show_mobile]', ( isset( $dpsp_location_sidebar['display']['show_mobile'] ) ? $dpsp_location_sidebar['display']['show_mobile'] : '' ), __( 'Show on mobile', 'social-pug' ), [ 'yes' ] ); ?>
 
 				<?php dpsp_settings_field( 'text', 'dpsp_location_sidebar[display][screen_size]', ( isset( $dpsp_location_sidebar['display']['screen_size'] ) ? $dpsp_location_sidebar['display']['screen_size'] : '' ), __( 'Mobile screen width (pixels)', 'social-pug' ), '', __( 'For screen widths smaller than this value ( in pixels ) the buttons will be displayed on screen if the show on mobile option is checked.', 'social-pug' ) ); ?>
@@ -174,7 +178,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Buttons Share Counts', 'social-pug' ); ?>
+				<?php esc_html_e( 'Buttons Share Counts', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -213,7 +217,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Buttons Custom Colors', 'social-pug' ); ?>
+				<?php esc_html_e( 'Buttons Custom Colors', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -230,7 +234,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Post Type Display Settings', 'social-pug' ); ?>
+				<?php esc_html_e( 'Post Type Display Settings', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -244,9 +248,8 @@
 
 		<!-- Save Changes Button -->
 		<input type="hidden" name="action" value="update" />
-		<p class="submit"><input type="submit" class="dpsp-button-primary" value="<?php _e( 'Save Changes' ); ?>" /></p>
+		<p class="submit"><input type="submit" class="dpsp-button-primary" value="<?php esc_attr_e( 'Save Changes', 'social-pug' ); ?>" /></p>
 
 	</div>
 </form>
 <?php do_action( 'dpsp_submenu_page_bottom' ); ?>
-

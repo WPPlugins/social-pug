@@ -1,26 +1,22 @@
 <?php
 
-	/**
-	 * Add the share inline content tool to the toolkit array
-	 *
-	 * @param array $tools
-	 *
-	 * @return array
-	 *
-	 */
-	function dpsp_tool_share_inline_content( $tools = [] ) {
+/**
+ * Add the share inline content tool to the toolkit array.
+ *
+ * @param array $tools
+ * @return array
+ */
+function dpsp_tool_share_inline_content( $tools = [] ) {
+	$tools['share_content'] = [
+		'name'               => __( 'Inline Content', 'social-pug' ),
+		'type'               => 'share_tool',
+		'activation_setting' => 'dpsp_location_content[active]',
+		'img'                => 'assets/dist/tool-content.' . DPSP_VERSION . '.png',
+		'admin_page'         => 'admin.php?page=dpsp-content',
+	];
 
-		$tools['share_content'] = [
-			'name'               => __( 'Inline Content', 'social-pug' ),
-			'type'               => 'share_tool',
-			'activation_setting' => 'dpsp_location_content[active]',
-			'img'                => 'assets/dist/tool-content.' . DPSP_VERSION . '.png',
-			'admin_page'         => 'admin.php?page=dpsp-content',
-		];
-
-		return $tools;
-
-	}
+	return $tools;
+}
 
 /**
  * Register the Inline Content hooks.

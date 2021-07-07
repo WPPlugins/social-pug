@@ -1,9 +1,8 @@
 <?php
-
 namespace Mediavine\Grow;
+
 /**
- * Mobile Detect Library
- * =====================
+ * Mobile Detect Library.
  *
  * Motto: "Every business should have a mobile detection script to detect mobile readers"
  *
@@ -78,7 +77,7 @@ class Mobile_Detect {
 	 */
 	const VERSION_TYPE_FLOAT = 'float';
 	/**
-	 * HTTP headers that trigger the 'isMobile' detection
+	 * HTTP headers that trigger the 'is_mobile' detection
 	 * to be true.
 	 *
 	 * @var array
@@ -408,8 +407,8 @@ class Mobile_Detect {
 		array $headers = null,
 		$userAgent = null
 	) {
-		$this->setHttpHeaders( $headers );
-		$this->setUserAgent( $userAgent );
+		$this->set_http_headers( $headers );
+		$this->set_user_agent( $userAgent );
 	}
 
 	/**
@@ -420,7 +419,7 @@ class Mobile_Detect {
 	 *
 	 * @return string The version number in semantic version format.
 	 */
-	public static function getScriptVersion() {
+	public static function get_script_version() {
 		return self::$VERSION;
 	}
 
@@ -429,17 +428,17 @@ class Mobile_Detect {
 	 *
 	 * @return array List of phone devices.
 	 */
-	public static function getPhoneDevices() {
+	public static function get_phone_devices() {
 		return self::$phoneDevices;
 	}
 
 	/**
-	 * Alias for getBrowsers() method.
+	 * Alias for get_browsers() method.
 	 *
 	 * @return array List of user agents.
 	 */
-	public static function getUserAgents() {
-		return self::getBrowsers();
+	public static function get_user_agents() {
+		return self::get_browsers();
 	}
 
 	/**
@@ -447,7 +446,7 @@ class Mobile_Detect {
 	 *
 	 * @return array List of browsers / user agents.
 	 */
-	public static function getBrowsers() {
+	public static function get_browsers() {
 		return self::$browsers;
 	}
 
@@ -456,7 +455,7 @@ class Mobile_Detect {
 	 *
 	 * @return array List of utilities.
 	 */
-	public static function getUtilities() {
+	public static function get_utilities() {
 		return self::$utilities;
 	}
 
@@ -465,7 +464,7 @@ class Mobile_Detect {
 	 *
 	 * @return array The list of mobile operating systems.
 	 */
-	public static function getOperatingSystems() {
+	public static function get_operating_systems() {
 		return self::$operatingSystems;
 	}
 
@@ -474,7 +473,7 @@ class Mobile_Detect {
 	 *
 	 * @return array
 	 */
-	public function getHttpHeaders() {
+	public function get_http_headers() {
 		return $this->httpHeaders;
 	}
 
@@ -484,7 +483,7 @@ class Mobile_Detect {
 	 * @param array $httpHeaders The headers to set. If null, then using PHP's _SERVER to extract
 	 *                           the headers. The default null is left for backwards compatibility.
 	 */
-	public function setHttpHeaders( $httpHeaders = null ) {
+	public function set_http_headers( $httpHeaders = null ) {
 		// use global _SERVER if $httpHeaders aren't defined
 		if ( ! is_array( $httpHeaders ) || ! count( $httpHeaders ) ) {
 			$httpHeaders = $_SERVER;
@@ -502,7 +501,7 @@ class Mobile_Detect {
 		}
 
 		// In case we're dealing with CloudFront, we need to know.
-		$this->setCfHeaders( $httpHeaders );
+		$this->set_cf_headers( $httpHeaders );
 	}
 
 	/**
@@ -515,7 +514,7 @@ class Mobile_Detect {
 	 *
 	 * @return string|null The value of the header.
 	 */
-	public function getHttpHeader( $header ) {
+	public function get_http_header( $header ) {
 		// are we using PHP-flavored headers?
 		if ( strpos( $header, '_' ) === false ) {
 			$header = str_replace( '-', '_', $header );
@@ -541,7 +540,7 @@ class Mobile_Detect {
 	 *
 	 * @return array List of HTTP headers.
 	 */
-	public function getUaHttpHeaders() {
+	public function get_ua_http_headers() {
 		return self::$uaHttpHeaders;
 	}
 
@@ -553,7 +552,7 @@ class Mobile_Detect {
 	 *
 	 * @return  boolean If there were CloudFront headers to be set
 	 */
-	public function setCfHeaders( $cfHeaders = null ) {
+	public function set_cf_headers( $cfHeaders = null ) {
 		// use global _SERVER if $cfHeaders aren't defined
 		if ( ! is_array( $cfHeaders ) || ! count( $cfHeaders ) ) {
 			$cfHeaders = $_SERVER;
@@ -575,11 +574,11 @@ class Mobile_Detect {
 		return $response;
 	}
 
-	public function getMatchingRegex() {
+	public function get_matching_regex() {
 		return $this->matchingRegex;
 	}
 
-	public function getMatchesArray() {
+	public function get_matches_array() {
 		return $this->matchesArray;
 	}
 
@@ -599,11 +598,11 @@ class Mobile_Detect {
 			throw new BadMethodCallException( "No such method exists: $name" );
 		}
 
-		$this->setDetectionType( self::DETECTION_TYPE_MOBILE );
+		$this->set_detection_type( self::DETECTION_TYPE_MOBILE );
 
 		$key = substr( $name, 2 );
 
-		return $this->matchUAAgainstKey( $key );
+		return $this->match_ua_against_key( $key );
 	}
 
 	/**
@@ -616,12 +615,12 @@ class Mobile_Detect {
 	 * @deprecated since version 2.6.9
 	 *
 	 */
-	public function setDetectionType( $type = null ) {
-		if ( $type === null ) {
+	public function set_detection_type( $type = null ) {
+		if ( null === $type ) {
 			$type = self::DETECTION_TYPE_MOBILE;
 		}
 
-		if ( $type !== self::DETECTION_TYPE_MOBILE && $type !== self::DETECTION_TYPE_EXTENDED ) {
+		if ( self::DETECTION_TYPE_MOBILE !== $type && self::DETECTION_TYPE_EXTENDED !== $type ) {
 			return;
 		}
 
@@ -637,13 +636,13 @@ class Mobile_Detect {
 	 *
 	 * @return boolean
 	 */
-	protected function matchUAAgainstKey( $key ) {
+	protected function match_ua_against_key( $key ) {
 		// Make the keys lowercase so we can match: isIphone(), isiPhone(), isiphone(), etc.
 		$key = strtolower( $key );
 		if ( false === isset( $this->cache[ $key ] ) ) {
 
 			// change the keys to lower case
-			$_rules = array_change_key_case( $this->getRules() );
+			$_rules = array_change_key_case( $this->get_rules() );
 
 			if ( false === empty( $_rules[ $key ] ) ) {
 				$this->cache[ $key ] = $this->match( $_rules[ $key ] );
@@ -664,11 +663,11 @@ class Mobile_Detect {
 	 * @deprecated since version 2.6.9
 	 *
 	 */
-	public function getRules() {
-		if ( $this->detectionType == self::DETECTION_TYPE_EXTENDED ) {
-			return self::getMobileDetectionRulesExtended();
+	public function get_rules() {
+		if ( self::DETECTION_TYPE_EXTENDED === $this->detectionType ) {
+			return self::get_mobile_detection_rules_extended();
 		} else {
-			return self::getMobileDetectionRules();
+			return self::get_mobile_detection_rules();
 		}
 	}
 
@@ -682,7 +681,7 @@ class Mobile_Detect {
 	 * @deprecated since version 2.6.9
 	 *
 	 */
-	public function getMobileDetectionRulesExtended() {
+	public function get_mobile_detection_rules_extended() {
 		static $rules;
 
 		if ( ! $rules ) {
@@ -706,7 +705,7 @@ class Mobile_Detect {
 	 * @deprecated since version 2.6.9
 	 *
 	 */
-	public static function getMobileDetectionRules() {
+	public static function get_mobile_detection_rules() {
 		static $rules;
 
 		if ( ! $rules ) {
@@ -758,30 +757,30 @@ class Mobile_Detect {
 	 *
 	 * @return bool
 	 */
-	public function isMobile( $userAgent = null, $httpHeaders = null ) {
+	public function is_mobile( $userAgent = null, $httpHeaders = null ) {
 
 		if ( $httpHeaders ) {
-			$this->setHttpHeaders( $httpHeaders );
+			$this->set_http_headers( $httpHeaders );
 		}
 
 		if ( $userAgent ) {
-			$this->setUserAgent( $userAgent );
+			$this->set_user_agent( $userAgent );
 		}
 
 		// Check specifically for cloudfront headers if the useragent === 'Amazon CloudFront'
-		if ( $this->getUserAgent() === 'Amazon CloudFront' ) {
-			$cfHeaders = $this->getCfHeaders();
-			if ( array_key_exists( 'HTTP_CLOUDFRONT_IS_MOBILE_VIEWER', $cfHeaders ) && $cfHeaders['HTTP_CLOUDFRONT_IS_MOBILE_VIEWER'] === 'true' ) {
+		if ( 'Amazon CloudFront' === $this->get_user_agent() ) {
+			$cfHeaders = $this->get_cf_headers();
+			if ( array_key_exists( 'HTTP_CLOUDFRONT_IS_MOBILE_VIEWER', $cfHeaders, true ) && 'true' === $cfHeaders['HTTP_CLOUDFRONT_IS_MOBILE_VIEWER'] ) {
 				return true;
 			}
 		}
 
-		$this->setDetectionType( self::DETECTION_TYPE_MOBILE );
+		$this->set_detection_type( self::DETECTION_TYPE_MOBILE );
 
-		if ( $this->checkHttpHeadersForMobile() ) {
+		if ( $this->check_http_headers_for_mobile() ) {
 			return true;
 		} else {
-			return $this->matchDetectionRulesAgainstUA();
+			return $this->match_detection_rules_against_ua();
 		}
 
 	}
@@ -791,7 +790,7 @@ class Mobile_Detect {
 	 *
 	 * @return string|null The user agent if it's set.
 	 */
-	public function getUserAgent() {
+	public function get_user_agent() {
 		return $this->userAgent;
 	}
 
@@ -802,30 +801,35 @@ class Mobile_Detect {
 	 *
 	 * @return string|null
 	 */
-	public function setUserAgent( $userAgent = null ) {
+	public function set_user_agent( $userAgent = null ) {
 		// Invalidate cache due to #375
 		$this->cache = [];
 
-		if ( false === empty( $userAgent ) ) {
-			return $this->userAgent = $userAgent;
+		if ( empty( $userAgent ) ) {
+			$this->userAgent = $userAgent;
+
+			return $this->userAgent;
 		} else {
 			$this->userAgent = null;
-			foreach ( $this->getUaHttpHeaders() as $altHeader ) {
-				if ( false === empty( $this->httpHeaders[ $altHeader ] ) ) { // @todo: should use getHttpHeader(), but it would be slow. (Serban)
+			foreach ( $this->get_ua_http_headers() as $altHeader ) {
+				if ( false === empty( $this->httpHeaders[ $altHeader ] ) ) { // @todo: should use get_http_header(), but it would be slow. (Serban)
 					$this->userAgent .= $this->httpHeaders[ $altHeader ] . ' ';
 				}
 			}
 
 			if ( ! empty( $this->userAgent ) ) {
-				return $this->userAgent = trim( $this->userAgent );
+				$this->userAgent = trim( $this->userAgent );
+				return $this->userAgent;
 			}
 		}
 
-		if ( count( $this->getCfHeaders() ) > 0 ) {
-			return $this->userAgent = 'Amazon CloudFront';
+		if ( count( $this->get_cf_headers() ) > 0 ) {
+			$this->userAgent = 'Amazon CloudFront';
+
+			return $this->userAgent;
 		}
 
-		return $this->userAgent = null;
+		return null;
 	}
 
 	/**
@@ -833,20 +837,20 @@ class Mobile_Detect {
 	 *
 	 * @return array
 	 */
-	public function getCfHeaders() {
+	public function get_cf_headers() {
 		return $this->cloudfrontHeaders;
 	}
 
 	/**
 	 * Check the HTTP headers for signs of mobile.
 	 * This is the fastest mobile check possible; it's used
-	 * inside isMobile() method.
+	 * inside is_mobile() method.
 	 *
 	 * @return bool
 	 */
-	public function checkHttpHeadersForMobile() {
+	public function check_http_headers_for_mobile() {
 
-		foreach ( $this->getMobileHeaders() as $mobileHeader => $matchType ) {
+		foreach ( $this->get_mobile_headers() as $mobileHeader => $matchType ) {
 			if ( isset( $this->httpHeaders[ $mobileHeader ] ) ) {
 				if ( is_array( $matchType['matches'] ) ) {
 					foreach ( $matchType['matches'] as $_match ) {
@@ -866,7 +870,7 @@ class Mobile_Detect {
 
 	}
 
-	public function getMobileHeaders() {
+	public function get_mobile_headers() {
 		return self::$mobileHeaders;
 	}
 
@@ -877,9 +881,9 @@ class Mobile_Detect {
 	 *
 	 * @return boolean
 	 */
-	protected function matchDetectionRulesAgainstUA( $userAgent = null ) {
+	protected function match_detection_rules_against_ua( $userAgent = null ) {
 		// Begin general search.
-		foreach ( $this->getRules() as $_regex ) {
+		foreach ( $this->get_rules() as $_regex ) {
 			if ( empty( $_regex ) ) {
 				continue;
 			}

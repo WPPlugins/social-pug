@@ -3,12 +3,15 @@ namespace Mediavine\Grow;
 
 class Settings extends \Social_Pug {
 
+	/** @var null  */
 	private static $instance = null;
 
+	/** @var string  */
 	private $no_setting_flag = 'NO_SETTING';
 
 	/**
-	 * Get instance of Class
+	 * Get instance of Class.
+	 *
 	 * @return Settings
 	 */
 	public static function get_instance() {
@@ -21,22 +24,20 @@ class Settings extends \Social_Pug {
 	}
 
 	/**
-	 *  Set up hooks
+	 * Set up hooks.
 	 */
 	public function init() {
 	}
 
 	/**
-	 * Internal get settings implementation,Allows the output to be filtered, and set via Query Parameters for QA
+	 * Internal get settings implementation,Allows the output to be filtered, and set via Query Parameters for QA.
 	 *
 	 * @param string $slug
 	 * @param mixed $default
-	 *
 	 * @return mixed
 	 */
 	private function get_setting_internal( $slug, $default = [] ) {
 		$setting = get_option( $slug, $default );
-
 		$setting = apply_filters( 'mv_grow_setting_' . $slug, $setting );
 		if ( apply_filters( 'mv_grow_flag_allow_settings_query', false ) ) {
 			// For QA purposes, allow settings to be programmatically set via query params, this code should only be reachable in development
@@ -54,26 +55,25 @@ class Settings extends \Social_Pug {
 	}
 
 	/**
-	 * Public facing static get setting method, uses the same function signature as the native WordPress get option for easy replacement
+	 * Public facing static get setting method, uses the same function signature as the native WordPress get option for easy replacement.
+	 *
 	 * @param string $slug
 	 * @param array $default
-	 *
 	 * @return mixed
 	 */
 	public static function get_setting( $slug, $default = [] ) {
 		$settings_instance = self::get_instance();
-
 		return $settings_instance->get_setting_internal( $slug, $default );
 	}
 
 	/**
-	 * Get settings values from the Get Query Parameter
-	 * Warning, this path should not be able to be reached in production
-	 * @param string $slug Setting slug to look for
+	 * Get settings values from the Get Query Parameter Warning, this path should not be able to be reached in production.
 	 *
+	 * @param string $slug Setting slug to look for
 	 * @return array|mixed
 	 */
 	public function parse_setting_from_query( $slug ) {
-		return $_GET && isset( $_GET[ $slug ] ) ? $_GET[ $slug ] : $this->no_setting_flag;
+		$setting = filter_input( INPUT_GET, $slug );
+		return ! empty( $setting ) ? $setting : $this->no_setting_flag;
 	}
 }

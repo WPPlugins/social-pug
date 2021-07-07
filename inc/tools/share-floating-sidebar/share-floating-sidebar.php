@@ -1,26 +1,23 @@
 <?php
 
-	/**
-	 * Add the share floating sidebar tool to the toolkit array
-	 *
-	 * @param array $tools
-	 *
-	 * @return array
-	 *
-	 */
-	function dpsp_tool_share_sidebar( $tools = [] ) {
+/**
+ * Add the share floating sidebar tool to the toolkit array.
+ *
+ * @param array $tools
+ * @return array
+ */
+function dpsp_tool_share_sidebar( $tools = [] ) {
+	//@TODO: Use Toolkit class
+	$tools['share_sidebar'] = [
+		'name'               => __( 'Floating Sidebar', 'social-pug' ),
+		'type'               => 'share_tool',
+		'activation_setting' => 'dpsp_location_sidebar[active]',
+		'img'                => 'assets/dist/tool-sidebar.' . DPSP_VERSION . '.png',
+		'admin_page'         => 'admin.php?page=dpsp-sidebar',
+	];
 
-		$tools['share_sidebar'] = [
-			'name'               => __( 'Floating Sidebar', 'social-pug' ),
-			'type'               => 'share_tool',
-			'activation_setting' => 'dpsp_location_sidebar[active]',
-			'img'                => 'assets/dist/tool-sidebar.' . DPSP_VERSION . '.png',
-			'admin_page'         => 'admin.php?page=dpsp-sidebar',
-		];
-
-		return $tools;
-
-	}
+	return $tools;
+}
 
 /**
  * Register the Floating Sidebar hooks.

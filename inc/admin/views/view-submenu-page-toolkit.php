@@ -1,9 +1,9 @@
-<div class="dpsp-page-wrapper dpsp-page-toolkit wrap <?php echo Social_Pug::is_free() ? 'dpsp-page-free' : 'dpsp-page-pro' ?>">
+<div class="dpsp-page-wrapper dpsp-page-toolkit wrap <?php echo Social_Pug::is_free() ? 'dpsp-page-free' : 'dpsp-page-pro'; ?>">
 
 	<?php wp_nonce_field( 'dpsptkn', 'dpsptkn' ); ?>
 
 	<!-- Share Tools -->
-	<h1 class="dpsp-page-title"><?php echo __( 'Social Share Tools', 'social-pug' ); ?></h1>
+	<h1 class="dpsp-page-title"><?php esc_html_e( 'Social Share Tools', 'social-pug' ); ?></h1>
 
 	<div class="dpsp-row dpsp-m-padding">
 	<?php
@@ -20,7 +20,7 @@
 	<!-- Follow Tools -->
 	<?php $tools = dpsp_get_tools( 'follow_tool' ); ?>
 	<?php if ( count( $tools ) ) : ?>
-	<h1 class="dpsp-page-title"><?php echo __( 'Social Follow Tools', 'social-pug' ); ?></h1>
+	<h1 class="dpsp-page-title"><?php esc_html_e( 'Social Follow Tools', 'social-pug' ); ?></h1>
 	<div class="dpsp-row dpsp-m-padding">
 	<?php
 		foreach ( $tools as $tool_slug => $tool ) {
@@ -34,7 +34,7 @@
 	<!-- Misc Tools -->
 	<?php $tools = dpsp_get_tools( 'misc_tool' ); ?>
 	<?php if ( count( $tools ) ) : ?>
-	<h1 class="dpsp-page-title"><?php echo __( 'Misc Tools', 'social-pug' ); ?></h1>
+	<h1 class="dpsp-page-title"><?php esc_html_e( 'Misc Tools', 'social-pug' ); ?></h1>
 
 	<div class="dpsp-row dpsp-m-padding">
 	<?php

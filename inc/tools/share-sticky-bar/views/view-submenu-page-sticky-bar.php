@@ -9,7 +9,7 @@
 
 		<!-- Page Title -->
 		<h1 class="dpsp-page-title">
-			<?php _e( 'Configure Sticky Bar Sharing Buttons', 'social-pug' ); ?>
+			<?php esc_html_e( 'Configure Sticky Bar Sharing Buttons', 'social-pug' ); ?>
 
 			<input type="hidden" name="dpsp_buttons_location" value="dpsp_location_sticky_bar" />
 			<input type="hidden" name="dpsp_location_sticky_bar[active]" value="<?php echo ( isset( $dpsp_location_sticky_bar['active'] ) ? 1 : '' ); ?>" <?php echo ( ! isset( $dpsp_location_sticky_bar['active'] ) ? 'disabled' : '' ); ?> />
@@ -20,19 +20,19 @@
 		<div id="dpsp-social-platforms-wrapper" class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Social Networks', 'social-pug' ); ?>
-				<a id="dpsp-select-networks" class="dpsp-button-secondary" href="#"><?php echo __( 'Select Networks', 'social-pug' ); ?></a>
+				<?php esc_html_e( 'Social Networks', 'social-pug' ); ?>
+				<a id="dpsp-select-networks" class="dpsp-button-secondary" href="#"><?php esc_html_e( 'Select Networks', 'social-pug' ); ?></a>
 			</div>
 
 			<div id="dpsp-sortable-networks-empty" class="dpsp-card-inner <?php echo ( empty( $dpsp_location_sticky_bar['networks'] ) ? 'dpsp-active' : '' ); ?>">
-				<p><?php _e( 'Select which social buttons to display', 'social-pug' ); ?></p>
+				<p><?php esc_html_e( 'Select which social buttons to display', 'social-pug' ); ?></p>
 			</div>
 
-			<?php echo dpsp_output_sortable_networks( ( ! empty( $dpsp_location_sticky_bar['networks'] ) ? $dpsp_location_sticky_bar['networks'] : [] ), 'dpsp_location_sticky_bar' ); ?>
+			<?php echo dpsp_output_sortable_networks( ( ! empty( $dpsp_location_sticky_bar['networks'] ) ? $dpsp_location_sticky_bar['networks'] : [] ), 'dpsp_location_sticky_bar' );  // @codingStandardsIgnoreLine — escaping is done in the function ?>
 
 			<?php
 				$available_networks = dpsp_get_networks();
-				echo dpsp_output_selectable_networks( $available_networks, ( ! empty( $dpsp_location_sticky_bar['networks'] ) ? $dpsp_location_sticky_bar['networks'] : [] ) );
+				echo dpsp_output_selectable_networks( $available_networks, ( ! empty( $dpsp_location_sticky_bar['networks'] ) ? $dpsp_location_sticky_bar['networks'] : [] ) );  // @codingStandardsIgnoreLine — escaping is done in the function
 			?>
 
 		</div>
@@ -42,7 +42,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Display Settings', 'social-pug' ); ?>
+				<?php esc_html_e( 'Display Settings', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -147,7 +147,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Buttons Share Counts', 'social-pug' ); ?>
+				<?php esc_html_e( 'Buttons Share Counts', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -187,7 +187,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Buttons Custom Colors', 'social-pug' ); ?>
+				<?php esc_html_e( 'Buttons Custom Colors', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -205,7 +205,7 @@
 		<div class="dpsp-card">
 
 			<div class="dpsp-card-header">
-				<?php _e( 'Post Type Display Settings', 'social-pug' ); ?>
+				<?php esc_html_e( 'Post Type Display Settings', 'social-pug' ); ?>
 			</div>
 
 			<div class="dpsp-card-inner">
@@ -219,7 +219,7 @@
 
 		<!-- Save Changes Button -->
 		<input type="hidden" name="action" value="update" />
-		<p class="submit"><input type="submit" class="dpsp-button-primary" value="<?php _e( 'Save Changes' ); ?>" /></p>
+		<p class="submit"><input type="submit" class="dpsp-button-primary" value="<?php esc_html_e( 'Save Changes' ); ?>" /></p>
 
 	</div>
 </form>

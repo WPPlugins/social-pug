@@ -74,15 +74,15 @@ $serial_response = null;
 
 <div class="dpsp-page-wrapper dpsp-page-content wrap">
 
-	<h1 class="dpsp-page-title"><?php echo __( 'System Status', 'social-pug' ); ?></h1>
+	<h1 class="dpsp-page-title"><?php esc_html_e( 'System Status', 'social-pug' ); ?></h1>
 
 <textarea readonly style="width: 100%; min-height: 600px;">
 System Versions:
 ---------------------------------------------------------------------------------------------------&#13;
-PHP Version: <?php echo $php_version; ?> &#13;
-cURL Version: <?php echo $curl_version; ?> &#13;
-WP Version: <?php echo $wp_version; ?> &#13;
-Grow Version: <?php echo $dpsp_version; ?> &#13;
+PHP Version: <?php echo esc_html( $php_version ); ?> &#13;
+cURL Version: <?php echo esc_html( $curl_version ); ?> &#13;
+WP Version: <?php echo esc_html( $wp_version ); ?> &#13;
+Grow Version: <?php echo esc_html( $dpsp_version ); ?> &#13;
 &#13;
 All Plugins:
 ---------------------------------------------------------------------------------------------------&#13;
@@ -114,7 +114,7 @@ Grow Cron Jobs:
 <?php
 	if ( ! empty( $cron_jobs ) ) {
 		foreach ( $cron_jobs as $cron_job ) {
-			echo $cron_job . '&#13;';
+			echo esc_attr( $cron_job ) . '&#13;';
 		}
 	} else {
 		echo 'None' . '&#13;';

@@ -1,32 +1,30 @@
 <?php
 
 use Mediavine\Grow\Share_Counts;
-
+use Mediavine\Grow\Networks;
 /**
  * Not all social networks support social count.
- * This function returns an array of network slugs
- * for the networks that do support it
+ *
+ * This function returns an array of network slugs for the networks that do support it.
  *
  * @return array
- *
  */
 function dpsp_get_networks_with_social_count() {
-
-	$networks = [
-		'facebook',
-		'pinterest',
-		'linkedin',
-	];
-	if ( function_exists( 'dpsp_get_pro_networks_with_social_count' ) ) {
-		$networks = array_merge( $networks, dpsp_get_pro_networks_with_social_count() );
-	}
+	$networks           = Networks::get_instance();
+	$countable_networks = $networks->get_countable();
 
 	// Twitter share counts are handled through TwitCount ( http://www.twitcount.com/ )
 	$settings = Mediavine\Grow\Settings::get_setting( 'dpsp_settings' );
 
-	if ( isset( $settings['twitter_share_counts'] ) ) {
-		array_push( $networks, 'twitter' );
+	if ( empty( $settings['twitter_share_counts'] ) ) {
+		$countable_networks = array_filter(
+			$countable_networks, function( $network ) {
+			return $network->get_slug() !== 'twitter';
+			}
+		);
 	}
+
+	$countable_networks = $networks->make_slug_array( $countable_networks );
 
 	/**
 	 * Filter the networks that support share counts before returning
@@ -34,24 +32,20 @@ function dpsp_get_networks_with_social_count() {
 	 * @param array
 	 *
 	 */
-	return apply_filters( 'dpsp_get_networks_with_social_count', $networks );
-
+	return apply_filters( 'dpsp_get_networks_with_social_count', $countable_networks );
 }
-
 
 /**
  * Pulls the share counts for all active networks for a certain post
  *
  * @param int $post_id
- *
  * @return array
- *
  */
 function dpsp_pull_post_share_counts( $post_id = 0 ) {
-
 	if ( 0 === $post_id ) {
 		return [];
 	}
+	$networks_class = Networks::get_instance();
 
 	// Get active social networks
 	$social_networks = dpsp_get_active_networks();
@@ -68,66 +62,52 @@ function dpsp_pull_post_share_counts( $post_id = 0 ) {
 
 	// Pass through each active social networks and grab the share counts for the post
 	foreach ( $social_networks as $network_slug ) {
-
-		if ( ! in_array( $network_slug, dpsp_get_networks_with_social_count() ) ) {
+		$network = $networks_class->get( $network_slug );
+		if ( ! $network || ! $network->has_count() ) {
 			continue;
 		}
 
 		$share_count = dpsp_get_post_network_share_count( $post_id, $network_slug );
-
 		if ( false === $share_count ) {
 			continue;
 		}
 
-		/**
-		 * Take into account Twitter old counts from NewShareCounts and OpenShareCount
-		 *
-		 * The post meta "dpsp_cache_shares_twitter" was used for NewShareCounts
-		 * The post meta "dpsp_cache_shares_twitter_2" was used for OpenShareCount
-		 *
-		 */
-		if ( 'twitter' == $network_slug && isset( $networks_shares[ $network_slug ] ) ) {
-
+		// Take into account Twitter old counts from NewShareCounts and OpenShareCount
+		// The post meta "dpsp_cache_shares_twitter" was used for NewShareCounts
+		// The post meta "dpsp_cache_shares_twitter_2" was used for OpenShareCount
+		if ( 'twitter' === $network->get_slug() && isset( $networks_shares[ $network->get_slug() ] ) ) {
 			$cached_old_twitter_shares = get_post_meta( $post_id, 'dpsp_cache_shares_twitter_2', true );
 
 			// Add the Twitter shares to the cache if they do not exist
-			if ( '' == $cached_old_twitter_shares ) {
-
-				$cached_old_twitter_shares = absint( $networks_shares[ $network_slug ] );
-
+			if ( '' === $cached_old_twitter_shares ) {
+				$cached_old_twitter_shares = absint( $networks_shares[ $network->get_slug() ] );
 				update_post_meta( $post_id, 'dpsp_cache_shares_twitter_2', $cached_old_twitter_shares );
 
 				// Delete the post meta for NewShareCounts
 				delete_post_meta( $post_id, 'dpsp_cache_shares_twitter' );
-
 			}
 
 			// Add the current shares to the cached ones
 			$share_count += $cached_old_twitter_shares;
-
 		}
 
 		// Add the share counts
-		$_networks_shares[ $network_slug ] = $share_count;
-
+		$_networks_shares[ $network->get_slug() ] = $share_count;
 	} // End of social_networks loop
 
 	/**
-	 * Filter the social share counts as they are retrieved from the social networks
-	 *
+	 * Filter the social share counts as they are retrieved from the social networks.
 	 * @param array $_networks_shares
 	 * @param int $post_id
-	 *
 	 */
 	$_networks_shares = apply_filters( 'dpsp_pull_post_share_counts_raw', $_networks_shares, $post_id );
 
 	// Update the share counts only if they are bigger
 	foreach ( $_networks_shares as $network_slug => $share_count ) {
-
 		if ( isset( $networks_shares[ $network_slug ] ) ) {
 			$networks_shares[ $network_slug ] = ( absint( $share_count ) > absint( $networks_shares[ $network_slug ] ) ? absint( $share_count ) : absint( $networks_shares[ $network_slug ] ) );
 		} else {
-		// If the share counts don't exist for the network, add them
+			// If the share counts don't exist for the network, add them
 			$networks_shares[ $network_slug ] = absint( $_networks_shares[ $network_slug ] );
 		}
 	}
@@ -135,25 +115,20 @@ function dpsp_pull_post_share_counts( $post_id = 0 ) {
 	// Remove social counts for networks that are not required
 	if ( ! empty( $networks_shares ) ) {
 		foreach ( $networks_shares as $network_slug => $share_count ) {
-			if ( ! in_array( $network_slug, $social_networks ) ) {
+			if ( ! in_array( $network_slug, $social_networks, true ) ) {
 				unset( $networks_shares[ $network_slug ] );
 			}
 		}
 	}
 
-	// Return
 	return $networks_shares;
-
 }
 
-
 /**
- * Refreshes the share counts if the share counts cache has expired
- *
+ * Refreshes the share counts if the share counts cache has expired.
  */
 function dpsp_refresh_post_share_counts() {
-
-	if ( isset( $_SERVER['HTTP_USER_AGENT'] ) && preg_match( '/bot|crawl|slurp|spider/i', wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) ) {
+	if ( isset( $_SERVER['HTTP_USER_AGENT'] ) && preg_match( '/bot|crawl|slurp|spider/i', wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) ) { // @codingStandardsIgnoreLine
 		return;
 	}
 
@@ -166,12 +141,11 @@ function dpsp_refresh_post_share_counts() {
 		return;
 	}
 
-	if ( in_array( $current_post->post_status, [ 'future', 'draft', 'pending', 'trash', 'auto-draft' ] ) ) {
+	if ( in_array( $current_post->post_status, [ 'future', 'draft', 'pending', 'trash', 'auto-draft' ], true ) ) {
 		return;
 	}
 
 	$expired = dpsp_is_post_share_counts_cache_expired( $current_post );
-
 	if ( ! $expired ) {
 		return;
 	}
@@ -181,30 +155,41 @@ function dpsp_refresh_post_share_counts() {
 
 	// Update share counts in the db
 	$shares_updated = dpsp_update_post_share_counts( $current_post->ID, $share_counts );
-
 }
 
 /**
- * Refreshes the share counts if the share counts cache has expired
- *
+ * Refreshes the share counts if the share counts cache has expired.
  */
 function dpsp_refresh_post_share_counts_edit() {
-
 	$current_post = dpsp_get_current_post();
 	if ( is_null( $current_post ) ) {
 		return;
+	}
+
+	//Make sure this post has an assigned permalink before fetching share counts by checking the path of the url
+	$permalink = get_permalink( $current_post->ID );
+
+	//Pull the path from the permalink
+	$permalink_path = parse_url( $permalink )['path'];
+
+	if ( '/' === $permalink_path ) {
+		// If there is no path, Grow thinks this is the front page we are working with
+		$front_page = get_option( 'page_on_front' );
+		if ( $front_page !== $current_post->ID ) {
+			// If we aren't actually on the front page, return early because we don't want to get the wrong counts
+			return;
+		}
 	}
 
 	if ( is_attachment( $current_post->ID ) ) {
 		return;
 	}
 
-	if ( in_array( $current_post->post_status, [ 'future', 'draft', 'pending', 'trash', 'auto-draft' ] ) ) {
+	if ( in_array( $current_post->post_status, [ 'future', 'draft', 'pending', 'trash', 'auto-draft' ], true ) ) {
 		return;
 	}
 
 	$expired = dpsp_is_post_share_counts_cache_expired( $current_post );
-
 	if ( ! $expired ) {
 		return;
 	}
@@ -214,19 +199,15 @@ function dpsp_refresh_post_share_counts_edit() {
 
 	// Update share counts in the db
 	$shares_updated = dpsp_update_post_share_counts( $current_post->ID, $share_counts );
-
 }
 
 /**
- * Checks to see if the post's share counts were updated recently or not
+ * Checks to see if the post's share counts were updated recently or not.
  *
  * @param WP_Post $post_obj
- *
  * @return bool
- *
  */
 function dpsp_is_post_share_counts_cache_expired( $post_obj ) {
-
 	// Get the post's time
 	$post_time = mysql2date( 'U', $post_obj->post_date, false );
 
@@ -241,11 +222,9 @@ function dpsp_is_post_share_counts_cache_expired( $post_obj ) {
 	}
 
 	/**
-	 * Filter the share counts cache refresh rate
-	 *
+	 * Filter the share counts cache refresh rate.
 	 * @param int $refresh_rate
 	 * @param int $post_time
-	 *
 	 */
 	$refresh_rate = apply_filters( 'dpsp_post_share_counts_cache_refresh_rate', $refresh_rate, $post_time );
 
@@ -257,22 +236,17 @@ function dpsp_is_post_share_counts_cache_expired( $post_obj ) {
 	} else {
 		return true;
 	}
-
 }
 
 
 /**
- * Returns the share count for a post and a social network from the
- * social network through an API
+ * Returns the share count for a post and a social network from the social network through an API.
  *
  * @param int post_id            - id of the post
  * @param string $network_slug - slug of the social network
- *
  * @return mixed                - bool false if something went wrong, and int if everything went well
- *
  */
 function dpsp_get_post_network_share_count( $post_id, $network_slug ) {
-
 	if ( ! isset( $post_id ) && ! isset( $network_slug ) ) {
 		return false;
 	}
@@ -292,37 +266,24 @@ function dpsp_get_post_network_share_count( $post_id, $network_slug ) {
 	 *
 	 * Example: http://mediavine.com/  - returns a share count of 134
 	 *            https://mediavine.com/ - returns a share count of 208
-	 *
-	 * Given that it is basically the same page, we may want to return the sum of the two
-	 *
+	 * Given that it is basically the same page, we may want to return the sum of the two.
 	 */
 	$networks = [ 'facebook', 'pinterest' ];
 
-	/**
-	 * Return the share counts only for the current protocol
-	 *
-	 */
-	if ( ! in_array( $network_slug, $networks ) || empty( $settings['http_and_https_share_counts'] ) ) {
+	// Return the share counts only for the current protocol
+	if ( ! in_array( $network_slug, $networks, true ) || empty( $settings['http_and_https_share_counts'] ) ) {
 		$share_count = dpsp_get_url_network_share_count( $page_url, $network_slug );
 	}
 
-	/**
-	 * Return the share counts for both HTTP and HTTPS protocols
-	 *
-	 */
-	if ( in_array( $network_slug, $networks ) && ! empty( $settings['http_and_https_share_counts'] ) ) {
-
+	// Return the share counts for both HTTP and HTTPS protocols
+	if ( in_array( $network_slug, $networks, true ) && ! empty( $settings['http_and_https_share_counts'] ) ) {
 		// Check if the post's permalink has HTTP or HTTPS
 		if ( 0 === strpos( strtolower( $page_url ), 'https' ) ) {
-
 			$https_page_url = $page_url;
 			$http_page_url  = substr_replace( $page_url, 'http', 0, 5 );
-
 		} else {
-
 			$https_page_url = substr_replace( $page_url, 'https', 0, 4 );
 			$http_page_url  = $page_url;
-
 		}
 
 		$http_share_counts  = dpsp_get_url_network_share_count( $http_page_url, $network_slug );
@@ -340,35 +301,27 @@ function dpsp_get_post_network_share_count( $post_id, $network_slug ) {
 		if ( false === $https_share_counts ) {
 			$share_count = $http_share_counts;
 		}
-}
+	}
 
 	/**
-	 * Filter the share count just before returning
-	 *
+	 * Filter the share count just before returning.
 	 * @param int|false $share_count
 	 * @param int $post_id
 	 * @param string $network_slug
-	 *
 	 */
 	$share_count = apply_filters( 'dpsp_get_post_network_share_count', $share_count, $post_id, $network_slug );
 
 	return $share_count;
-
 }
 
-
 /**
- * Returns the share count for a given url and a social network from the
- * social network through an API
+ * Returns the share count for a given url and a social network from the social network through an API.
  *
  * @param int post_id            - the URL for which we want the share counts
  * @param string $network_slug - slug of the social network
- *
  * @return mixed                - bool false if something went wrong, and int if everything went well
- *
  */
 function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
-
 	if ( empty( $url ) || empty( $network_slug ) ) {
 		return false;
 	}
@@ -384,35 +337,35 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 
 	// Prepare urls to get remote request
 	switch ( $network_slug ) {
-
 		case 'facebook':
 			$access_token = '';
 			if ( ! empty( $settings['facebook_share_counts_provider'] ) ) {
 
 				// Grab the token from the authorized app
-				if ( 'authorized_app' == $settings['facebook_share_counts_provider'] ) {
+				if ( 'authorized_app' === $settings['facebook_share_counts_provider'] ) {
 					$facebook_access_token = Mediavine\Grow\Settings::get_setting( 'dpsp_facebook_access_token' );
 
 					$access_token = ( ! empty( $facebook_access_token['access_token'] ) ? $facebook_access_token['access_token'] : '' );
 				}
 
 				// Grab the token from the user's own app
-				if ( 'own_app' == $settings['facebook_share_counts_provider'] ) {
+				if ( 'own_app' === $settings['facebook_share_counts_provider'] ) {
 					$access_token = ( ! empty( $settings['facebook_app_access_token'] ) ? $settings['facebook_app_access_token'] : '' );
 				}
 			}
 
-			if ( empty( $access_token ) ) {
-				$remote_url = 'https://graph.facebook.com/?id=' . $page_url;
-			} else {
-				$remote_url = 'https://graph.facebook.com/v2.12/?id=' . $page_url . '&access_token=' . $access_token . '&fields=engagement';
+			// Facebook requires an access token to use their API
+			if ( ! empty( $access_token ) ) {
+				$remote_url = 'https://graph.facebook.com/v9.0/?id=' . $page_url . '&access_token=' . $access_token . '&fields=engagement';
 			}
 			break;
 
 		case 'pinterest':
 			$remote_url = 'https://widgets.pinterest.com/v1/urls/count.json?source=6&url=' . $page_url;
 			break;
-
+		case 'grow':
+			$remote_url = 'https://api.grow.me/graphql?query=%0A++query+GetPageBookmarkCount%28%24where%3A+PageWhereUniqueInput%21%29+%7B%0A++++page%28where%3A+%24where%29+%7B%0A++++++__typename%0A++++++id%0A++++++bookmarkCount%0A++++%7D%0A++%7D%0A&variables=%7B%22where%22%3A%7B%22url%22%3A%22' . $page_url . '%22%7D%7D&operationName=GetPageBookmarkCount';
+			break;
 		default:
 			if ( function_exists( 'dpsp_get_pro_url_network_share_count' ) ) {
 				$remote_url = dpsp_get_pro_url_network_share_count( $network_slug, $page_url, $settings );
@@ -428,10 +381,10 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 	$response = wp_remote_get( $remote_url, $args );
 
 	// Continue only if response code is 200
-	if ( wp_remote_retrieve_response_code( $response ) == 200 ) {
-
+	if ( 200 === wp_remote_retrieve_response_code( $response ) ) {
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
+		$share_count = false;
 		// Get share value from response body
 		switch ( $network_slug ) {
 
@@ -441,7 +394,6 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 				$share_count    = isset( $body['engagement']['share_count'] ) ? $body['engagement']['share_count'] : false;
 
 				$share_count = ( false !== $reaction_count && false !== $comment_count && false !== $share_count ? (int) $reaction_count + (int) $comment_count + (int) $share_count : false );
-
 				break;
 
 			case 'pinterest':
@@ -452,9 +404,10 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 				$body   = json_decode( substr( $body, $start + 1, $length - 1 ), true );
 
 				$share_count = ( isset( $body['count'] ) ? $body['count'] : false );
-
 				break;
-
+			case 'grow':
+				$share_count = ( isset( $body['data'] ) && isset( $body['data']['page'] ) && isset( $body['data']['page']['bookmarkCount'] ) ? $body['data']['page']['bookmarkCount'] : false );
+				break;
 			default:
 				if ( function_exists( 'dpsp_get_pro_url_network_share_count_response' ) ) {
 					$share_count = dpsp_get_pro_url_network_share_count_response( $network_slug, $body, $response );
@@ -465,43 +418,35 @@ function dpsp_get_url_network_share_count( $url = '', $network_slug = '' ) {
 		}
 
 		return ( false !== $share_count ? (int) $share_count : $share_count );
+	}
 
-	} else {
-		// If we have a Facebook error, we need to possibly adjust the expires date
-		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+	// If we have a Facebook error, we need to possibly adjust the expires date
+	$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
-		if (
-			isset( $body['error']['code'] ) &&
-			190 === $body['error']['code']
-		) {
-			$facebook_access_token = Mediavine\Grow\Settings::get_setting( 'dpsp_facebook_access_token' );
+	if (
+		isset( $body['error']['code'] ) &&
+		190 === $body['error']['code']
+	) {
+		$facebook_access_token = Mediavine\Grow\Settings::get_setting( 'dpsp_facebook_access_token' );
 
-			// Adjust Facebook access token expiration if the token is marked as invalid by Facebook
-			if ( ! empty( $facebook_access_token ) ) {
-				$facebook_access_token['expires_in'] = time();
+		// Adjust Facebook access token expiration if the token is marked as invalid by Facebook
+		if ( ! empty( $facebook_access_token ) ) {
+			$facebook_access_token['expires_in'] = time();
 
-				update_option( 'dpsp_facebook_access_token', $facebook_access_token );
-			}
+			update_option( 'dpsp_facebook_access_token', $facebook_access_token );
 		}
-
-		return false;
 	}
 
 	return false;
-
 }
 
-
 /**
- * Returns an array with the saved shares from the database
+ * Returns an array with the saved shares from the database.
  *
  * @param $post_id
- *
  * @return array
- *
  */
 function dpsp_get_post_share_counts( $post_id = 0 ) {
-
 	$networks_shares = dpsp_maybe_unserialize( get_post_meta( $post_id, 'dpsp_networks_shares', true ) );
 
 	if ( empty( $networks_shares ) ) {
@@ -509,29 +454,23 @@ function dpsp_get_post_share_counts( $post_id = 0 ) {
 	}
 
 	/**
-	 * Filter the post's network shares before returning them
-	 *
+	 * Filter the post's network shares before returning them.
 	 * @param array $networks_shares
 	 * @param int $post_id
-	 *
 	 */
 	$networks_shares = apply_filters( 'dpsp_get_post_share_counts', $networks_shares, $post_id );
 
 	return $networks_shares;
-
 }
 
 /**
- * Updates the given share counts for a post into the database
+ * Updates the given share counts for a post into the database.
  *
  * @param int $post_id - the id of the post to save the shares
  * @param array $share_counts - an array with the network shares and total shares
- *
  * @return bool
- *
  */
 function dpsp_update_post_share_counts( $post_id = 0, $share_counts = [] ) {
-
 	if ( empty( $post_id ) || empty( $share_counts ) ) {
 		return false;
 	}
@@ -555,11 +494,10 @@ function dpsp_update_post_share_counts( $post_id = 0, $share_counts = [] ) {
 	do_action( 'dpsp_update_post_share_counts', $post_id, $share_counts );
 
 	return true;
-
 }
 
 /**
- * Updates the top shared posts array
+ * Updates the top shared posts array.
  *
  * @param int $post_id - the id of the post to save the shares
  * @param array $shares - an array with the network shares and total shares
@@ -568,7 +506,6 @@ function dpsp_update_post_share_counts( $post_id = 0, $share_counts = [] ) {
  *
  */
 function dpsp_update_top_shared_posts( $post_id = 0, $share_counts = [] ) {
-
 	if ( empty( $post_id ) || empty( $share_counts ) ) {
 		return false;
 	}
@@ -588,11 +525,9 @@ function dpsp_update_top_shared_posts( $post_id = 0, $share_counts = [] ) {
 	$top_posts[ $post_type ][ $post_id ] = array_sum( $share_counts );
 
 	/**
-	 * Filter top shared posts before saving in the db
-	 *
+	 * Filter top shared posts before saving in the db.
 	 * @param array $top_posts
 	 * @param int $post_id
-	 *
 	 */
 	$top_posts = apply_filters( 'dpsp_top_shared_posts_raw', $top_posts, $post_id );
 
@@ -617,17 +552,14 @@ function dpsp_update_top_shared_posts( $post_id = 0, $share_counts = [] ) {
 
 /**
  * Return total share count calculated for the social networks passed, if no social network is passed
- * the total share value will be calculated for all active networks
+ * the total share value will be calculated for all active networks.
  *
  * @param array $networks - the networks for which we want to return the total count
  * @param string $location - the location of the share buttons
- *
  * @return int
- *
  */
 function dpsp_get_post_total_share_count( $post_id = 0, $networks = [], $location = '' ) {
-
-	if ( 0 == $post_id ) {
+	if ( 0 === $post_id ) {
 		$post_obj = dpsp_get_current_post();
 		$post_id  = $post_obj->ID;
 	}
@@ -651,38 +583,31 @@ function dpsp_get_post_total_share_count( $post_id = 0, $networks = [], $locatio
 
 		// Pass through each network and increment the total shares counter
 		foreach ( $networks as $network_slug ) {
-			$total_shares += ( isset( $networks_shares[ $network_slug ] ) && in_array( $network_slug, dpsp_get_networks_with_social_count() ) ? $networks_shares[ $network_slug ] : 0 );
+			$total_shares += ( isset( $networks_shares[ $network_slug ] ) && in_array( $network_slug, dpsp_get_networks_with_social_count(), true ) ? $networks_shares[ $network_slug ] : 0 );
 		}
 	}
 
 	/**
-	 * Filter total shares before returning them
-	 *
+	 * Filter total shares before returning them.
 	 * @param int $total_shares
 	 * @param int $post_id
 	 * @param string $location
-	 *
 	 */
 	$total_shares = apply_filters( 'dpsp_get_post_total_share_count', (int) $total_shares, $post_id, $location );
 
 	return $total_shares;
-
 }
-
 
 /**
  * Checks to see if total shares are at least as high as the minimum count
- * needed. Return null if the minimum shares is greater than the total
+ * needed. Return null if the minimum shares is greater than the total.
  *
  * @param $total_shares - the total shares of the post for all active networks
  * @param $post_id - the ID of the post
  * @param $location - the location where the buttons are displayed
- *
  * @return mixed int | null
- *
  */
 function dpsp_post_total_share_count_minimum_count( $total_shares, $post_id, $location ) {
-
 	if ( ! ctype_digit( $total_shares ) ) {
 		return $total_shares;
 	}
@@ -698,20 +623,16 @@ function dpsp_post_total_share_count_minimum_count( $total_shares, $post_id, $lo
 	}
 
 	return $total_shares;
-
 }
 
 /**
- * Rounds the share counts
+ * Rounds the share counts.
  *
  * @param int $share_count
  * @param string $location
- *
  * @return int
- *
  */
 function dpsp_round_share_counts( $share_count, $location = '' ) {
-
 	if ( empty( $location ) ) {
 		return $share_count;
 	}
@@ -727,15 +648,12 @@ function dpsp_round_share_counts( $share_count, $location = '' ) {
 	}
 
 	/**
-	 * Filter the precision at which the number should be rounded
-	 *
+	 * Filter the precision at which the number should be rounded.
 	 * @param int $round_precision
-	 *
 	 */
 	$round_precision = apply_filters( 'dpsp_share_counts_round_precision', 1 );
 
 	if ( is_array( $share_count ) ) {
-
 		foreach ( $share_count as $key => $count ) {
 
 			if ( $count / 1000000 >= 1 ) {
@@ -745,7 +663,6 @@ function dpsp_round_share_counts( $share_count, $location = '' ) {
 			}
 		}
 	} else {
-
 		if ( $share_count / 1000000 >= 1 ) {
 			$share_count = number_format( $share_count / 1000000, $round_precision ) . 'M';
 		} elseif ( $share_count / 1000 >= 1 ) {
@@ -754,17 +671,14 @@ function dpsp_round_share_counts( $share_count, $location = '' ) {
 	}
 
 	return $share_count;
-
 }
 
-
 /**
- * Listens for the Facebook response with the access code from the Grow Social by Mediavine app
- *
+ * Listens for the Facebook response with the access code from the Grow Social by Mediavine app.
  */
 function dpsp_capture_authorize_facebook_access_token() {
-
-	if ( empty( $_GET['tkn'] ) || ! wp_verify_nonce( $_GET['tkn'], 'dpsp_authorize_facebook_app' ) ) {
+	$token = filter_input( INPUT_GET, 'tkn' );
+	if ( empty( $token ) || ! wp_verify_nonce( $token, 'dpsp_authorize_facebook_app' ) ) {
 		return;
 	}
 
@@ -777,12 +691,11 @@ function dpsp_capture_authorize_facebook_access_token() {
 	}
 
 	$facebook_access_token = [
-		'access_token' => sanitize_text_field( $_GET['facebook_access_token'] ),
-		'expires_in'   => time() + absint( $_GET['expires_in'] ),
+		'access_token' => sanitize_text_field( filter_input( INPUT_GET, 'facebook_access_token' ) ),
+		'expires_in'   => time() + absint( filter_input( INPUT_GET, 'expires_in' ) ),
 	];
 
 	update_option( 'dpsp_facebook_access_token', $facebook_access_token );
-
 	wp_redirect(
 		add_query_arg(
 			[
@@ -794,7 +707,6 @@ function dpsp_capture_authorize_facebook_access_token() {
 		)
 	);
 	exit;
-
 }
 
 /**
@@ -804,12 +716,11 @@ function dpsp_capture_authorize_facebook_access_token() {
  * This function migrates the value saved in the Facebook App token transient to an option.
  *
  * @todo This function can be removed sometime in the future, as it won't be needed anymore.
- *         The token is saved in a token once every two months, because it expires and it needs manual
- *         reauthorization. This code was added to Pro on the 5th of February 2020 and to Free on the 1st of December 2020.
- *
+ *       The token is saved in a token once every two months, because it expires and it needs
+ *       manual reauthorization. This code was added to Pro on the 5th of February 2020 and to Free
+ *       on the 1st of December 2020.
  */
 function dpsp_migrate_facebook_access_token_transient_to_option() {
-
 	// Get the access token saved in transient
 	$facebook_access_token = get_transient( 'dpsp_facebook_access_token' );
 
@@ -823,44 +734,39 @@ function dpsp_migrate_facebook_access_token_transient_to_option() {
 
 	// Delete the transient value altogether
 	delete_transient( 'dpsp_facebook_access_token' );
-
 }
 
 /**
  * Returns the share count saved for a post given the post_id and the
- * network we wish to retreive the value for
+ * network we wish to retreive the value for.
  *
  * @param int post_id            - id of the post
  * @param string $network_slug - slug of the social network
- *
  * @return mixed                - bool false if something went wrong, and int if everything went well
- *
  * @deprecated 2.6.0
- *
  */
 function dpsp_get_post_share_count( $post_id, $network_slug ) {
-
 	if ( ! isset( $post_id ) && ! isset( $network_slug ) ) {
 		return false;
 	}
 
 	$shares = dpsp_get_post_share_counts( $post_id );
-
-	if ( isset( $shares[ $network_slug ] ) && in_array( $network_slug, dpsp_get_networks_with_social_count() ) ) {
+	if ( isset( $shares[ $network_slug ] ) && in_array( $network_slug, dpsp_get_networks_with_social_count(), true ) ) {
 		return $shares[ $network_slug ];
 	} else {
 		return false;
 	}
-
-}
-
-function dpsp_invalidate_all_share_counts() {
-	Share_Counts::invalidate_all();
-
 }
 
 /**
- * Register hooks for functions-share-counts.php
+ *
+ */
+function dpsp_invalidate_all_share_counts() {
+	Share_Counts::invalidate_all();
+}
+
+/**
+ * Register hooks for functions-share-counts.php.
  */
 function dpsp_register_functions_share_counts() {
 	add_action( 'wp_head', 'dpsp_refresh_post_share_counts', 10 );

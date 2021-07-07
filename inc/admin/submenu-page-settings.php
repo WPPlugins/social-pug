@@ -100,7 +100,7 @@ function dpsp_update_serial_key_status( $old_settings = [], $new_settings = [] )
  */
 function dpsp_add_serial_status_icon( $slug, $type, $name ) {
 
-	if ( $slug != 'serial-key' ) {
+	if ( 'serial-key' === $slug ) {
 		return;
 	}
 
@@ -118,10 +118,10 @@ function dpsp_add_serial_status_icon( $slug, $type, $name ) {
 	switch ( $dpsp_serial_status ) {
 		case 1:
 		case 2:
-			echo '<div id="dpsp-serial-key-status" class="dpsp-valid"><span title="' . __( 'Serial key is valid.', 'social-pug' ) . '" class="dashicons dashicons-yes"></span><span>' . __( 'Serial key is valid.', 'social-pug' ) . '</span></div>';
+			echo '<div id="dpsp-serial-key-status" class="dpsp-valid"><span title="' . esc_html__( 'Serial key is valid.', 'social-pug' ) . '" class="dashicons dashicons-yes"></span><span>' . esc_html__( 'Serial key is valid.', 'social-pug' ) . '</span></div>';
 			break;
 		default:
-			echo '<div id="dpsp-serial-key-status" class="dpsp-invalid"><span title="' . __( 'Serial key is invalid or expired.', 'social-pug' ) . '" class="dashicons dashicons-warning"></span><span>' . __( 'Serial key is invalid or expired.', 'social-pug' ) . '</span></div>';
+			echo '<div id="dpsp-serial-key-status" class="dpsp-invalid"><span title="' . esc_html__( 'Serial key is invalid or expired.', 'social-pug' ) . '" class="dashicons dashicons-warning"></span><span>' . esc_html__( 'Serial key is invalid or expired.', 'social-pug' ) . '</span></div>';
 			break;
 	}
 }

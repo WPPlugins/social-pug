@@ -4,18 +4,20 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit2a827f078a498f337ddb381db9bfa4f6
+class ComposerStaticInitceee354d7df13b453436717a8dc0b289
 {
     public static $files = array (
+        'bda24f59d7a3a75993aec917eda2b203' => __DIR__ . '/..' . '/kernl/kernl-update-checker/load-v4p10.php',
         '673039df3db79b49f4ab2b0268bae29c' => __DIR__ . '/../..' . '/inc/functions.php',
         '8807b4c04000a1194d2d3e46e190642d' => __DIR__ . '/../..' . '/inc/functions-admin.php',
         '9431618cffb341c7b079bc855a124994' => __DIR__ . '/../..' . '/inc/functions-cron.php',
+        'f08cc1261833be113030f63a907fa9b7' => __DIR__ . '/../..' . '/inc/functions-feature-flags.php',
         'd7f21f8f8f4e87e3a2d19e25d16eba54' => __DIR__ . '/../..' . '/inc/functions-frontend.php',
         'b30b304b181d47e03503002ed4856f56' => __DIR__ . '/../..' . '/inc/functions-mobile.php',
         '0199076cb817bc1a1aca711f6058745b' => __DIR__ . '/../..' . '/inc/functions-post.php',
+        'e48d339910fe812429cff89f9851a087' => __DIR__ . '/../..' . '/inc/functions-requirements.php',
         'f2edb8027236c8c711e1f7cffda2ff9a' => __DIR__ . '/../..' . '/inc/functions-share-counts.php',
         '8c6e87242645a9c24550b98118099041' => __DIR__ . '/../..' . '/inc/functions-tools.php',
-        'bd7392a17af003bbab7ee899aa1b6ba2' => __DIR__ . '/../..' . '/inc/functions-version-update.php',
         '01e75c635eab231064fb923b17fa4f69' => __DIR__ . '/../..' . '/inc/admin/admin-metaboxes.php',
         '329621e2ffde4bb144b241c3666063c6' => __DIR__ . '/../..' . '/inc/admin/admin-widgets.php',
         '411d60c3fc59426059680f869e27bf49' => __DIR__ . '/../..' . '/inc/admin/submenu-page-debugger.php',
@@ -31,24 +33,38 @@ class ComposerStaticInit2a827f078a498f337ddb381db9bfa4f6
         '51ea10a46e6198acfcf723faa931495f' => __DIR__ . '/../..' . '/inc/tools/share-inline-content/functions-frontend.php',
         'a4c72256e0abdf11dad0ff8ae2dfc601' => __DIR__ . '/../..' . '/inc/tools/share-inline-content/share-inline-content.php',
         '1f394fb0261c91f24507a674b458d567' => __DIR__ . '/../..' . '/inc/tools/share-inline-content/submenu-page-content.php',
+        '84d2158146f1b9e9044208b2821be349' => __DIR__ . '/../..' . '/inc/api/v1/settings-args.php',
+        'a5d80a71c035efffd324fa7167879b90' => __DIR__ . '/../..' . '/inc/api/v1/settings-schema.php',
+        '639f5cbb77084c92a89673e975dcfcd3' => __DIR__ . '/../..' . '/inc/api/v1/settings-partials.php',
     );
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'DPSP_Network_Buttons_Outputter' => __DIR__ . '/../..' . '/inc/class-buttons-outputter.php',
-        'DPSP_Social_Media_Follow_Buttons' => __DIR__ . '/../..' . '/inc/tools/follow-widget/admin-widget-follow.php',
+        'DPSP_Network_Buttons_Outputter' => __DIR__ . '/../..' . '/inc/class-dpsp-network-buttons-outputter.php',
+        'DPSP_Social_Media_Follow_Buttons' => __DIR__ . '/../..' . '/inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php',
         'DPSP_Top_Shared_Posts' => __DIR__ . '/../..' . '/inc/widgets/class-dpsp-top-shared-posts.php',
+        'General_Settings' => __DIR__ . '/../..' . '/inc/class-general-settings.php',
+        'Mediavine\\Grow\\Admin_Notices' => __DIR__ . '/../..' . '/inc/class-admin-notices.php',
         'Mediavine\\Grow\\Asset_Loader' => __DIR__ . '/../..' . '/inc/class-asset-loader.php',
         'Mediavine\\Grow\\Color_Utilities' => __DIR__ . '/../..' . '/inc/class-color-utilities.php',
+        'Mediavine\\Grow\\Compatibility' => __DIR__ . '/../..' . '/inc/class-compatibility.php',
         'Mediavine\\Grow\\Custom_Color' => __DIR__ . '/../..' . '/inc/class-custom-color.php',
         'Mediavine\\Grow\\Frontend_Content' => __DIR__ . '/../..' . '/inc/tools/share-inline-content/functions-frontend.php',
         'Mediavine\\Grow\\Frontend_Data' => __DIR__ . '/../..' . '/inc/class-frontend-data.php',
+        'Mediavine\\Grow\\Has_Settings_API' => __DIR__ . '/../..' . '/inc/interface-has-settings-api.php',
+        'Mediavine\\Grow\\Icon' => __DIR__ . '/../..' . '/inc/class-icon.php',
+        'Mediavine\\Grow\\Icons' => __DIR__ . '/../..' . '/inc/class-icons.php',
         'Mediavine\\Grow\\Integrations\\Container' => __DIR__ . '/../..' . '/inc/integrations/class-container.php',
         'Mediavine\\Grow\\Integrations\\Integration' => __DIR__ . '/../..' . '/inc/integrations/class-integration.php',
         'Mediavine\\Grow\\Integrations\\MV_Create' => __DIR__ . '/../..' . '/inc/integrations/class-mv-create.php',
         'Mediavine\\Grow\\Integrations\\MV_Trellis' => __DIR__ . '/../..' . '/inc/integrations/class-mv-trellis.php',
+        'Mediavine\\Grow\\Meta_Tags' => __DIR__ . '/../..' . '/inc/class-meta-tags.php',
         'Mediavine\\Grow\\Mobile_Detect' => __DIR__ . '/../..' . '/inc/class-mobile-detect.php',
+        'Mediavine\\Grow\\Network' => __DIR__ . '/../..' . '/inc/networks/class-network.php',
+        'Mediavine\\Grow\\Network_Icons' => __DIR__ . '/../..' . '/inc/networks/class-network-icons.php',
+        'Mediavine\\Grow\\Networks' => __DIR__ . '/../..' . '/inc/networks/class-networks.php',
         'Mediavine\\Grow\\Settings' => __DIR__ . '/../..' . '/inc/class-settings.php',
+        'Mediavine\\Grow\\Settings_API' => __DIR__ . '/../..' . '/inc/class-settings-api.php',
         'Mediavine\\Grow\\Share_Counts' => __DIR__ . '/../..' . '/inc/class-share-counts.php',
         'Mediavine\\Grow\\Tools\\Floating_Sidebar' => __DIR__ . '/../..' . '/inc/tools/share-floating-sidebar/class-floating-sidebar.php',
         'Mediavine\\Grow\\Tools\\Follow_Widget' => __DIR__ . '/../..' . '/inc/tools/follow-widget/class-follow-widget.php',
@@ -56,16 +72,19 @@ class ComposerStaticInit2a827f078a498f337ddb381db9bfa4f6
         'Mediavine\\Grow\\Tools\\Inline_Content' => __DIR__ . '/../..' . '/inc/tools/share-inline-content/class-inline-content.php',
         'Mediavine\\Grow\\Tools\\Pinterest' => __DIR__ . '/../..' . '/inc/tools/share-images-pinterest/class-pinterest.php',
         'Mediavine\\Grow\\Tools\\Pop_Up' => __DIR__ . '/../..' . '/inc/tools/share-pop-up/class-pop-up.php',
+        'Mediavine\\Grow\\Tools\\Post_Image_URL_Map' => __DIR__ . '/../..' . '/inc/tools/share-images-pinterest/class-post-image-url-map.php',
         'Mediavine\\Grow\\Tools\\Renderable' => __DIR__ . '/../..' . '/inc/tools/trait-renderable.php',
         'Mediavine\\Grow\\Tools\\Sticky_Bar' => __DIR__ . '/../..' . '/inc/tools/share-sticky-bar/class-sticky-bar.php',
         'Mediavine\\Grow\\Tools\\Tool' => __DIR__ . '/../..' . '/inc/tools/class-tool.php',
         'Mediavine\\Grow\\Tools\\Toolkit' => __DIR__ . '/../..' . '/inc/tools/class-toolkit.php',
+        'Mediavine\\Grow\\View_Loader' => __DIR__ . '/../..' . '/inc/class-view-loader.php',
+        'Social_Pug' => __DIR__ . '/../..' . '/inc/class-social-pug.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInit2a827f078a498f337ddb381db9bfa4f6::$classMap;
+            $loader->classMap = ComposerStaticInitceee354d7df13b453436717a8dc0b289::$classMap;
 
         }, null, ClassLoader::class);
     }

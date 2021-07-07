@@ -1,199 +1,183 @@
 <?php
-
 namespace Mediavine\Grow\Integrations;
 
-use function add_filter;
-use function apply_filters;
-use function wp_kses_post;
+use Mediavine\Grow\Frontend_Content;
+use Mediavine\Grow\View_Loader;
 
-if ( class_exists( '\Mediavine\Grow\Integrations\Integration' ) ) {
+/**
+ * Class MV_Trellis
+ *
+ * @package Mediavine\Grow\Integrations
+ */
+class MV_Trellis extends Integration {
+
+	/** @var string[] */
+	public $locations = [
+		'inline_content_frontend',
+		'output_pinterest_content_markup',
+		'output_sticky_bar_content_markup',
+	];
+
+	/** @var null */
+	private static $instance = null;
+
+	/** @var string[] $inline_content Holds output of inline content positions */
+	private $inline_content = [];
+
+	/** @var array $inline_content_settings Holds settings for inline content location */
+	private $inline_content_settings = [];
+
 	/**
-	 * Class MV_Trellis
 	 *
-	 * @package Mediavine\Grow\Integrations
+	 *
+	 * @return Container|MV_Trellis|\Social_Pug|null
 	 */
-	class MV_Trellis extends Integration {
-
-		/** @var string[]  */
-		public $locations = [ 'inline_content_frontend', 'output_pinterest_content_markup', 'output_sticky_bar_content_markup' ];
-
-		/** @var  */
-		private $output_top;
-
-		/** @var  */
-		private $output_bottom;
-
-		/** @var null  */
-		private static $instance = null;
-
-		/**
-		 * @return Container|MV_Trellis|\Social_Pug|null
-		 */
-		public static function get_instance() {
-			if ( null === self::$instance ) {
-			 	self::$instance = new self;
-				self::$instance->init();
-			}
-			return self::$instance;
+	public static function get_instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self;
+			self::$instance->init();
 		}
 
-		/**
-		 *
-		 */
-		public function init() {
-			add_filter( 'mv_trellis_css_bypass', [ $this, 'css_bypass' ] );
-			add_filter( 'mv_trellis_disable_lazy_load_classes', [ $this, 'lazyload_bypass' ] );
+		return self::$instance;
+	}
+
+	/**
+	 *
+	 */
+	public function init() {
+		add_filter( 'mv_trellis_css_allowlist', [ $this, 'css_bypass' ] );
+		add_filter( 'mv_trellis_disable_lazy_load_classes', [ $this, 'lazyload_bypass' ] );
+		if ( dpsp_is_location_active( 'share_content' ) ) {
+			$this->inline_content          = [
+				'top'    => '',
+				'bottom' => '',
+			];
+			$this->inline_content_settings = Frontend_Content::get_prepared_settings();
 		}
 
-		/**
-		 * @return bool|mixed
-		 */
-		public function should_run() {
-			return class_exists( 'Mediavine\Trellis\Post_Meta' );
-		}
+	}
 
-		/**
-		 *
-		 */
-		public function inline_content_frontend() {
+	/**
+	 *
+	 *
+	 * @return bool|mixed
+	 */
+	public function should_run() {
+		return class_exists( 'Mediavine\Trellis\Post_Meta' );
+	}
+
+	/**
+	 * Add filters to trellis hooks, this function called automatically by the integration container.
+	 *
+	 * Trellis has a new hook to output content in its own aside container before the content,
+	 * so we use that if it's available.
+	 */
+	public function inline_content_frontend() {
+		if ( function_exists( 'mvt_aside_before_entry_content' ) ) {
+			add_filter( 'tha_aside_before_entry_content', [ $this, 'inline_content_share_top' ] );
+			add_filter( 'tha_aside_after_entry_content', [ $this, 'inline_content_share_bottom' ] );
+		} else {
 			add_filter( 'tha_entry_before', [ $this, 'inline_content_share_top' ] );
 			add_filter( 'tha_entry_after', [ $this, 'inline_content_share_bottom' ] );
 		}
+	}
 
-		/**
-		 *
-		 */
-		public function inline_content_share_top() {
-			if ( $this->share_content() ) {
-				echo wp_kses_post( $this->output_top );
-			}
+	/**
+	 * Echo the top inline content position if it is enabled.
+	 */
+	public function inline_content_share_top() {
+		echo wp_kses( $this->get_inline_content_position( 'top' ), View_Loader::get_allowed_tags() );
+	}
+
+	/**
+	 *  Echo the bottom inline content position if it is enabled.
+	 */
+	public function inline_content_share_bottom() {
+		echo wp_kses( $this->get_inline_content_position( 'bottom' ), View_Loader::get_allowed_tags() );
+	}
+
+	/**
+	 * Get the HTML output for a specific inline content position.
+	 *
+	 * @param string $position Which position to get, 'top' or 'bottom' are the only valid values
+	 * @return string
+	 */
+	private function get_inline_content_position( $position ) {
+		// Make sure we are in a valid post and we should be outputting these buttons
+		if ( $this->should_inline_content_output() ) {
+			return '';
+		}
+		// If this position is not set to output return an empty string
+		if ( $position !== $this->inline_content_settings['display']['position'] && 'both' !== $this->inline_content_settings['display']['position'] ) {
+			return '';
 		}
 
-		/**
-		 *
-		 */
-		public function inline_content_share_bottom() {
-			if ( $this->share_content() ) {
-				echo wp_kses_post( $this->output_bottom );
-			}
+		// Check to see if we already might have the output before calculating it again
+		if ( ! isset( $this->inline_content[ $position ] ) || empty( $this->inline_content[ $position ] ) ) {
+			$this->inline_content[ $position ] = View_Loader::get_view(
+				'/inc/tools/share-inline-content/views/frontend.php', [
+					'settings'        => $this->inline_content_settings,
+					'wrapper_classes' => Frontend_Content::get_wrapper_classes( $this->inline_content_settings ),
+					'position'        => $position,
+				]
+			);
 		}
 
-		/**
-		 * @return bool
-		 */
-		function share_content() {
-		    if ( $this->output_top && $this->output_bottom ) {
-		  	    return true;
-		    }
+		return $this->inline_content[ $position ];
 
-			if ( ! dpsp_is_tool_active( 'share_content' ) ) {
-				return false;
-			}
+	}
 
-			if ( ! dpsp_is_location_displayable( 'content' ) ) {
-				return false;
-			}
-
-			// Get saved settings
-			$settings = dpsp_get_location_settings( 'content' );
-
-			// Get the post object
-			$post_obj = dpsp_get_current_post();
-
-			if ( ! $post_obj ) {
-				return false;
-			}
-
-			global $post;
-
-			if ( $post_obj->ID !== $post->ID ) {
-				return false;
-			}
-
-			// Return the content if the output for this callback isn't permitted by filters
-			// This filter has been added for edge cases
-			if ( false === apply_filters( 'dpsp_output_the_content_callback', true ) ) {
-				return false;
-			}
-
-			// Set output
-			$output = '';
-
-			// Classes for the wrapper
-			$wrapper_classes   = [ 'dpsp-content-wrapper' ];
-			$wrapper_classes[] = ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' );
-			$wrapper_classes[] = ( isset( $settings['display']['size'] ) ? 'dpsp-size-' . $settings['display']['size'] : 'dpsp-size-medium' );
-			$wrapper_classes[] = ( isset( $settings['display']['spacing'] ) ? 'dpsp-has-spacing' : '' );
-			$wrapper_classes[] = ( isset( $settings['display']['show_labels'] ) || isset( $settings['display']['show_count'] ) ? '' : 'dpsp-no-labels' );
-			$wrapper_classes[] = ( isset( $settings['display']['show_count'] ) ? 'dpsp-has-buttons-count' : '' );
-			$wrapper_classes[] = ( isset( $settings['display']['show_mobile'] ) ? 'dpsp-show-on-mobile' : 'dpsp-hide-on-mobile' );
-
-			// Button total share counts
-			$minimum_count    = ( ! empty( $settings['display']['minimum_count'] ) ? (int) $settings['display']['minimum_count'] : 0 );
-			$show_total_count = ( $minimum_count <= (int) dpsp_get_post_total_share_count() && ! empty( $settings['display']['show_count_total'] ) ? true : false );
-
-			$wrapper_classes[] = ( $show_total_count ? 'dpsp-show-total-share-count' : '' );
-			$wrapper_classes[] = ( $show_total_count ? ( ! empty( $settings['display']['total_count_position'] ) ? 'dpsp-show-total-share-count-' . $settings['display']['total_count_position'] : 'dpsp-show-total-share-count-before' ) : '' );
-
-			// Button styles
-			$wrapper_classes[] = ( isset( $settings['button_style'] ) ? 'dpsp-button-style-' . $settings['button_style'] : '' );
-
-			$wrapper_classes = implode( ' ', array_filter( $wrapper_classes ) );
-
-			// Output total share counts
-			if ( $show_total_count ) {
-				$output .= dpsp_get_output_total_share_count( 'content' );
-			}
-
-			// Gets the social network buttons
-			if ( isset( $settings['networks'] ) ) {
-				$output .= dpsp_get_output_network_buttons( $settings, 'share', 'content' );
-			}
-
-			$output = apply_filters( 'dpsp_output_front_end_content', $output );
-
-			// Wrap output for top and bottom cases
-			$this->output_top    = '<div id="dpsp-content-top" class="' . $wrapper_classes . '">' . $output . '</div>';
-			$this->output_bottom = '<div id="dpsp-content-bottom" class="' . $wrapper_classes . '">' . $output . '</div>';
-
-			// Share text
-			if ( ! empty( $settings['display']['message'] ) ) {
-				$share_text = '<p class="dpsp-share-text ' . ( isset( $settings['display']['show_mobile'] ) ? '' : 'dpsp-hide-on-mobile' ) . '">' . esc_attr( apply_filters( 'gettext', $settings['display']['message'], $settings['display']['message'], 'social-pug' ) ) . '</p>';
-
-				$this->output_top    = $share_text . $this->output_top;
-				$this->output_bottom = $share_text . $this->output_bottom;
-			}
-
-			// Filter out content that shouldn't be output
-			$should_output_top    = $settings['display']['position'] == 'top' || $settings['display']['position'] == 'both';
-			$should_output_bottom = $settings['display']['position'] == 'bottom' || $settings['display']['position'] == 'both';
-
-			$this->output_top    = $should_output_top ? $this->output_top : '';
-			$this->output_bottom = $should_output_bottom ? $this->output_bottom : '';
-
-			return true;
+	/**
+	 * Whether or not the inline content should be output.
+	 *
+	 * @return bool
+	 */
+	private static function should_inline_content_output() {
+		if ( ! dpsp_is_tool_active( 'share_content' ) ) {
+			return false;
 		}
 
-		/**
-		 *
-		 *
-		 * @param array $bypass
-		 * @return array
-		 */
-		public function css_bypass( $bypass = [] ) {
-			$bypass[] = '((\.|#)?dpsp-(pin-it|pop-up|button-style|network|floating|animation|column|hide|has-button|position)[a-z-0-9]*)';
-			return $bypass;
+		if ( ! dpsp_is_location_displayable( 'content' ) ) {
+			return false;
 		}
 
-		/**
-		 *
-		 *
-		 * @param array $bypass
-		 * @return array
-		 */
-		public function lazyload_bypass( $bypass = [] ) {
-			$bypass[] = 'dpsp-post-pinterest-image-hidden-inner';
-			return $bypass;
+		// Get the post object
+		$post_obj = dpsp_get_current_post();
+
+		if ( ! $post_obj ) {
+			return false;
 		}
+
+		global $post;
+
+		if ( $post_obj->ID !== $post->ID ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 *
+	 *
+	 * @param array $bypass
+	 * @return array
+	 */
+	public static function css_bypass( $bypass = [] ) {
+		$bypass[] = '((\.|#)?dpsp-(pin-it|pop-up|button-style|network|floating|animation|column|hide|has-button|position)[a-z-0-9]*)';
+
+		return $bypass;
+	}
+
+	/**
+	 *
+	 *
+	 * @param array $bypass
+	 * @return array
+	 */
+	public static function lazyload_bypass( $bypass = [] ) {
+		$bypass[] = 'dpsp-post-pinterest-image-hidden-inner';
+
+		return $bypass;
 	}
 }

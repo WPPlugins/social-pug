@@ -5,48 +5,52 @@
  *
  */
 function dpsp_ajax_send_feedback() {
-
-	if( empty( $_POST['dpsp_token'] ) || ! wp_verify_nonce( $_POST['dpsp_token'], 'dpsp_feedback_form' ) ) {
+	$dpsp_token = filter_input( INPUT_POST, 'dpsp_token' );
+	if ( empty( $dpsp_token ) || ! wp_verify_nonce( $dpsp_token, 'dpsp_feedback_form' ) ) {
 		echo 0;
 		wp_die();
 	}
 
-	$_POST = stripslashes_deep( $_POST );
+	$post = stripslashes_deep( $_POST );
 
-	if( empty( $_POST['user_email'] ) ) {
+	if ( empty( $post['user_email'] ) ) {
 		echo 0;
 		wp_die();
 	}
+
+	$email = $post['user_email']; // Input var okay; sanitization okay.
 
 	// Set headers
-	$headers = array(
-		"From: " . sanitize_email( $_POST['user_email'] ),
-		"Reply-To: " . sanitize_email( $_POST['user_email'] ),
-	);
+	$headers = [
+		'From: ' . sanitize_email( $email ),
+		'Reply-To: ' . sanitize_email( $email ),
+	];
+
+	$type = $post['type']; // Input var okay; sanitization okay.
 
 	// Message type
 	$message  = 'Type:';
-    $message .= "\n";
-    $message .= "---------------------------------------------------------";
-    $message .= "\n";
-    $message .= sanitize_text_field( $_POST['type'] );
+	$message .= "\n";
+	$message .= '---------------------------------------------------------';
+	$message .= "\n";
+	$message .= sanitize_text_field( $type );
 
+	$msg = $post['message'];  // Input var okay; sanitization okay.
 	// Message content
-    $message .= "\n\r";
-    $message .= 'Message:';
-    $message .= "\n";
-    $message .= "---------------------------------------------------------";
-    $message .= "\n";
-    $message .= sanitize_text_field( $_POST['message'] );
+	$message .= "\n\r";
+	$message .= 'Message:';
+	$message .= "\n";
+	$message .= '---------------------------------------------------------';
+	$message .= "\n";
+	$message .= sanitize_text_field( $msg );
 
-    // Message user email
-    $message .= "\n\r";
-    $message .= 'User email:';
-    $message .= "\n";
-    $message .= "---------------------------------------------------------";
-    $message .= "\n";
-    $message .= sanitize_text_field( $_POST['user_email'] );
-
+	// Message user email
+	$message .= "\n\r";
+	$message .= 'User email:';
+	$message .= "\n";
+	$message .= '---------------------------------------------------------';
+	$message .= "\n";
+	$message .= sanitize_text_field( $email );
 
 	// Send the email
 	$sent = wp_mail( 'grow@mediavine.com', 'Grow Social by Mediavine User Feedback', $message, $headers );

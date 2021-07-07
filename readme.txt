@@ -1,8 +1,9 @@
-=== Grow by Mediavine ===
+=== Grow Social ===
 Contributors: Mediavine, iova.mihai
 Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
-Requires at least: 3.1
-Tested up to: 5.6.0
+Requires at least: 4.7
+Tested up to: 5.7.2
+Requires PHP: 5.4.45
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -12,9 +13,9 @@ The best social sharing plugin for your WordPress website and the only social sh
 == Description ==
 **The Best Looking Social Sharing Buttons**
 
-Grow by Mediavine is one of the easiest to use social sharing plugins available. It lets you add highly customizable social share buttons that will integrate beautifully with your website's design, leading to increased interactions and social media shares.
+Grow Social by Mediavine is one of the easiest to use social sharing plugins available. It lets you add highly customizable social share buttons that will integrate beautifully with your website's design, leading to increased interactions and social media shares.
 
-The free version of the plugin comes with five of the biggest social media platforms, mainly Facebook, Twitter, Google+, Pinterest and LinkedIn.
+The free version of the plugin comes with five of the biggest social media platforms, mainly Facebook, Twitter, Pinterest and LinkedIn.
 
 For each social media platform you can customize the social share button to your liking. You can choose to have a simple social media icon share button, a share button with a bold label to catch the eye and even social sharing buttons with social share counts, so that you visitors have social media proof.
 
@@ -29,17 +30,17 @@ You can place the social sharing buttons before and after the post content or ha
 * **Floating Sidebar Social Share Buttons** - Make the social share buttons follow the user as he/she scrolls up and down your webpage by adding floating buttons on the left or right side of the screen
 * **Social Share Counts and Total Share Counts** - Display social share counts for all social media networks, including Twitter
 * **Editable Button Labels** - Edit the labels that appear in the share buttons, to maximize your engagement
-* **Retina Ready Sharp Share Icons** - Grow by Mediavine uses an icon font to display the best looking social media icons on any screen
+* **Retina Ready Sharp Share Icons** - Grow Social by Mediavine uses an icon font to display the best looking social media icons on any screen
 
 = Premium Features =
-* **10+ Social Media Networks more** - Reach more people by adding any of the following social share networks StumbleUpon, Reddit, VK, Yummly, WhatsApp, Buffer, Telegram, Flipboard, Pocket, Tumblr and Email
-* **Mobile Sticky Footer Social Share Buttons** - Your website needs to be mobile ready and Grow by Mediavine is here to help
+* **10+ Social Media Networks more** - Reach more people by adding any of the following social share networks Reddit, VK, Yummly, WhatsApp, Buffer, Telegram, Flipboard, Pocket, Tumblr and Email
+* **Mobile Sticky Footer Social Share Buttons** - Your website needs to be mobile ready and Grow Social by Mediavine is here to help
 * **Pop-Up Social Share Buttons** - Trigger a pop-up with the social sharing buttons when a user does an action 
 * **Custom Button Colors and Hover Colors** - The social networks colors are beautiful, but you don't have to limit yourself. Add any color to your social share buttons to match your website's design.
-* **Shortcode for Social Share Buttons** - Place the buttons anywhere in your template files or the body of your content with the [socialpug_share] shortcode
+* **Shortcode for Social Share Buttons** - Place the buttons anywhere in your template files or the body of your content with the [mv_grow_share] shortcode
 * **Link Shortening through Bitly** - Hide long URL's behind their shorter version with the Bitly integration
 * **Google Analytics UTM tracking** - Track the source of your incoming traffic with the help of the Google Analytics UTM parameters
-* **Social Media Follow Buttons Widget** - Place social media follow buttons for the following social media networks: Facebook, Twitter, Google+, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly and Behance. Use the [socialpug_follow] shortcode to place the follow buttons anywere in your template files
+* **Social Media Follow Buttons Widget** - Place social media follow buttons for the following social media networks: Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly and Behance. Use the [mv_grow_follow] shortcode to place the follow buttons anywere in your template files
 * **Sharable Quotes ( Click to Tweet ) Feature** - Let your readers easily share a custom tweet with just one click
 * **Top Social Media Shared Posts Widget** - Want to showcase your most social shared articles? No problem. You can use this widget in any widget area to add your top shared posts
 * **Import / Export Settings** - Move all the settings from one website to another with just a few clicks
@@ -56,11 +57,11 @@ Let your users share your posts on Twitter with just one click.
 Customize the social media images and descriptions that your users share on their social media profiles.
 
 = Help us Translate =
-We want to reach as many people as possible. Help us translate the plugin in your language and get a 20% discount code for your premium purchases. Contact us here: http://devpups.com/support/
+We want to reach as many people as possible. Help us translate the plugin in your language and get a 20% discount code for your premium purchases. Contact us here: grow@mediavine.com
 
 = Documentation =
 
-http://docs.devpups.com/
+https://product-help.mediavine.com/
 
 = Website =
 
@@ -77,19 +78,15 @@ https://marketplace.mediavine.com/grow-social-pro/
 
 = What social sharing buttons are supported? =
 
-We currently support Facebook, Twitter, Google+, Pinterest and LinkedIn as social sharing buttons in the free version. The Pro version adds many more social media networks for both social sharing and social follow.
-
-= Can I activate tweet count for my Twitter social sharing button? =
-
-Twitter has officially removed support for the tweet count of a URL. Luckily a third party application, namely OpenShareCount, has come to provide an alternative solution. Grow by Mediavine has partnered with OpenShareCount to provide social sharing proof for your Twitter social sharing button.
+We currently support Facebook, Twitter, Pinterest and LinkedIn as social sharing buttons in the free version. The Pro version adds many more social media networks for both social sharing and social follow.
 
 = Can I customize the social information that is being shared on social media? =
 
-By default Grow by Mediavine will use the post's title and featured image to populate what is being shared on the social platforms. If you wish to have full control on what gets shared when a visitor uses the social sharing buttons, please visit our website and check out Grow by Mediavine premium.
+By default Grow Social will use the post's title and featured image to populate what is being shared on the social platforms. If you wish to have full control on what gets shared when a visitor uses the social sharing buttons, please visit our website and check out Grow Social Pro.
 
 = Will your social sharing plugin slow down my website? =
 
-No. Grow by Mediavine is a lightweight plugin that was built with efficiency in mind. Unlike other social sharing plugins, Grow by Mediavine will not slow down your website.
+No. Grow Social is a lightweight plugin that was built with efficiency in mind. Unlike other social sharing plugins, Grow Social will not slow down your website.
 
 = Can I place the social share buttons only on posts and pages? =
 
@@ -106,17 +103,41 @@ You can place both the inline social share buttons and the floating sidebar soci
 == Changelog ==
 [Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
 
-= 1.18.2
+= 1.19.0 =
+* FEATURE: New setting to allow a second render to fix issues with missing inline content buttons on theme conflicts
+* FEATURE: Added new hook to allow plugin authors to exclude their custom post-types from being scraped by Facebook's API
+* FEATURE: Add setting to hide Floating Sidebar when it reaches a certain element, configurable in the settings.
+* FEATURE: Switches all users to optimized javascript with ability to roll back to jQuery until July 2021
+* FEATURE: Add feature flag capabilities for beta program.
+* FEATURE: Update Facebook Graph API Version
+* FEATURE: Add Settings API
+* FEATURE: Grow.me now available as a network for sharing
+* FIX: Added wprm_recipe to post-type exclusion array to prevent calls to Facebook's API
+* FIX: Fixes issue where missing Facebook token would cause 400 errors when updating share counts
+* FIX: Fixes issue with broken Inline Content buttons on WooCommerce products
+* FIX: Fixed an issue where individual share-counts were not displaying when the Minimum Share Count field was filled out.
+* FIX: Trigger attributes for Floating Sidebar
+* FIX: Hide Grow sharing elements from printers
+* FIX: Resolved an issue where share count numbers were overflowing buttons on certain style variations.
+* FIX: Resolve issue on some Trellis sites where mobile users needed to click twice on links to go to the target page.
+* FIX: Resolves an issue where old networks could cause fatal errors during share count retrieval.
+* COSMETIC: Remove Icon Font and use inline SVG for admin Icons
+* COSMETIC: Fix Floating Sidebar Icon alignment issue
+* COSMETIC: Fix gap between outline and icon on some button styles.
+* ENHANCE: Add a notification for new users to check out setup documentation.
+
+
+= 1.18.2 =
 * FIX: Fixes issue where Pinterest shares were not being calculated
 * FIX: Grow Social now checks if Facebook access token is invalid when used and marks it as expired
 * FIX: Prevents PHP notices on unique server configurations
 * FIX: Remove unneeded settings meta blocks
 
-= 1.18.1
+= 1.18.1 =
 * FIX: Issues were some tools would not be active after upgrading.
 * FIX: Prevent unnecessary calls to `wp_remote_get()` that were causing timeouts and high CPU spikes
 
-= 1.18.0 =
+= 1.8.0 =
 * FEATURE: Recommended PHP and WordPress versions have been updated to PHP 7.4 and WordPress 5.2
 * FEATURE: Add button styles and custom colors to share buttons
 * FEATURE: Rewrite button markup to be more accessible
@@ -142,7 +163,7 @@ You can place both the inline social share buttons and the floating sidebar soci
 * FIX: Ensure optimization plugins don't interfere with front end data
 
 = 1.7.0 =
-* FEATURE: Change name and branding to Grow by Mediavine
+* FEATURE: Change name and branding to Grow Social by Mediavine
 * FEATURE: Optimize Javascript
 * FEATURE: Better accessibility for share buttons
 * FIX: Ensure text remains visible during icon webfont load
@@ -280,7 +301,7 @@ You can place both the inline social share buttons and the floating sidebar soci
 * Misc: New optimised icon font for the icons, that is smaller in size
 
 = 1.1.5 =
-* New: Settings page with option to disable the Open Graph tags printed by Grow by Mediavine
+* New: Settings page with option to disable the Open Graph tags printed by Grow Social by Mediavine
 
 = 1.1.4 =
 * Misc: Code clean up and minor performance improvements

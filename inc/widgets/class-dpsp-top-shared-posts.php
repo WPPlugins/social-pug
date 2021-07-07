@@ -1,5 +1,6 @@
 <?php
 
+// For Code Sniffer.
 if ( ! class_exists( 'WP_Widget' ) ) {
 	return;
 }
@@ -66,16 +67,14 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 				]
 			);
 
-			echo ( isset( $args['before_widget'] ) ? $args['before_widget'] : '' );
-
-			echo ( isset( $args['before_title'] ) ? $args['before_title'] : '' );
-				echo ( isset( $instance['title'] ) ? $instance['title'] : '' );
-			echo ( isset( $args['after_title'] ) ? $args['after_title'] : '' );
+			echo( isset( $args['before_widget'] ) ? wp_kses_post( $args['before_widget'] ) : '' );
+			echo( isset( $args['before_title'] ) ? wp_kses_post( $args['before_title'] ) : '' );
+			echo( isset( $instance['title'] ) ? wp_kses_post( $instance['title'] ) : '' );
+			echo( isset( $args['after_title'] ) ? wp_kses_post( $args['after_title'] ) : '' );
 
 			// If there are posts loop through them and display them
 			if ( ! empty( $top_shared_posts ) ) {
 				foreach ( $top_shared_posts as $top_post ) {
-
 					$permalink = get_permalink( $top_post->ID );
 					$title     = $top_post->post_title;
 
@@ -86,70 +85,61 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 					// Open top post wrapper
 					echo '<div class="dpsp-top-shared-post">';
 
-						do_action( 'dpsp_top_shared_post_before', $top_post );
+					do_action( 'dpsp_top_shared_post_before', $top_post );
 
-						// Display post thumbnail
-					if ( $display_thumbnail == 'yes' ) {
-						echo '<a class="dpsp-top-shared-post-thumbnail" href="' . $permalink . '" title="' . $title . '">';
+					// Display post thumbnail
+					if ( 'yes' === $display_thumbnail ) {
+						echo '<a class="dpsp-top-shared-post-thumbnail" href="' . esc_url( $permalink ) . '" title="' . esc_attr( $title ) . '">';
 							echo get_the_post_thumbnail( $top_post->ID, $thumbnail_size );
 						echo '</a>';
 					}
 
-						// Display post title
-						echo '<a class="dpsp-top-shared-post-title" href="' . $permalink . '" title="' . $title . '">';
-							echo '<h3>';
-								echo $title;
-							echo '</h3>';
-						echo '</a>';
+					// Display post title
+					$format = '<a class="dpsp-top-shared-post-title" href="%s" title="%s"><h3>%s</h3></a>';
+					echo vsprintf( $format, [ // @codingStandardsIgnoreLine — variables already run through escaping
+						esc_url( $permalink ),
+						esc_attr( $title ),
+						esc_attr( $title ),
+					] );  // @codingStandardsIgnoreLine — variables already run through escaping
 
-						// Display post excerpt
-					if ( $display_excerpt == 'yes' ) {
-
+					// Display post excerpt
+					if ( 'yes' === $display_excerpt ) {
 						echo '<p class="dpsp-top-shared-post-excerpt">';
 
-							$more_string = apply_filters( 'dpsp_top_shared_posts_excerpt_more', '' );
+						$more_string = apply_filters( 'dpsp_top_shared_posts_excerpt_more', '' );
 
-							// If post excerpt is set display it
+						// If post excerpt is set display it
 						if ( ! empty( $top_post->post_excerpt ) ) {
-
-							echo $top_post->post_excerpt . $more_string;
+							echo wp_kses_post( $top_post->post_excerpt . $more_string );
+						} else {  // If post excerpt is not set generate it from the post content
+							echo wp_kses_post( wp_trim_words( $top_post->post_content, apply_filters( 'dpsp_top_shared_posts_excerpt_length', 30 ), $more_string ) );
 						}
 
-							// If post excerpt is not set generate it from the post content
-						else {
-
-							echo wp_trim_words( $top_post->post_content, apply_filters( 'dpsp_top_shared_posts_excerpt_length', 30 ), $more_string );
-
-						}
-
-							echo '</p>';
+						echo '</p>';
 
 					}
 
-						// Display total shares
-					if ( $display_share_count && $total_share_count != 0 ) {
+					// Display total shares
+					if ( $display_share_count && 0 !== $total_share_count ) {
 						echo '<p class="dpsp-top-shared-post-total-share-count">';
-							echo '<span>' . __( 'Shares: ', 'social-pug' ) . '</span>';
-							echo '<span>' . $total_share_count . '</span>';
+							echo '<span>' . esc_html__( 'Shares: ', 'social-pug' ) . '</span>';
+						echo '<span>' . esc_html( $total_share_count ) . '</span>';
 						echo '</p>';
 					}
 
-						do_action( 'dpsp_top_shared_post_after', $top_post );
+					do_action( 'dpsp_top_shared_post_after', $top_post );
 
 					// Close top post wrapper
 					echo '</div>';
 				}
 			}
 
-			echo ( isset( $args['after_widget'] ) ? $args['after_widget'] : '' );
-
+			echo( isset( $args['after_widget'] ) ? wp_kses_post( $args['after_widget'] ) : '' );
 		}
-
 	}
 
-
 	/**
-	 * Outputs the options form in the back-end
+	 * Outputs the options form in the back-end.
 	 *
 	 * @param array $instance The widget options
 	 */
@@ -165,61 +155,57 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 
 		// Widget title
 		echo '<p>';
-			echo '<label class="dpsp-widget-section-title" for="' . $this->get_field_id( 'title' ) . '">' . __( 'Title:', 'social-pug' ) . '</label>';
-			echo '<input type="text" class="widefat" id="' . $this->get_field_id( 'title' ) . '" name="' . $this->get_field_name( 'title' ) . '" value="' . $title . '" />';
+		echo '<label class="dpsp-widget-section-title" for="' . esc_attr( $this->get_field_id( 'title' ) ) . '">' . esc_html__( 'Title:', 'social-pug' ) . '</label>';
+		echo '<input type="text" class="widefat" id="' . esc_attr( $this->get_field_id( 'title' ) ) . '" name="' . esc_attr( $this->get_field_name( 'title' ) ) . '" value="' . esc_attr( $title ) . '" />';
 		echo '</p>';
 
 		// Post types to display
 		echo '<p>';
-			echo '<label class="dpsp-widget-section-title">' . __( 'Post types:', 'social-pug' ) . '</label>';
+		echo '<label class="dpsp-widget-section-title">' . esc_html__( 'Post types:', 'social-pug' ) . '</label>';
 
 		foreach ( dpsp_get_post_types() as $post_type_slug => $post_type_name ) {
-			echo '<label class="dpsp-settings-field-checkbox"><input type="checkbox" value="' . $post_type_slug . '" name="' . $this->get_field_name( 'post_types' ) . '[]" ' . ( in_array( $post_type_slug, $post_types ) ? 'checked="checked"' : '' ) . ' />' . $post_type_name . '</label>';
+			echo '<label class="dpsp-settings-field-checkbox"><input type="checkbox" value="' . esc_attr( $post_type_slug ) . '" name="' . esc_attr( $this->get_field_name( 'post_types' ) ) . '[]" ' . ( in_array( $post_type_slug, $post_types, true ) ? 'checked="checked"' : '' ) . ' />' . esc_html( $post_type_name ) . '</label>';
 		}
 		echo '</p>';
 
 		// Posts options
 		// Number of posts to show
 		echo '<p>';
-			echo '<label class="dpsp-widget-section-title">' . __( 'Post Options:', 'social-pug' ) . '</label>';
-
-			echo '<label class="dpsp-widget-label" for="' . $this->get_field_id( 'posts_count' ) . '">' . __( 'Number of posts to show: ', 'social-pug' ) . '</label>';
-			echo '<input type="text" name="' . $this->get_field_name( 'posts_count' ) . '" id="' . $this->get_field_id( 'posts_count' ) . '" size="3" value="' . $posts_count . '" /><br />';
+		echo '<label class="dpsp-widget-section-title">' . esc_html__( 'Post Options:', 'social-pug' ) . '</label>';
+		echo '<label class="dpsp-widget-label" for="' . esc_attr( $this->get_field_id( 'posts_count' ) ) . '">' . esc_html__( 'Number of posts to show: ', 'social-pug' ) . '</label>';
+		echo '<input type="text" name="' . esc_attr( $this->get_field_name( 'posts_count' ) ) . '" id="' . esc_attr( $this->get_field_id( 'posts_count' ) ) . '" size="3" value="' . esc_attr( $posts_count ) . '" /><br />';
 		echo '</p>';
 
 		// Display thumbnail
 		echo '<p>';
-			echo '<label class="dpsp-widget-label" for="' . $this->get_field_id( 'display_thumbnail' ) . '">' . __( 'Display featured image:', 'social-pug' ) . '</label>';
-			echo '<input type="checkbox" id="' . $this->get_field_id( 'display_thumbnail' ) . '" name="' . $this->get_field_name( 'display_thumbnail' ) . '" value="yes" ' . checked( $display_thumbnail, 'yes', false ) . ' />';
+		echo '<label class="dpsp-widget-label" for="' . esc_attr( $this->get_field_id( 'display_thumbnail' ) ) . '">' . esc_html__( 'Display featured image:', 'social-pug' ) . '</label>';
+		echo '<input type="checkbox" id="' . esc_attr( $this->get_field_id( 'display_thumbnail' ) ) . '" name="' . esc_attr( $this->get_field_name( 'display_thumbnail' ) ) . '" value="yes" ' . checked( $display_thumbnail, 'yes', false ) . ' />';
 		echo '</p>';
 
 		// Thumbnail size
 		echo '<p>';
-			echo '<label class="dpsp-widget-label" for="' . $this->get_field_id( 'thumbnail_size' ) . '">' . __( 'Featured image size: ', 'social-pug' ) . '</label>';
-
-			echo '<select id="' . $this->get_field_id( 'thumbnail_size' ) . '" name="' . $this->get_field_name( 'thumbnail_size' ) . '">';
+		echo '<label class="dpsp-widget-label" for="' . esc_attr( $this->get_field_id( 'thumbnail_size' ) ) . '">' . esc_html__( 'Featured image size: ', 'social-pug' ) . '</label>';
+		echo '<select id="' . esc_attr( $this->get_field_id( 'thumbnail_size' ) ) . '" name="' . esc_attr( $this->get_field_name( 'thumbnail_size' ) ) . '">';
 
 		foreach ( get_intermediate_image_sizes() as $image_size ) {
-			echo '<option value="' . $image_size . '" ' . selected( $thumbnail_size, $image_size, false ) . '>' . $image_size . '</option>';
+			echo '<option value="' . esc_attr( $image_size ) . '" ' . selected( $thumbnail_size, $image_size, false ) . '>' . esc_attr( $image_size ) . '</option>';
 		}
 
-			echo '</select>';
+		echo '</select>';
 		echo '</p>';
 
 		// Display excerpt
 		echo '<p>';
-			echo '<label class="dpsp-widget-label" for="' . $this->get_field_id( 'display_excerpt' ) . '">' . __( 'Display post excerpt:', 'social-pug' ) . '</label>';
-			echo '<input type="checkbox" id="' . $this->get_field_id( 'display_excerpt' ) . '" name="' . $this->get_field_name( 'display_excerpt' ) . '" value="yes" ' . checked( $display_excerpt, 'yes', false ) . ' />';
+		echo '<label class="dpsp-widget-label" for="' . esc_attr( $this->get_field_id( 'display_excerpt' ) ) . '">' . esc_html__( 'Display post excerpt:', 'social-pug' ) . '</label>';
+		echo '<input type="checkbox" id="' . esc_attr( $this->get_field_id( 'display_excerpt' ) ) . '" name="' . esc_attr( $this->get_field_name( 'display_excerpt' ) ) . '" value="yes" ' . checked( $display_excerpt, 'yes', false ) . ' />';
 		echo '</p>';
 
 		// Display share count
 		echo '<p>';
-			echo '<label class="dpsp-widget-label" for="' . $this->get_field_id( 'display_share_count' ) . '">' . __( 'Display post total share count:', 'social-pug' ) . '</label>';
-			echo '<input type="checkbox" id="' . $this->get_field_id( 'display_share_count' ) . '" name="' . $this->get_field_name( 'display_share_count' ) . '" value="yes" ' . checked( $display_share_count, 'yes', false ) . ' />';
+		echo '<label class="dpsp-widget-label" for="' . esc_attr( $this->get_field_id( 'display_share_count' ) ) . '">' . esc_html__( 'Display post total share count:', 'social-pug' ) . '</label>';
+		echo '<input type="checkbox" id="' . esc_attr( $this->get_field_id( 'display_share_count' ) ) . '" name="' . esc_attr( $this->get_field_name( 'display_share_count' ) ) . '" value="yes" ' . checked( $display_share_count, 'yes', false ) . ' />';
 		echo '</p>';
-
 	}
-
 
 	/**
 	 * Processing widget options on save.
@@ -229,7 +215,6 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 	 * @return array
 	 */
 	public function update( $new_instance, $old_instance ) {
-
 		$instance                        = [];
 		$instance['title']               = ( ! empty( $new_instance['title'] ) ) ? strip_tags( $new_instance['title'] ) : '';
 		$instance['post_types']          = ( ! empty( $new_instance['post_types'] ) ) ? $new_instance['post_types'] : '';

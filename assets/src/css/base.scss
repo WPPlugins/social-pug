@@ -1,27 +1,18 @@
-@import './lib/icons-general.scss';
+@import 'abstract/variables';
+@import 'abstract/mixins';
 
-@import './lib/buttons/sidebar.scss';
+@import 'components/buttons-content';
+@import 'components/buttons-general';
+@import 'components/buttons-pin-it';
+@import 'components/buttons-pop-up';
+@import 'components/buttons-shortcode';
+@import 'components/buttons-sidebar';
+@import 'components/buttons-sticky';
+@import 'components/click-to-tweet';
+@import 'components/follow-widget';
+@import 'components/icons-general';
+@import 'components/pop-up';
+@import 'components/top-shared-post';
+@import 'components/total-shares';
 
-@import './lib/buttons/content.scss';
-
-@import './lib/buttons/shortcode.scss';
-
-@import './lib/buttons/sticky.scss';
-
-@import './lib/buttons/general.scss';
-
-@import './lib/buttons/style-variations.scss';
-
-@import './lib/buttons/pin-it.scss';
-
-@import './lib/buttons/pop-up.scss';
-
-@import './lib/total-shares.scss';
-
-@import './lib/pop-up.scss';
-
-@import './lib/top-shared-post.scss';
-
-@import './lib/follow-widget.scss';
-
-@import './lib/click-to-tweet.scss';
+@import 'themes/style-variations';

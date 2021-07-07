@@ -6,15 +6,17 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
+    'bda24f59d7a3a75993aec917eda2b203' => $vendorDir . '/kernl/kernl-update-checker/load-v4p10.php',
     '673039df3db79b49f4ab2b0268bae29c' => $baseDir . '/inc/functions.php',
     '8807b4c04000a1194d2d3e46e190642d' => $baseDir . '/inc/functions-admin.php',
     '9431618cffb341c7b079bc855a124994' => $baseDir . '/inc/functions-cron.php',
+    'f08cc1261833be113030f63a907fa9b7' => $baseDir . '/inc/functions-feature-flags.php',
     'd7f21f8f8f4e87e3a2d19e25d16eba54' => $baseDir . '/inc/functions-frontend.php',
     'b30b304b181d47e03503002ed4856f56' => $baseDir . '/inc/functions-mobile.php',
     '0199076cb817bc1a1aca711f6058745b' => $baseDir . '/inc/functions-post.php',
+    'e48d339910fe812429cff89f9851a087' => $baseDir . '/inc/functions-requirements.php',
     'f2edb8027236c8c711e1f7cffda2ff9a' => $baseDir . '/inc/functions-share-counts.php',
     '8c6e87242645a9c24550b98118099041' => $baseDir . '/inc/functions-tools.php',
-    'bd7392a17af003bbab7ee899aa1b6ba2' => $baseDir . '/inc/functions-version-update.php',
     '01e75c635eab231064fb923b17fa4f69' => $baseDir . '/inc/admin/admin-metaboxes.php',
     '329621e2ffde4bb144b241c3666063c6' => $baseDir . '/inc/admin/admin-widgets.php',
     '411d60c3fc59426059680f869e27bf49' => $baseDir . '/inc/admin/submenu-page-debugger.php',
@@ -30,4 +32,7 @@ return array(
     '51ea10a46e6198acfcf723faa931495f' => $baseDir . '/inc/tools/share-inline-content/functions-frontend.php',
     'a4c72256e0abdf11dad0ff8ae2dfc601' => $baseDir . '/inc/tools/share-inline-content/share-inline-content.php',
     '1f394fb0261c91f24507a674b458d567' => $baseDir . '/inc/tools/share-inline-content/submenu-page-content.php',
+    '84d2158146f1b9e9044208b2821be349' => $baseDir . '/inc/api/v1/settings-args.php',
+    'a5d80a71c035efffd324fa7167879b90' => $baseDir . '/inc/api/v1/settings-schema.php',
+    '639f5cbb77084c92a89673e975dcfcd3' => $baseDir . '/inc/api/v1/settings-partials.php',
 );

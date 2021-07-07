@@ -7,12 +7,9 @@
  * @param array $settings - the settings array for the current location
  * @param string $action - the current type of action ( share/follow )
  * @param string $location - the display location for the buttons
- *
  * @return array
- *
  */
 function dpsp_handle_mobile_only_networks( $settings, $action, $location ) {
-
 	if ( 'share' !== $action ) {
 		return $settings;
 	}
@@ -34,14 +31,10 @@ function dpsp_handle_mobile_only_networks( $settings, $action, $location ) {
 	$mobile_detect = new \Mediavine\Grow\Mobile_Detect();
 
 	// Remove WhatsApp from the networks array if we are not on a mobile device
-	if ( ! $mobile_detect->isMobile() ) {
-
+	if ( ! $mobile_detect->is_mobile() ) {
 		unset( $settings['networks']['whatsapp'] );
-
 	} else {
-
-		if ( ! empty( $settings['display']['column_count'] ) && 'auto' != $settings['display']['column_count'] ) {
-
+		if ( ! empty( $settings['display']['column_count'] ) && 'auto' !== $settings['display']['column_count'] ) {
 			$networks_count = count( $settings['networks'] );
 			$column_count   = (int) $settings['display']['column_count'];
 
@@ -52,7 +45,6 @@ function dpsp_handle_mobile_only_networks( $settings, $action, $location ) {
 	}
 
 	return $settings;
-
 }
 
 /**
