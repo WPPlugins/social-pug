@@ -111,7 +111,10 @@ class Networks {
 	 * @return Network
 	 */
 	public function get( $slug ) {
-		return $this->networks[ $slug ];
+		if ( isset( $this->networks[ $slug ] ) ) {
+			return $this->networks[ $slug ];
+		}
+		return null;
 	}
 
 	/**

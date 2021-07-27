@@ -712,10 +712,13 @@ function dpsp_maybe_unserialize( $value ) {
 function dpsp_get_svg_data_for_networks( $networks ) {
 	$icons = \Mediavine\Grow\Icons::get_instance();
 	$slugs = array_keys( $networks );
-
-	$data = [];
+	$data  = [];
 	foreach ( $slugs as $slug ) {
-		$data[ $slug ] = $icons->get( $slug )->get_data();
+		$icon = $icons->get( $slug );
+		if ( empty( $icon ) ) {
+			continue;
+		}
+		$data[ $slug ] = $icon->get_data();
 	}
 	return $data;
 }

@@ -2,7 +2,7 @@
 Contributors: Mediavine, iova.mihai
 Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
 Requires at least: 4.7
-Tested up to: 5.7.2
+Tested up to: 5.8
 Requires PHP: 5.4.45
 Stable tag: trunk
 License: GPLv2 or later
@@ -102,6 +102,9 @@ You can place both the inline social share buttons and the floating sidebar soci
 
 == Changelog ==
 [Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
+
+= 1.19.1 =
+* FIX: Error when old networks present in tools
 
 = 1.19.0 =
 * FEATURE: New setting to allow a second render to fix issues with missing inline content buttons on theme conflicts
