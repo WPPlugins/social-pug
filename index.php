@@ -3,8 +3,7 @@
  * Plugin Name:         Grow Social by Mediavine
  * Plugin URI:          https://marketplace.mediavine.com/grow-social-pro/
  * Description:         Add beautiful social sharing buttons to your posts, pages and custom post types.
- * Version:             1.19.1
-
+ * Version:             1.19.2
  * Requires at least:   5.2
  * Requires PHP:        5.6
  * Author:              Mediavine

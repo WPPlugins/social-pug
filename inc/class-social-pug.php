@@ -1,15 +1,24 @@
 <?php
 
+use Mediavine\Grow\Status_API_Controller;
+
+/**
+ * Core plugin class.
+ */
 class Social_Pug {
 
+	const API_NAMESPACE = 'mv-grow-social/v1';
+
 	/** @var string|null Build tool sets this. */
-	const VERSION = '1.19.1
-';
+	const VERSION = '1.19.2';
 
 	/** @var string|null Version number for this release. @deprecated Use MV_GROW_VERSION */
 	public static $VERSION;
 
 	private static $instance = null;
+
+	/** @var Status_API_Controller */
+	private $status_api_controller;
 
 	/** @var \Mediavine\Grow\Asset_Loader  */
 	public $asset_loader = null;
@@ -31,6 +40,16 @@ class Social_Pug {
 
 	/** @var \Mediavine\Grow\Tools\Toolkit Container for all the tools. */
 	public $tools = null;
+
+	/**
+	 * Get the defined addon version, if available.
+	 *
+	 * @return string|null
+	 */
+	public function get_version() {
+		$version = defined( 'MV_GROW_VERSION' ) ? MV_GROW_VERSION : null;
+		return $version;
+	}
 
 	/**
 	 * Determine our version number depending on whether plugin has been built or is in development.
@@ -79,6 +98,16 @@ class Social_Pug {
 		add_action( 'mv_grow_meta_tag_hook', [ 'Mediavine\Grow\Compatibility', 'set_yoast_meta_tag_hook' ], 10 );
 
 		$this->settings_api = \Mediavine\Grow\Settings_API::get_instance();
+
+		/**
+		 * Hook in when WordPress is preparing to serve an API request.
+		 *
+		 * @param WP_REST_Server $wp_rest_server Server object.
+		 */
+		add_action( 'rest_api_init', function ( $wp_rest_server ) {
+			$this->status_api_controller = new Mediavine\Grow\Status_API_Controller( $wp_rest_server, $this );
+			$this->status_api_controller->register_routes( $wp_rest_server );
+		} );
 
 		$this->setup_integrations();
 		$this->setup_free_tools();
@@ -450,6 +479,15 @@ class Social_Pug {
 	 */
 	public static function is_free() {
 		return (bool) apply_filters( 'mv_grow_is_free', false );
+	}
+
+	/**
+	 * Are pro-level features available?
+	 *
+	 * @return bool
+	 */
+	public function is_pro() {
+		return ! self::is_free();
 	}
 
 	/**

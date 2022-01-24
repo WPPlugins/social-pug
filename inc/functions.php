@@ -718,7 +718,8 @@ function dpsp_get_svg_data_for_networks( $networks ) {
 		if ( empty( $icon ) ) {
 			continue;
 		}
-		$data[ $slug ] = $icon->get_data();
+		$icon_override = $icons->get( $slug . '_override' );
+		$data[ $slug ] = empty( $icon_override ) ? $icon->get_data() : $icon_override->get_data();
 	}
 	return $data;
 }

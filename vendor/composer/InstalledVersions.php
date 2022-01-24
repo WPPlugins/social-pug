@@ -29,7 +29,7 @@ private static $installed = array (
     'aliases' => 
     array (
     ),
-    'reference' => '31ff2e8fa3267ed72cc43645d8cbed33c5b7399c',
+    'reference' => '9ac9e1999626321c75fff5a2b10648ca3e1acd9a',
     'name' => 'mediavine/mediavine-grow-pro',
   ),
   'versions' => 
@@ -50,7 +50,7 @@ private static $installed = array (
       'aliases' => 
       array (
       ),
-      'reference' => '31ff2e8fa3267ed72cc43645d8cbed33c5b7399c',
+      'reference' => '9ac9e1999626321c75fff5a2b10648ca3e1acd9a',
     ),
   ),
 );

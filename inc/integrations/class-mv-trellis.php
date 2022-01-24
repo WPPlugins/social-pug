@@ -164,7 +164,7 @@ class MV_Trellis extends Integration {
 	 * @return array
 	 */
 	public static function css_bypass( $bypass = [] ) {
-		$bypass[] = '((\.|#)?dpsp-(pin-it|pop-up|button-style|network|floating|animation|column|hide|has-button|position)[a-z-0-9]*)';
+		$bypass[] = '((\.|#)?dpsp-(pin-it|pop-up|button-style|network|floating|animation|column|hide|has-button|position|grow-check-icon|grow-saved)[a-z-0-9]*)';
 
 		return $bypass;
 	}

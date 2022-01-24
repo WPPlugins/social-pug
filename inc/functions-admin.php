@@ -17,23 +17,38 @@ function dpsp_admin_header() {
 
 	$page = esc_attr( wp_unslash( trim( filter_input( INPUT_GET, 'page' ) ) ) );
 
-	echo '<div class="dpsp-page-header">';
-	echo '<span class="dpsp-logo">';
-	echo '<svg version="1.1" class="mv-grow-logo" xmlns="http://www.w3.org/2000/svg" x="0" y="0" viewBox="0 0 20 20" fill="white" xml:space="preserve">
-			<path d="M0 7.2c0 .1-.6 4.7 2 7.2 1.7 1.8 4.3 2 5.9 2h.9A12.7 12.7 0 014.4 14a6.7 6.7 0 01-1.6-2.3c-.3-.9-.5-1.9-.4-3 0-.7.2-1.6.5-2.4h-2l-.7.1-.1.8zM4.7 3.4l-.4.6-.8 1.8 2.4.5 1.3-2c-1-.5-1.7-.7-1.8-.7l-.7-.2z"/>
-			<path d="M3.3 11.5c1.1 2.8 4.3 4 5.5 4.4l-.5-.4-.4-.4a10.7 10.7 0 01-2.2-3c-.4-1-.6-1.9-.6-2.8 0-.7.2-1.4.4-2.1l.1-.2.1-.3a10.8 10.8 0 00-2.1-.4h-.3v.4a7.4 7.4 0 000 4.8zM10.6 2.8l-.6-.4-.6.4L8 4.2l2 1.3c.6-.5 1.3-1 2-1.3l-1.4-1.4zM6.5 6.6h.2l1.6 1.1a6.4 6.4 0 011.4-1.9L8 4.8l-.2-.2-.2-.1-.2.2-.1.2c-.4.4-.8 1-1 1.6h.1z"/>
-			<path d="M6 7.1v.2a6 6 0 00-.4 2c0 3 2.4 5.4 3.4 6.2l-.3-.5-.2-.6a12.5 12.5 0 01-.8-3.4A7 7 0 018 8.4l.1-.3a6 6 0 00-1.6-1L6.3 7h-.2V7zM15.3 3.5l-.7.1s-.8.2-1.8.7c.5.7 1 1.3 1.3 2l.5-.1a11 11 0 011.9-.4l-.8-1.7-.4-.6zM13.4 6.6l.3-.1-1-1.6-.2-.2-.2-.2-.2.1-.2.1-1.6 1.1.2.2.1.2c.5.4.8 1 1 1.5a6.6 6.6 0 011.8-1.1zM10.3 6.5l-.2-.2-.1-.1-.2.1-.1.2a5.8 5.8 0 00-1 1.6v.1h.1l.2.2c.4.5.7 1.1 1 1.8a7 7 0 011-1.8l.1-.2.2-.2c-.2-.6-.6-1-1-1.5z"/>
-			<path d="M8.7 8.9v-.2h-.1l-.2-.2V9h-.1c-.6 2.5.5 5 1 6.1v-.6-.6-1.1l.2-1 .1-.5.1-.4a6.9 6.9 0 00-1-2zM17 6.3h-.4c-.7 0-1.5.2-2.3.4l-.2.1-.3.1h-.2l-.2.2A6 6 0 0012 8l-.2.2-.2.2-.2.2-.1.2c-.5.6-.8 1.3-1 2l-.1.4-.1.3v.2l-.1.5v.2a12 12 0 000 3V16.4h.5l.2.1H12c1.6 0 4.2-.2 6-2 2.5-2.5 1.8-7 1.8-7.3v-.7H19a10.2 10.2 0 00-2-.1zm-.4 6.8c-1.3 1.2-3.3 1.4-4.6 1.4h-.3c0-1.3.1-3.6 1.4-4.9 1.2-1.2 3.3-1.4 4.5-1.4h.4c0 1.2 0 3.5-1.4 4.9z"/>
-		  </svg>
-		  ';
-	echo '<span class="dpsp-logo-inner">Grow Social by Mediavine</span>';
-	echo '<small class="dpsp-version">v.' . esc_attr( DPSP_VERSION ) . '</small>';
-	echo '</span>';
+	echo wp_kses( dpsp_get_admin_header( $page ), View_Loader::get_allowed_tags() );
+}
 
-	echo '<nav>';
-	echo '<a href="' . esc_url( dpsp_get_documentation_link( $page ) ) . '" target="_blank"><i class="dashicons dashicons-book"></i>Documentation</a>';
-	echo '</nav>';
-	echo '</div>';
+/**
+ * Returns the HTML of the plugin admin header.
+ *
+ * @param string $page The current page that the header will appear on
+ */
+function dpsp_get_admin_header( $page ) {
+	$logo_base_url = 'https://grow-img-host.grow.me/grow-logo-icon-white-RGB.svg';
+
+	// translators: %1$s is replaced by the type of logo (e.g. Grow Social).
+	$logo_alt           = esc_attr( sprintf( __( '%1$s logo', 'mediavine' ), __( 'Grow Social', 'mediavine' ) ) );
+	$logo_src           = esc_attr( $logo_base_url );
+	$html_version       = esc_html( MV_GROW_VERSION );
+	$documentation_href = esc_attr( dpsp_get_documentation_link( $page ) );
+
+	$result = /** @lang HTML */ <<<HTML
+<div class="dpsp-page-header">
+	<span class="dpsp-logo">
+	<img alt="{$logo_alt}" class="mv-grow-logo" src="{$logo_src}">
+
+	<span class="dpsp-logo-inner">Grow Social by Mediavine</span>
+	<small class="dpsp-version">v.{$html_version}</small>
+	</span>
+
+	<nav>
+	<a href="{$documentation_href}" target="_blank"><i class="dashicons dashicons-book"></i>Documentation</a>
+	</nav>
+	</div>
+HTML;
+	return $result;
 }
 
 /**
@@ -48,23 +63,23 @@ function dpsp_get_documentation_link( $page ) {
 
 	switch ( $page ) {
 		case 'sidebar':
-			$url = 'https://help.mediavine.com/en/articles/3625801-how-to-add-social-sharing-buttons-as-a-floating-sidebar';
+			$url = 'https://product-help.mediavine.com/en/articles/4460979-how-to-add-social-sharing-buttons-as-a-floating-sidebar';
 			break;
 		case 'content':
-			$url = 'https://help.mediavine.com/en/articles/3667466-how-to-add-social-share-buttons-before-and-after-your-post-s-content';
+			$url = 'https://product-help.mediavine.com/en/articles/4460974-how-to-add-social-share-buttons-before-and-after-your-post-s-content';
 			break;
 		case 'sticky-bar':
 		case 'mobile':
-			$url = 'https://help.mediavine.com/en/articles/3667616-sticky-bar-sharing-buttons';
+			$url = 'https://product-help.mediavine.com/en/articles/4474178-sticky-bar-sharing-buttons';
 			break;
 		case 'pinterest-images':
-			$url = 'https://help.mediavine.com/en/articles/3667495-how-to-add-a-pin-it-button-to-your-post-s-images';
+			$url = 'https://product-help.mediavine.com/en/articles/4460982-how-to-add-a-pin-it-button-to-your-post-s-images';
 			break;
 		case 'import-export':
 		case 'follow-widget':
 		case 'pop-up':
 		default:
-			$url = 'https://help.mediavine.com/en/collections/2071158-grow-by-mediavine';
+			$url = 'https://product-help.mediavine.com/en/collections/2458145-grow-social-pro';
 			break;
 	}
 
@@ -550,6 +565,10 @@ function dpsp_add_submenu_page_sidebar() {
 	echo '<h3>' . esc_html__( 'Skyrocket your social media marketing', 'social-pug' ) . '</h3>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Force a custom image to be shared on Pinterest when using the Pinterest button.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add unlimited hidden Pinterest images to your posts and pages.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Make your website mobile-friendly with sticky footer social share buttons.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Trigger a pop-up with the social sharing buttons when a user starts to scroll, arrives at the bottom of a post or begins to leave your site.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Attract users to your social media profiles with our Follow Buttons Widget and follow shortcode. You can place it in your sidebar, template files, or anywhere on your site. Buttons include Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly, and Behance.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Display Social Share counts for Facebook, Twitter, Pinterest, and Reddit.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add a "Pin It" button that appears when visitors hover your in-post images.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add custom pin descriptions and repin IDs to your in-post images.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( "Recover your lost social share counts if you've ever changed your permalink structure.", 'social-pug' ) . '</p>';

@@ -1,6 +1,9 @@
 <?php
 namespace Mediavine\Grow;
 
+/**
+ * Represents a single network that can be shared to or followed
+ */
 class Network {
 	/** @var string Simple representation of the network, used to identify it in most functions */
 	protected $slug = '';
@@ -157,7 +160,7 @@ class Network {
 		// Create Empty link when Pinterest Grid should be loaded
 		if ( 'pinterest' === $this->slug ) {
 			$settings = Settings::get_setting( 'dpsp_pinterest_share_images_setting', [] );
-			$link     = ! empty( $settings['share_image_pinterest_button_share_behavior'] ) && 'all_images' === $settings['share_image_pinterest_button_share_behavior'] ? '#' : $link;
+			$link     = ! empty( $settings['share_image_pinterest_button_share_behavior'] ) && 'post_images' === $settings['share_image_pinterest_button_share_behavior'] ? $link : '#';
 		}
 
 		return apply_filters( 'dpsp_get_network_share_link', $link, $this->slug );

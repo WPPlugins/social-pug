@@ -1,8 +1,8 @@
 <?php
 
-
 namespace Mediavine\Grow;
-use Mediavine\Grow\Tools\Toolkit;
+
+use Social_Pug;
 
 /**
  * Class Settings_API handles the API for changing Grow Social Settings
@@ -10,7 +10,7 @@ use Mediavine\Grow\Tools\Toolkit;
 class Settings_API {
 
 	/** @var string Added to endpoints for REST API. */
-	const API_NAMESPACE = 'mv-grow-social/v1';
+	const API_NAMESPACE = Social_Pug::API_NAMESPACE;
 
 	/** @var Settings_API singleton */
 	public static $instance;

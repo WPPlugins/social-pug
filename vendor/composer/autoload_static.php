@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit7eea1b3416c3fa94404a9f9199dbb04f
+class ComposerStaticInitfa6ae87d9714e2b765d59bef971effef
 {
     public static $files = array (
         'bda24f59d7a3a75993aec917eda2b203' => __DIR__ . '/..' . '/kernl/kernl-update-checker/load-v4p10.php',
@@ -44,6 +44,7 @@ class ComposerStaticInit7eea1b3416c3fa94404a9f9199dbb04f
         'DPSP_Social_Media_Follow_Buttons' => __DIR__ . '/../..' . '/inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php',
         'DPSP_Top_Shared_Posts' => __DIR__ . '/../..' . '/inc/widgets/class-dpsp-top-shared-posts.php',
         'General_Settings' => __DIR__ . '/../..' . '/inc/class-general-settings.php',
+        'Mediavine\\Grow\\API\\V1\\Status_Schema' => __DIR__ . '/../..' . '/inc/api/v1/class-status-schema.php',
         'Mediavine\\Grow\\Admin_Notices' => __DIR__ . '/../..' . '/inc/class-admin-notices.php',
         'Mediavine\\Grow\\Asset_Loader' => __DIR__ . '/../..' . '/inc/class-asset-loader.php',
         'Mediavine\\Grow\\Color_Utilities' => __DIR__ . '/../..' . '/inc/class-color-utilities.php',
@@ -66,6 +67,7 @@ class ComposerStaticInit7eea1b3416c3fa94404a9f9199dbb04f
         'Mediavine\\Grow\\Settings' => __DIR__ . '/../..' . '/inc/class-settings.php',
         'Mediavine\\Grow\\Settings_API' => __DIR__ . '/../..' . '/inc/class-settings-api.php',
         'Mediavine\\Grow\\Share_Counts' => __DIR__ . '/../..' . '/inc/class-share-counts.php',
+        'Mediavine\\Grow\\Status_API_Controller' => __DIR__ . '/../..' . '/inc/class-status-api-controller.php',
         'Mediavine\\Grow\\Tools\\Floating_Sidebar' => __DIR__ . '/../..' . '/inc/tools/share-floating-sidebar/class-floating-sidebar.php',
         'Mediavine\\Grow\\Tools\\Follow_Widget' => __DIR__ . '/../..' . '/inc/tools/follow-widget/class-follow-widget.php',
         'Mediavine\\Grow\\Tools\\Import_Export' => __DIR__ . '/../..' . '/inc/tools/misc-import-export/class-import-export.php',
@@ -84,7 +86,7 @@ class ComposerStaticInit7eea1b3416c3fa94404a9f9199dbb04f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInit7eea1b3416c3fa94404a9f9199dbb04f::$classMap;
+            $loader->classMap = ComposerStaticInitfa6ae87d9714e2b765d59bef971effef::$classMap;
 
         }, null, ClassLoader::class);
     }

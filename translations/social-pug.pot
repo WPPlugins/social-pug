@@ -1,4 +1,4 @@
-# Copyright (C) 2021 Mediavine
+# Copyright (C) 2022 Mediavine
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
@@ -9,13 +9,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-07-23T17:10:46+00:00\n"
+"POT-Creation-Date: 2022-01-19T17:56:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.5.0\n"
 "X-Domain: social-pug\n"
 
 #. Plugin Name of the plugin
-#: inc/class-social-pug.php:464
+#: inc/class-social-pug.php:503
 msgid "Grow Social Pro by Mediavine"
 msgstr ""
 
@@ -57,13 +57,13 @@ msgstr ""
 
 #: inc/admin/admin-metaboxes.php:96
 #: inc/admin/admin-metaboxes.php:164
-#: inc/functions-admin.php:257
+#: inc/functions-admin.php:272
 msgid "Select Image"
 msgstr ""
 
 #: inc/admin/admin-metaboxes.php:97
 #: inc/admin/admin-metaboxes.php:165
-#: inc/functions-admin.php:258
+#: inc/functions-admin.php:273
 msgid "Remove Image"
 msgstr ""
 
@@ -176,7 +176,7 @@ msgid "Network"
 msgstr ""
 
 #: inc/admin/admin-metaboxes.php:306
-#: inc/functions-admin.php:437
+#: inc/functions-admin.php:452
 msgid "Shares"
 msgstr ""
 
@@ -290,8 +290,8 @@ msgstr ""
 #: inc/admin/submenu-page-settings.php:7
 #: inc/admin/views/view-submenu-page-settings-pro.php:16
 #: inc/admin/views/view-submenu-page-settings.php:3
-#: inc/class-social-pug.php:433
-#: inc/functions-admin.php:116
+#: inc/class-social-pug.php:463
+#: inc/functions-admin.php:131
 msgid "Settings"
 msgstr ""
 
@@ -511,8 +511,8 @@ msgid "Facebook Share Counts Provider"
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-settings-pro.php:97
-#: inc/class-social-pug.php:275
-#: inc/class-social-pug.php:461
+#: inc/class-social-pug.php:305
+#: inc/class-social-pug.php:500
 msgid "Grow Social by Mediavine"
 msgstr ""
 
@@ -967,124 +967,130 @@ msgstr ""
 msgid "Misc Tools"
 msgstr ""
 
-#: inc/class-admin-notices.php:101
+#: inc/class-admin-notices.php:111
 msgid "Settings saved."
 msgstr ""
 
-#: inc/class-admin-notices.php:102
+#: inc/class-admin-notices.php:112
 msgid "Settings imported."
 msgstr ""
 
-#: inc/class-admin-notices.php:103
+#: inc/class-admin-notices.php:113
 msgid "Please select an import file."
 msgstr ""
 
-#: inc/class-admin-notices.php:104
+#: inc/class-admin-notices.php:114
 msgid "Import file is not valid."
 msgstr ""
 
-#: inc/class-admin-notices.php:105
+#: inc/class-admin-notices.php:115
 msgid "Grow Social by Mediavine App authorized successfully."
 msgstr ""
 
 #. translators: %1$s is replaced by admin url, %2$s is replaced by store url
-#: inc/class-admin-notices.php:129
+#: inc/class-admin-notices.php:139
 msgid "Your <strong>Grow Social Pro by Mediavine</strong> license key is empty. Please <a href=\"%1$s\">register your copy</a> to receive automatic updates and support. <br /><br /> Need a license key? <a class=\"dpsp-get-license button button-primary\" target=\"_blank\" href=\"%2$s\">Get your license here</a>"
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:179
-#: inc/class-admin-notices.php:210
+#: inc/class-admin-notices.php:189
+#: inc/class-admin-notices.php:220
+#: inc/class-admin-notices.php:253
 msgid "%s Important Notification"
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:181
+#: inc/class-admin-notices.php:191
 msgid "Your %s Facebook app authorization has expired. Please reauthorize the app for continued Facebook share counts functionality."
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:182
+#: inc/class-admin-notices.php:192
 msgid "Reauthorize Grow Social by Mediavine App"
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:212
+#: inc/class-admin-notices.php:222
 msgid "As you may already know, Google+ has shut down on April 2nd. As a result, with this latest update, %s no longer supports Google+ functionality."
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:213
+#: inc/class-admin-notices.php:223
 msgid "Please make sure to verify your settings, your widgets, your shortcodes, and remove any Google+ buttons you may have placed within your website."
 msgstr ""
 
-#: inc/class-admin-notices.php:214
-#: inc/class-admin-notices.php:247
-#: inc/class-admin-notices.php:288
+#: inc/class-admin-notices.php:224
+#: inc/class-admin-notices.php:289
+#: inc/class-admin-notices.php:330
 msgid "Thank you, I understand."
 msgstr ""
 
-#: inc/class-admin-notices.php:243
+#. translators: %s Branding name, free or pro version
+#: inc/class-admin-notices.php:255
+msgid "Social share counts for Twitter are not functioning as intended due to limitations with Twitter's API. In order to make them function properly, we are changing the way they operate which is causing us to incur additional costs. As such, version %1$s will remove share counts for Twitter from our free offering. Facebook and Pinterest share counts will remain in both versions of the plugin."
+msgstr ""
+
+#: inc/class-admin-notices.php:285
 msgid "Social Pug is now Grow Social by Mediavine!"
 msgstr ""
 
-#: inc/class-admin-notices.php:244
+#: inc/class-admin-notices.php:286
 msgid "You're going to notice some new paint and a new name today and we wanted to let you know what that's all about. The short version is that Grow Social by Mediavine is the same plugin you know and love but with a new, larger development team!"
 msgstr ""
 
-#: inc/class-admin-notices.php:245
+#: inc/class-admin-notices.php:287
 msgid "Check out the blog post"
 msgstr ""
 
-#: inc/class-admin-notices.php:245
+#: inc/class-admin-notices.php:287
 msgid " for all the details on this development and our exciting plans to continue Growing an already awesome plugin."
 msgstr ""
 
-#: inc/class-admin-notices.php:246
+#: inc/class-admin-notices.php:288
 msgid "(Those who are familiar with Mediavine for our full-service ad management, rest assured that this plugin is totally independent of ads and available to anyone and everyone who wants to Grow their social presence.)"
 msgstr ""
 
-#: inc/class-admin-notices.php:272
+#: inc/class-admin-notices.php:314
 msgid "<strong>Your Grow Social Pro by Mediavine JavaScript has been optimized!</strong>"
 msgstr ""
 
-#: inc/class-admin-notices.php:274
+#: inc/class-admin-notices.php:316
 msgid "The Legacy jQuery version of our JavaScript is now deprecated, and all users have been switched to the Optimized JavaScipt. "
 msgstr ""
 
 #. translators: Link to contact Mediavine
-#: inc/class-admin-notices.php:277
+#: inc/class-admin-notices.php:319
 msgid "If you find an issue with the optimized settings where you need to revert to the jQuery JavaScript, %s. "
 msgstr ""
 
 #. translators: Link to contact Mediavine
-#: inc/class-admin-notices.php:278
+#: inc/class-admin-notices.php:320
 msgid "please contact Mediavine"
 msgstr ""
 
 #. translators: Link to settings
-#: inc/class-admin-notices.php:282
+#: inc/class-admin-notices.php:324
 msgid "You can revert the JavaScript so on the %s."
 msgstr ""
 
 #. translators: Link to settings
-#: inc/class-admin-notices.php:283
+#: inc/class-admin-notices.php:325
 msgid "Grow Settings page under Misc"
 msgstr ""
 
-#: inc/class-admin-notices.php:286
+#: inc/class-admin-notices.php:328
 msgid "<strong>After July 2021, the jQuery JavaScript will be removed completely.</strong>"
 msgstr ""
 
-#: inc/class-admin-notices.php:310
+#: inc/class-admin-notices.php:352
 msgid "Grow Social by Mediavine Notification"
 msgstr ""
 
-#: inc/class-admin-notices.php:311
+#: inc/class-admin-notices.php:353
 msgid "Looking to get started with Grow Social? Click the button below for a step by step guide to setting everything up!"
 msgstr ""
 
-#: inc/class-admin-notices.php:312
+#: inc/class-admin-notices.php:354
 msgid "Learn how to set up Grow Social"
 msgstr ""
 
@@ -1114,67 +1120,83 @@ msgstr ""
 msgid "Follow on %s"
 msgstr ""
 
-#: inc/class-social-pug.php:275
+#: inc/class-social-pug.php:305
 msgid "Grow"
 msgstr ""
 
-#: inc/functions-admin.php:121
+#: inc/functions-admin.php:136
 msgid "Active"
 msgstr ""
 
-#: inc/functions-admin.php:121
+#: inc/functions-admin.php:136
 msgid "Inactive"
 msgstr ""
 
-#: inc/functions-admin.php:132
+#: inc/functions-admin.php:147
 msgid "Learn More"
 msgstr ""
 
-#: inc/functions-admin.php:334
+#: inc/functions-admin.php:349
 msgid "Apply Selection"
 msgstr ""
 
-#: inc/functions-admin.php:372
+#: inc/functions-admin.php:387
 msgid "This button has no label text."
 msgstr ""
 
-#: inc/functions-admin.php:550
+#: inc/functions-admin.php:565
 msgid "Skyrocket your social media marketing"
 msgstr ""
 
-#: inc/functions-admin.php:551
+#: inc/functions-admin.php:566
 msgid "Force a custom image to be shared on Pinterest when using the Pinterest button."
 msgstr ""
 
-#: inc/functions-admin.php:552
+#: inc/functions-admin.php:567
 msgid "Add unlimited hidden Pinterest images to your posts and pages."
 msgstr ""
 
-#: inc/functions-admin.php:553
+#: inc/functions-admin.php:568
+msgid "Make your website mobile-friendly with sticky footer social share buttons."
+msgstr ""
+
+#: inc/functions-admin.php:569
+msgid "Trigger a pop-up with the social sharing buttons when a user starts to scroll, arrives at the bottom of a post or begins to leave your site."
+msgstr ""
+
+#: inc/functions-admin.php:570
+msgid "Attract users to your social media profiles with our Follow Buttons Widget and follow shortcode. You can place it in your sidebar, template files, or anywhere on your site. Buttons include Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly, and Behance."
+msgstr ""
+
+#: inc/functions-admin.php:571
+msgid "Display Social Share counts for Facebook, Twitter, Pinterest, and Reddit."
+msgstr ""
+
+#: inc/functions-admin.php:572
 msgid "Add a \"Pin It\" button that appears when visitors hover your in-post images."
 msgstr ""
 
-#: inc/functions-admin.php:554
+#: inc/functions-admin.php:573
 msgid "Add custom pin descriptions and repin IDs to your in-post images."
 msgstr ""
 
-#: inc/functions-admin.php:555
+#: inc/functions-admin.php:574
 msgid "Recover your lost social share counts if you've ever changed your permalink structure."
 msgstr ""
 
-#: inc/functions-admin.php:556
+#: inc/functions-admin.php:575
 msgid "Add unlimited \"Click to Tweet\" boxes so that your users can share your content on Twitter with just one click."
 msgstr ""
 
-#: inc/functions-admin.php:557
+#: inc/functions-admin.php:576
 msgid "Get immediate help with priority support."
 msgstr ""
 
-#: inc/functions-admin.php:558
+#: inc/functions-admin.php:577
 msgid "And much, much more..."
 msgstr ""
 
-#: inc/functions-admin.php:561
+#: inc/functions-admin.php:580
 msgid "Upgrade to Pro"
 msgstr ""
 

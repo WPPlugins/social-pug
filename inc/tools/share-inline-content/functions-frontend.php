@@ -2,14 +2,15 @@
 namespace Mediavine\Grow;
 
 use Mediavine\Grow\Tools\Renderable;
+use Mediavine\Grow\Tools\Toolkit;
 
 class Frontend_Content {
 
-	/** @var Frontend_Content */
-	private static $instance;
+	/** @var Frontend_Content|null */
+	private static $instance = null;
 
-	/** @var bool  */
-	private $markup = false;
+	/** @var array $markup  */
+	private $markup = [];
 
 	/** @var int  */
 	private $markup_count_limit = 1;
@@ -22,7 +23,7 @@ class Frontend_Content {
 	 *
 	 * @return object Instantiated class
 	 */
-	static function get_instance() {
+	public static function get_instance() {
 		if ( ! self::$instance ) {
 			self::$instance = new self();
 			self::$instance->init();
@@ -38,7 +39,9 @@ class Frontend_Content {
 	 */
 	public function init() {
 		// Only run if share content is active
-		if ( ! dpsp_is_tool_active( 'share_content' ) ) {
+		$toolkit        = Toolkit::get_instance();
+		$inline_content = $toolkit->get( 'content' );
+		if ( ! ( $inline_content && $inline_content->is_active() ) ) {
 			return;
 		}
 
@@ -48,7 +51,11 @@ class Frontend_Content {
 			add_action( 'loop_start', [ $this, 'pre_output_frontend_content' ] );
 		}
 
-		add_filter( 'woocommerce_short_description', [ $this, 'generate_content_markup' ], 20 );
+		$settings = $inline_content->get_settings();
+
+		if ( ! empty( $settings['post_type_display'] ) && in_array( 'product', $settings['post_type_display'], true ) ) {
+			add_filter( 'woocommerce_short_description', [ $this, 'generate_content_markup' ], 20 );
+		}
 		add_filter( 'mv_grow_frontend_data', [ $this, 'localize_icon_svg_data' ] );
 	}
 
@@ -132,11 +139,14 @@ class Frontend_Content {
 
 		if ( false !== strpos( current_filter(), 'before' ) && ! empty( $this->markup['top'] ) ) {
 			echo wp_kses_post( $this->markup['top'] );
+			return null;
 		}
 
 		if ( false !== strpos( current_filter(), 'after' ) && ! empty( $this->markup['bottom'] ) ) {
 			echo wp_kses_post( $this->markup['bottom'] );
+			return null;
 		}
+		return null;
 	}
 
 	/**
@@ -387,6 +397,9 @@ class Frontend_Content {
 	 * @return string
 	 */
 	public function generate_content_markup( $content ) {
+		if ( ! dpsp_is_location_displayable( 'content' ) ) {
+			return $content;
+		}
 		// if $this->markup is empty, then this method is being called directly
 		// or hooked to a 3rd party content filter, for example woocommerce_short_description
 		if ( ! $this->markup ) {

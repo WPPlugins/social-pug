@@ -2,7 +2,12 @@
 namespace Mediavine\Grow;
 
 use Social_Pug;
+use WP_Post;
+use WP_Term;
 
+/**
+ * Management for data exposed through the frontend page markup.
+ */
 class Frontend_Data extends Asset_Loader {
 
 	/** @var Frontend_Data|null $instance */
@@ -107,7 +112,7 @@ class Frontend_Data extends Asset_Loader {
 	/**
 	 * Add some general data to the output.
 	 *
-	 * @param array $data
+	 * @param array $data Current frontend page data.
 	 * @return array
 	 */
 	public function general_data( $data = [] ) {
@@ -115,6 +120,8 @@ class Frontend_Data extends Asset_Loader {
 			'contentSelector' => apply_filters( 'mv_grow_content_wrapper_selector', false ),
 		];
 		$data['general'] = $general;
+
+		$data = $this->with_current_post( $data );
 
 		return $data;
 	}
@@ -166,5 +173,47 @@ class Frontend_Data extends Asset_Loader {
 			'nonce' => wp_create_nonce( 'wp_rest' ),
 		];
 		return $admin_data;
+	}
+
+	/**
+	 * If viewing a single post, add it to the data collection.
+	 *
+	 * @param array $data Current Grow data.
+	 * @return array
+	 */
+	private function with_current_post( $data ) {
+		if ( 'post' !== get_post_type() || false === is_single() ) {
+			$data['post'] = null;
+			return $data;
+		}
+
+		$post = get_post();
+		// Unless something truly heinous has occurred, this should always be a WP_Post.
+		if ( ! ( $post instanceof WP_Post ) ) {
+			// @codeCoverageIgnoreStart
+			$data['post'] = null;
+			return $data;
+			// @codeCoverageIgnoreEnd
+		}
+
+		$data['post'] = [ 'ID' => $post->ID ];
+
+		$categories = get_the_category();
+		if ( ! is_array( $categories ) ) {
+			$data['post']['categories'] = [];
+			return $data;
+		}
+
+		$post_categories = [];
+		foreach ( $categories as $category ) {
+			if ( ! ( $category instanceof WP_Term ) ) {
+				continue;
+			}
+
+			$post_categories[] = [ 'ID' => $category->term_id ];
+		}
+		$data['post']['categories'] = $post_categories;
+
+		return $data;
 	}
 }
