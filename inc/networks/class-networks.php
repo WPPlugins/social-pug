@@ -2,6 +2,7 @@
 namespace Mediavine\Grow;
 
 use Mediavine\Grow\Network;
+use Social_Pug;
 
 class Networks {
 	/** @var Networks */
@@ -62,7 +63,7 @@ class Networks {
 				'name'            => 'Twitter',
 				'share_format'    => 'https://twitter.com/intent/tweet?text=%2$s&url=%1$s',
 				'follow_format'   => 'https://twitter.com/%1$s',
-				'has_share_count' => true,
+				'has_share_count' => Social_Pug::get_instance()->has_license,
 			],
 			[
 				'slug'            => 'pinterest',
@@ -78,13 +79,12 @@ class Networks {
 				'follow_format' => 'https://www.linkedin.com/in/%1$s',
 			],
 			[
-				'name'            => 'Grow.me',
-				'slug'            => 'grow',
-				'label_override'  => 'Save',
-				'icon_override'   => 'grow-heart',
-				'share_format'    => '#',
-				'has_share_count' => true,
-				'tooltip'         => 'The Grow.me button will only show as an option if the Grow.me widget is also on the post. Currently, the Grow.me widget is only available to Mediavine Publishers. <a rel="noopener" href="https://www.grow.me/">Learn more about Grow.me</a>',
+				'name'           => 'Grow',
+				'slug'           => 'grow',
+				'label_override' => 'Save',
+				'icon_override'  => 'grow-heart',
+				'share_format'   => '#',
+				'tooltip'        => 'The Grow button will only show as an option if the Grow widget is also on the post. Currently, the Grow widget is only available to Mediavine Publishers. <a rel="noopener" href="https://www.grow.me/">Learn more about Grow</a>',
 			],
 			[
 				'slug'         => 'email',

@@ -27,6 +27,11 @@ class Settings extends \Social_Pug {
 	 * Set up hooks.
 	 */
 	public function init() {
+		// @TODO: Remove kludge for getting rid of old Grow network name
+		$tools = [ 'sticky_bar', 'sidebar', 'mobile', 'follow_widget', 'content', 'pop_up' ];
+		foreach ( $tools as $tool_slug ) {
+			add_filter( 'mv_grow_setting_dpsp_location_' . $tool_slug, [ $this, 'covert_grow_me_label' ] );
+		}
 	}
 
 	/**
@@ -75,5 +80,19 @@ class Settings extends \Social_Pug {
 	public function parse_setting_from_query( $slug ) {
 		$setting = filter_input( INPUT_GET, $slug );
 		return ! empty( $setting ) ? $setting : $this->no_setting_flag;
+	}
+
+	/**
+	 * Convert an old Grow.me label to a new Grow label when reading from settings
+	 * @param mixed $settings Ideally an Array of settings for a location
+	 * @TODO: Remove this because it's kludgey
+	 * @return mixed
+	 */
+	public function covert_grow_me_label( $settings ) {
+		$grow_label = $settings['networks']['grow']['label'] ?? false;
+		if ( 'Grow.me' === $grow_label ) {
+			$settings['networks']['grow']['label'] = 'Grow';
+		}
+		return $settings;
 	}
 }

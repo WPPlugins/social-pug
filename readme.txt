@@ -2,8 +2,8 @@
 Contributors: Mediavine, iova.mihai
 Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
 Requires at least: 4.7
-Tested up to: 5.7.2
-Requires PHP: 5.4.45
+Tested up to: 5.8
+Requires PHP: 7.1
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -28,7 +28,6 @@ You can place the social sharing buttons before and after the post content or ha
 = Main Features =
 * **Before and After Content Social Share Buttons** - Place the social share buttons right before your content, after your content or both
 * **Floating Sidebar Social Share Buttons** - Make the social share buttons follow the user as he/she scrolls up and down your webpage by adding floating buttons on the left or right side of the screen
-* **Social Share Counts and Total Share Counts** - Display social share counts for all social media networks, including Twitter
 * **Editable Button Labels** - Edit the labels that appear in the share buttons, to maximize your engagement
 * **Retina Ready Sharp Share Icons** - Grow Social by Mediavine uses an icon font to display the best looking social media icons on any screen
 
@@ -42,7 +41,6 @@ You can place the social sharing buttons before and after the post content or ha
 * **Google Analytics UTM tracking** - Track the source of your incoming traffic with the help of the Google Analytics UTM parameters
 * **Social Media Follow Buttons Widget** - Place social media follow buttons for the following social media networks: Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly and Behance. Use the [mv_grow_follow] shortcode to place the follow buttons anywere in your template files
 * **Sharable Quotes ( Click to Tweet ) Feature** - Let your readers easily share a custom tweet with just one click
-* **Top Social Media Shared Posts Widget** - Want to showcase your most social shared articles? No problem. You can use this widget in any widget area to add your top shared posts
 * **Import / Export Settings** - Move all the settings from one website to another with just a few clicks
 
 = Powerful Social Sharing Features =
@@ -102,6 +100,18 @@ You can place both the inline social share buttons and the floating sidebar soci
 
 == Changelog ==
 [Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
+
+= 1.20.0 =
+* Add Inline Critical CSS to Inline Content Tool to reduce Layout Shift when CSS loading deferred
+* Add Facebook share tooltip to explain why shares do not appear when under 100
+* Add post and category IDs to Grow data
+* Add status REST API endpoint
+* Add the Grow saved class to the Trellis critical CSS bypass
+* Fix inline content buttons showing up in WooCommerce product pages
+* Fix outdated doc links in dashboard
+* Fix inline content buttons not showing up before WPRM Jump to Recipe
+* Fix Grow bookmark button not saving state
+* Fix checking requirements on older WordPress versions causing fatal error
 
 = 1.19.2 =
 * FEATURE: Add notice of Share Count Removal

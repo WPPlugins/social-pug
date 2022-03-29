@@ -14,7 +14,7 @@ class Status_Schema {
 	 *
 	 * @return array
 	 */
-	public function json_schema() {
+	public function json_schema() : array {
 		$schema = [
 			'$schema'    => 'https://json-schema.org/draft/2020-12/schema',
 			'title'      => 'grow-social-status',

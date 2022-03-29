@@ -1,5 +1,7 @@
 <?php
 
+use Mediavine\Grow\Settings;
+use Mediavine\Grow\Share_Counts;
 use Mediavine\Grow\Status_API_Controller;
 
 /**
@@ -7,10 +9,10 @@ use Mediavine\Grow\Status_API_Controller;
  */
 class Social_Pug {
 
-	const API_NAMESPACE = 'mv-grow-social/v1';
+	public const API_NAMESPACE = 'mv-grow-social/v1';
 
 	/** @var string|null Build tool sets this. */
-	const VERSION = '1.19.2';
+	const VERSION = '1.20.0';
 
 	/** @var string|null Version number for this release. @deprecated Use MV_GROW_VERSION */
 	public static $VERSION;
@@ -41,12 +43,18 @@ class Social_Pug {
 	/** @var \Mediavine\Grow\Tools\Toolkit Container for all the tools. */
 	public $tools = null;
 
+	/** @var Share_Counts|null Count class. */
+	public $share_counts = null;
+
+	/** @var string $has_license Whether or not there is a license */
+	public $has_license = false;
+
 	/**
 	 * Get the defined addon version, if available.
 	 *
 	 * @return string|null
 	 */
-	public function get_version() {
+	public function get_version() : ?string {
 		$version = defined( 'MV_GROW_VERSION' ) ? MV_GROW_VERSION : null;
 		return $version;
 	}
@@ -57,14 +65,18 @@ class Social_Pug {
 	public function set_version() {
 		if ( ! is_null( self::VERSION ) ) {
 			// If the build tool has run, use its version.
-			self::$VERSION = self::VERSION;
+			self::$VERSION = self::VERSION; // @codingStandardsIgnoreLine
 			define( 'MV_GROW_VERSION', self::VERSION );
-		} else {
-			// Dynamically set version in `kernl.version`.
-			$kernl_version = explode( "\n", file_get_contents( __DIR__ . '/../kernl.version' ) )[0]; // {{-KERNL_VERSION-}} DO NOT REMOVE: WILL BE REPLACED IN BUILD
-			self::$VERSION = $kernl_version;
-			define( 'MV_GROW_VERSION', $kernl_version );
+			return;
 		}
+		// Pull version from the plugin bootstrap file
+		$version = \get_file_data(DPSP_PLUGIN_DIR . '/index.php', [
+			'version' => 'Version',
+		])['version'];
+
+		$version = ! empty( $version ) ? $version : '99';
+		self::$VERSION = $version; // @codingStandardsIgnoreLine
+		define( 'MV_GROW_VERSION', $version );
 	}
 
 	/**
@@ -87,7 +99,10 @@ class Social_Pug {
 	public function init() {
 		$this->set_version();
 		define( 'DPSP_VERSION', self::$VERSION );
+
 		define( 'DPSP_TRANSLATION_TEXTDOMAIN', 'social-pug' );
+
+		$this->has_license = (bool) Settings::get_setting( 'mv_grow_license', false );
 
 		// Register feature flags early.
 		add_action( 'after_setup_theme', '\Mediavine\Grow\register_flags' );
@@ -135,6 +150,8 @@ class Social_Pug {
 		add_action( 'admin_init', [ $this, 'update_database' ] );
 		add_filter( 'body_class', [ $this, 'add_body_class' ] );
 
+		// Set up Facebook Authorization
+		add_action( 'admin_init', 'dpsp_capture_authorize_facebook_access_token' );
 		// Add a class to the admin body to tell plugin pages apart
 		add_filter( 'admin_body_class', [ $this, 'admin_body_class' ] );
 
@@ -148,9 +165,13 @@ class Social_Pug {
 		dpsp_register_functions();
 		dpsp_register_functions_admin();
 		dpsp_register_functions_cron();
-		dpsp_register_functions_mobile();
 		dpsp_register_functions_post();
-		dpsp_register_functions_share_counts();
+
+		if ( Share_Counts::are_counts_enabled() ) {
+			// Only Register Count functions if counts are enabled
+			$this->share_counts = Share_Counts::get_instance();
+		}
+
 		dpsp_register_functions_tools();
 
 		// Hook registration in tools files.
@@ -319,10 +340,11 @@ class Social_Pug {
 	/**
 	 * Enqueue scripts and styles for the admin dashboard
 	 *
+	 * @param string $hook_suffix The current admin page. this is being run on
 	 */
-	public function init_admin_scripts( $hook ) {
+	public function init_admin_scripts( string $hook_suffix ) {
 
-		if ( strpos( $hook, 'dpsp' ) !== false ) {
+		if ( strpos( $hook_suffix, 'dpsp' ) !== false ) {
 			wp_register_script( 'select2-js', DPSP_PLUGIN_DIR_URL . 'assets/libs/select2/select2.min.js', [ 'jquery' ] );
 			wp_enqueue_script( 'select2-js' );
 			wp_register_style( 'select2-css', DPSP_PLUGIN_DIR_URL . 'assets/libs/select2/select2.min.css' );
@@ -330,7 +352,7 @@ class Social_Pug {
 
 			wp_register_script(
 				'dpsp-touch-punch-js',
-				plugin_dir_url( __FILE__ ) . 'assets/dist/jquery.ui.touch-punch.min.' . self::$VERSION . '.js',
+				DPSP_PLUGIN_DIR_URL . 'assets/dist/jquery.ui.touch-punch.min.' . MV_GROW_VERSION . '.js',
 				[
 					'jquery-ui-sortable',
 					'jquery',
@@ -365,6 +387,12 @@ class Social_Pug {
 	 *
 	 */
 	public function init_gutenberg_scripts() {
+
+		$screen = get_current_screen();
+		// Don't load on the widgets screen because these scripts conflict with the widget editor scripts
+		if ( $screen && 'widgets' === $screen->id ) {
+			return false;
+		}
 		$IS_DEVELOPMENT = apply_filters( 'mv_grow_dev_mode', false );
 		$script_url     = $IS_DEVELOPMENT ? DPSP_PLUGIN_DIR_URL . 'assets/dist/dev-entry.js' : DPSP_PLUGIN_DIR_URL . 'assets/dist/block-editor.' . self::$VERSION . '.js';
 		wp_enqueue_script(
@@ -486,7 +514,7 @@ class Social_Pug {
 	 *
 	 * @return bool
 	 */
-	public function is_pro() {
+	public function is_pro() : bool {
 		return ! self::is_free();
 	}
 

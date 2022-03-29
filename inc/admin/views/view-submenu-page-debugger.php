@@ -89,10 +89,10 @@ All Plugins:
 <?php
 	if ( ! empty( $plugins ) ) {
 		foreach ( $plugins as $key => $plugin ) {
-			echo esc_attr( $plugin['Name'] ) . ' (' . esc_attr( $key ) . ')' . '&#13;';
+			echo esc_attr( $plugin['Name'] ) . ' (' . esc_attr( $key ) . ')&#13;';
 		}
 	} else {
-		echo 'None' . '&#13;';
+		echo 'None&#13;';
 	}
 ?>
 &#13;
@@ -101,10 +101,10 @@ Active Plugins:
 <?php
 	if ( ! empty( $active_plugins ) ) {
 		foreach ( $active_plugins as $key => $plugin ) {
-			echo esc_attr( $plugin['Name'] ) . ' (' . esc_attr( $key ) . ')' . '&#13;';
+			echo esc_attr( $plugin['Name'] ) . ' (' . esc_attr( $key ) . ')&#13;';
 		}
 	} else {
-		echo 'None' . '&#13;';
+		echo 'None&#13;';
 	}
 
 ?>
@@ -117,7 +117,7 @@ Grow Cron Jobs:
 			echo esc_attr( $cron_job ) . '&#13;';
 		}
 	} else {
-		echo 'None' . '&#13;';
+		echo 'None&#13;';
 	}
 ?>
 &#13;

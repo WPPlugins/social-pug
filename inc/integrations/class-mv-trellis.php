@@ -34,7 +34,7 @@ class MV_Trellis extends Integration {
 	 */
 	public static function get_instance() {
 		if ( null === self::$instance ) {
-			self::$instance = new self;
+			self::$instance = new self();
 			self::$instance->init();
 		}
 
@@ -46,7 +46,6 @@ class MV_Trellis extends Integration {
 	 */
 	public function init() {
 		add_filter( 'mv_trellis_css_allowlist', [ $this, 'css_bypass' ] );
-		add_filter( 'mv_trellis_disable_lazy_load_classes', [ $this, 'lazyload_bypass' ] );
 		if ( dpsp_is_location_active( 'share_content' ) ) {
 			$this->inline_content          = [
 				'top'    => '',
@@ -63,7 +62,7 @@ class MV_Trellis extends Integration {
 	 * @return bool|mixed
 	 */
 	public function should_run() {
-		return class_exists( 'Mediavine\Trellis\Post_Meta' );
+		return class_exists( 'Mediavine\Trellis\Init' );
 	}
 
 	/**
@@ -84,16 +83,22 @@ class MV_Trellis extends Integration {
 
 	/**
 	 * Echo the top inline content position if it is enabled.
+	 *
+	 * @return boolean
 	 */
 	public function inline_content_share_top() {
 		echo wp_kses( $this->get_inline_content_position( 'top' ), View_Loader::get_allowed_tags() );
+		return true;
 	}
 
 	/**
 	 *  Echo the bottom inline content position if it is enabled.
+	 *
+	 * @return boolean
 	 */
 	public function inline_content_share_bottom() {
 		echo wp_kses( $this->get_inline_content_position( 'bottom' ), View_Loader::get_allowed_tags() );
+		return true;
 	}
 
 	/**
@@ -160,23 +165,11 @@ class MV_Trellis extends Integration {
 	/**
 	 *
 	 *
-	 * @param array $bypass
+	 * @param array $bypass Current array of bypass regexes
 	 * @return array
 	 */
 	public static function css_bypass( $bypass = [] ) {
 		$bypass[] = '((\.|#)?dpsp-(pin-it|pop-up|button-style|network|floating|animation|column|hide|has-button|position|grow-check-icon|grow-saved)[a-z-0-9]*)';
-
-		return $bypass;
-	}
-
-	/**
-	 *
-	 *
-	 * @param array $bypass
-	 * @return array
-	 */
-	public static function lazyload_bypass( $bypass = [] ) {
-		$bypass[] = 'dpsp-post-pinterest-image-hidden-inner';
 
 		return $bypass;
 	}

@@ -18,7 +18,7 @@
       background: $default;
       &.dpsp-network-icon-outlined {
         .dpsp-network-icon-inner > svg {
-          fill: none;
+          fill: none !important;
           stroke: var(--customNetworkColor, var(--networkColor, $default));
           stroke-width: 1;
         }

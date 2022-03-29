@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitfa6ae87d9714e2b765d59bef971effef
+class ComposerStaticInit176c1a369d4446f3c21d03bb975ee0b7
 {
     public static $files = array (
         'bda24f59d7a3a75993aec917eda2b203' => __DIR__ . '/..' . '/kernl/kernl-update-checker/load-v4p10.php',
@@ -13,9 +13,8 @@ class ComposerStaticInitfa6ae87d9714e2b765d59bef971effef
         '9431618cffb341c7b079bc855a124994' => __DIR__ . '/../..' . '/inc/functions-cron.php',
         'f08cc1261833be113030f63a907fa9b7' => __DIR__ . '/../..' . '/inc/functions-feature-flags.php',
         'd7f21f8f8f4e87e3a2d19e25d16eba54' => __DIR__ . '/../..' . '/inc/functions-frontend.php',
-        'b30b304b181d47e03503002ed4856f56' => __DIR__ . '/../..' . '/inc/functions-mobile.php',
+        '0a3fa72ab287e77f26a6b9d85ad9a255' => __DIR__ . '/../..' . '/inc/functions-deprecated.php',
         '0199076cb817bc1a1aca711f6058745b' => __DIR__ . '/../..' . '/inc/functions-post.php',
-        'e48d339910fe812429cff89f9851a087' => __DIR__ . '/../..' . '/inc/functions-requirements.php',
         'f2edb8027236c8c711e1f7cffda2ff9a' => __DIR__ . '/../..' . '/inc/functions-share-counts.php',
         '8c6e87242645a9c24550b98118099041' => __DIR__ . '/../..' . '/inc/functions-tools.php',
         '01e75c635eab231064fb923b17fa4f69' => __DIR__ . '/../..' . '/inc/admin/admin-metaboxes.php',
@@ -45,10 +44,12 @@ class ComposerStaticInitfa6ae87d9714e2b765d59bef971effef
         'DPSP_Top_Shared_Posts' => __DIR__ . '/../..' . '/inc/widgets/class-dpsp-top-shared-posts.php',
         'General_Settings' => __DIR__ . '/../..' . '/inc/class-general-settings.php',
         'Mediavine\\Grow\\API\\V1\\Status_Schema' => __DIR__ . '/../..' . '/inc/api/v1/class-status-schema.php',
+        'Mediavine\\Grow\\Admin_Messages' => __DIR__ . '/../..' . '/inc/admin/class-admin-messages.php',
         'Mediavine\\Grow\\Admin_Notices' => __DIR__ . '/../..' . '/inc/class-admin-notices.php',
         'Mediavine\\Grow\\Asset_Loader' => __DIR__ . '/../..' . '/inc/class-asset-loader.php',
         'Mediavine\\Grow\\Color_Utilities' => __DIR__ . '/../..' . '/inc/class-color-utilities.php',
         'Mediavine\\Grow\\Compatibility' => __DIR__ . '/../..' . '/inc/class-compatibility.php',
+        'Mediavine\\Grow\\Critical_Styles' => __DIR__ . '/../..' . '/inc/class-critical-styles.php',
         'Mediavine\\Grow\\Custom_Color' => __DIR__ . '/../..' . '/inc/class-custom-color.php',
         'Mediavine\\Grow\\Frontend_Content' => __DIR__ . '/../..' . '/inc/tools/share-inline-content/functions-frontend.php',
         'Mediavine\\Grow\\Frontend_Data' => __DIR__ . '/../..' . '/inc/class-frontend-data.php',
@@ -60,12 +61,15 @@ class ComposerStaticInitfa6ae87d9714e2b765d59bef971effef
         'Mediavine\\Grow\\Integrations\\MV_Create' => __DIR__ . '/../..' . '/inc/integrations/class-mv-create.php',
         'Mediavine\\Grow\\Integrations\\MV_Trellis' => __DIR__ . '/../..' . '/inc/integrations/class-mv-trellis.php',
         'Mediavine\\Grow\\Meta_Tags' => __DIR__ . '/../..' . '/inc/class-meta-tags.php',
-        'Mediavine\\Grow\\Mobile_Detect' => __DIR__ . '/../..' . '/inc/class-mobile-detect.php',
         'Mediavine\\Grow\\Network' => __DIR__ . '/../..' . '/inc/networks/class-network.php',
         'Mediavine\\Grow\\Network_Icons' => __DIR__ . '/../..' . '/inc/networks/class-network-icons.php',
         'Mediavine\\Grow\\Networks' => __DIR__ . '/../..' . '/inc/networks/class-networks.php',
+        'Mediavine\\Grow\\Previous_URLs' => __DIR__ . '/../..' . '/inc/class-previous-urls.php',
         'Mediavine\\Grow\\Settings' => __DIR__ . '/../..' . '/inc/class-settings.php',
         'Mediavine\\Grow\\Settings_API' => __DIR__ . '/../..' . '/inc/class-settings-api.php',
+        'Mediavine\\Grow\\Share_Count_Client' => __DIR__ . '/../..' . '/inc/class-share-count-client.php',
+        'Mediavine\\Grow\\Share_Count_URL' => __DIR__ . '/../..' . '/inc/class-share-count-url.php',
+        'Mediavine\\Grow\\Share_Count_Url_Counts' => __DIR__ . '/../..' . '/inc/class-share-count-url-counts.php',
         'Mediavine\\Grow\\Share_Counts' => __DIR__ . '/../..' . '/inc/class-share-counts.php',
         'Mediavine\\Grow\\Status_API_Controller' => __DIR__ . '/../..' . '/inc/class-status-api-controller.php',
         'Mediavine\\Grow\\Tools\\Floating_Sidebar' => __DIR__ . '/../..' . '/inc/tools/share-floating-sidebar/class-floating-sidebar.php',
@@ -86,7 +90,7 @@ class ComposerStaticInitfa6ae87d9714e2b765d59bef971effef
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInitfa6ae87d9714e2b765d59bef971effef::$classMap;
+            $loader->classMap = ComposerStaticInit176c1a369d4446f3c21d03bb975ee0b7::$classMap;
 
         }, null, ClassLoader::class);
     }

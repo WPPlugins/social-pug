@@ -1,6 +1,9 @@
 <?php
 namespace Mediavine\Grow;
 
+/**
+ * Handles the css output needed to allow custom button colors
+ */
 class Custom_Color {
 	/**
 	 * Get CSS output of custom color styles for all passed locations.
@@ -35,8 +38,9 @@ class Custom_Color {
 		$output = '';
 
 		// Custom colors
-		$color       = ! empty( $location_settings['display']['custom_color'] ) ? $location_settings['display']['custom_color'] : false;
-		$hover_color = ! empty( $location_settings['display']['custom_hover_color'] ) ? $location_settings['display']['custom_hover_color'] : false;
+		$color        = ! empty( $location_settings['display']['custom_color'] ) ? $location_settings['display']['custom_color'] : false;
+		$hover_color  = ! empty( $location_settings['display']['custom_hover_color'] ) ? $location_settings['display']['custom_hover_color'] : false;
+		$button_style = ! empty( $location_settings['button_style'] ) ? $location_settings['button_style'] : 1;
 
 		// Have clases with normal line
 		$location = str_replace( '_', '-', $location );
@@ -46,7 +50,7 @@ class Custom_Color {
 			$output .= self::sticky_bar( $location_settings );
 		}
 
-		$output .= self::style_variation( $location_settings['button_style'], $location, $color, $hover_color );
+		$output .= self::style_variation( $button_style, $location, $color, $hover_color );
 
 		if ( $hover_color ) {
 			$output .= '.dpsp-networks-btns-wrapper.dpsp-networks-btns-' . $location . ' .dpsp-network-btn {--networkHover: ' . Color_Utilities::opacity( $hover_color, 0.4 ) . '; --networkAccent: ' . Color_Utilities::opacity( $hover_color, 1 ) . ';}';
@@ -311,9 +315,9 @@ class Custom_Color {
 			$output .= sprintf( $variations[ $style_variation ]['color'], $location, $color, $hover_color, $darker_color );
 		}
 		if ( $hover_color ) {
+			/** @phpstan-ignore-next-line */
 			$output .= sprintf( $variations[ $style_variation ]['hover_color'], $location, $color, $hover_color, $darker_color );
 		}
-
 		return $output;
 	}
 }

@@ -76,9 +76,6 @@
 
 .dpsp-networks-btns-wrapper.dpsp-column-auto  .dpsp-network-btn.dpsp-no-label {
   width: 40px;
-  .dpsp-network-icon {
-    left: 0;
-  }
 }
 
 .dpsp-button-style-6, .dpsp-button-style-7, .dpsp-button-style-8 {
@@ -435,6 +432,11 @@
   line-height: 30px;
 }
 
+
+/* Account for the text change when button is clicked */
+.dpsp-networks-btns-wrapper .dpsp-network-btn.dpsp-grow:not(.dpsp-grow-saved) .dpsp-network-label {
+  padding-right: 2.15ch;
+}
 
 /* Grow.me Loading Functions */
 .dpsp-networks-btns-wrapper .dpsp-network-list-item-grow {

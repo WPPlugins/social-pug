@@ -2,6 +2,7 @@
 
 use Mediavine\Grow\View_Loader;
 use Mediavine\Grow\Networks;
+use Mediavine\Grow\Share_Counts;
 
 /**
  * Displays the HTML of the plugin admin header.
@@ -25,13 +26,13 @@ function dpsp_admin_header() {
  *
  * @param string $page The current page that the header will appear on
  */
-function dpsp_get_admin_header( $page ) {
+function dpsp_get_admin_header( string $page ) : string {
 	$logo_base_url = 'https://grow-img-host.grow.me/grow-logo-icon-white-RGB.svg';
 
 	// translators: %1$s is replaced by the type of logo (e.g. Grow Social).
 	$logo_alt           = esc_attr( sprintf( __( '%1$s logo', 'mediavine' ), __( 'Grow Social', 'mediavine' ) ) );
 	$logo_src           = esc_attr( $logo_base_url );
-	$html_version       = esc_html( MV_GROW_VERSION );
+	$html_version       = esc_html(MV_GROW_VERSION );
 	$documentation_href = esc_attr( dpsp_get_documentation_link( $page ) );
 
 	$result = /** @lang HTML */ <<<HTML
@@ -54,11 +55,11 @@ HTML;
 /**
  * Returns the link to the docs depending on the page the user is on.
  *
- * @param $page
+ * @param string $page Page slug used to determine external documentation URL.
  *
  * @return string
  */
-function dpsp_get_documentation_link( $page ) {
+function dpsp_get_documentation_link( string $page ) : string {
 	$page = str_replace( 'dpsp-', '', $page );
 
 	switch ( $page ) {
@@ -75,8 +76,10 @@ function dpsp_get_documentation_link( $page ) {
 		case 'pinterest-images':
 			$url = 'https://product-help.mediavine.com/en/articles/4460982-how-to-add-a-pin-it-button-to-your-post-s-images';
 			break;
-		case 'import-export':
 		case 'follow-widget':
+			$url = 'https://product-help.mediavine.com/en/articles/4460920-using-the-follow-widget-in-grow-social-pro';
+			break;
+		case 'import-export':
 		case 'pop-up':
 		default:
 			$url = 'https://product-help.mediavine.com/en/collections/2458145-grow-social-pro';
@@ -89,10 +92,10 @@ function dpsp_get_documentation_link( $page ) {
 /**
  * Displays the HTML for a given tool.
  *
- * @param string $tool_slug
- * @param array $tool
+ * @param string $tool_slug Slug for the tool we are outputting
+ * @param array  $tool An array of data about the tool
  */
-function dpsp_output_tool_box( $tool_slug, $tool ) {
+function dpsp_output_tool_box( string $tool_slug, array $tool ) : void {
 	$grow_url     = 'https://marketplace.mediavine.com/grow-social-pro/';
 	$is_extension = empty( $tool['admin_page'] );
 	$box_class    = Social_Pug::is_free() && ! $is_extension ? 'dpsp-col-3-8' : 'dpsp-col-1-4';
@@ -156,16 +159,16 @@ function dpsp_output_tool_box( $tool_slug, $tool ) {
 /**
  * Function that displays the HTML for a settings field.
  *
- * @param $type
- * @param $name
- * @param string $saved_value
- * @param string $label
- * @param array $options
- * @param string $tooltip
- * @param array $editor_settings
- * @param string $disabled
+ * @param string $type The type of settings field
+ * @param string $name Name for the settings field
+ * @param mixed  $saved_value The current value saved in the database for this setting
+ * @param string $label The label for the setting
+ * @param array  $options Options for setting types that feature different choices
+ * @param string $tooltip Tooltip to display for the setting
+ * @param array  $editor_settings Settings for the tinyMCE editor that will be passed to the editor rendered when setting type is 'editor'
+ * @param string $disabled This string will be rendered in the input attribute if the type is select or text, used to pass a disabled attribute
  */
-function dpsp_settings_field( $type, $name, $saved_value = '', $label = '', $options = [], $tooltip = '', $editor_settings = [], $disabled = '' ) {
+function dpsp_settings_field( string $type, string $name, $saved_value = '', string $label = '', array $options = [], string $tooltip = '', array $editor_settings = [], string $disabled = '' ) : void {
 
 	$settings_field_slug = ( ! empty( $label ) ? strtolower( str_replace( ' ', '-', $label ) ) : '' );
 
@@ -174,29 +177,29 @@ function dpsp_settings_field( $type, $name, $saved_value = '', $label = '', $opt
 	switch ( $type ) {
 		// Display input type text
 		case 'text':
-			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
-			echo '<input type="text" ' . ( isset( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" value="' . esc_attr( $saved_value ) . '" ' . esc_attr( $disabled ) . ' />'; // @todo WordPress' disabled() function should be used instead
+			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
+			echo '<input type="text" ' . ( ! empty( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" value="' . esc_attr( $saved_value ) . '" ' . esc_attr( $disabled ) . ' />'; // @todo WordPress' disabled() function should be used instead
 			break;
 
 		// Display textareas
 		case 'textarea':
-			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
-			echo '<textarea ' . ( isset( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '">' . esc_attr( $saved_value ) . '</textarea>';
+			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
+			echo '<textarea ' . ( ! empty( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '">' . esc_textarea( $saved_value ) . '</textarea>';
 			break;
 
 		// Display wp_editors
 		case 'editor':
-			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
+			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
 			wp_editor( $saved_value, $name, $editor_settings );
 			break;
 
 		// Display input type radio
 		case 'radio':
-			echo ! empty( $label ) ? '<label class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
+			echo ! empty( $label ) ? '<label class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
 			if ( ! empty( $options ) ) {
 				foreach ( $options as $option_value => $option_name ) {
-					echo '<input type="radio" id="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']' . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $option_value ) . '" ' . checked( $option_value, $saved_value, false ) . ' />';
-					echo '<label for="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']' . '" class="dpsp-settings-field-radio">' . ( isset( $option_name ) ? esc_attr( $option_name ) : esc_attr( $option_value ) ) . '<span></span></label>';
+					echo '<input type="radio" id="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']" name="' . esc_attr( $name ) . '" value="' . esc_attr( $option_value ) . '" ' . checked( $option_value, $saved_value, false ) . ' />';
+					echo '<label for="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']" class="dpsp-settings-field-radio">' . ( isset( $option_name ) ? esc_attr( $option_name ) : esc_attr( $option_value ) ) . '<span></span></label>';
 				}
 			}
 			break;
@@ -208,16 +211,16 @@ function dpsp_settings_field( $type, $name, $saved_value = '', $label = '', $opt
 				if ( is_array( $saved_value ) ) {
 					$saved_value = $saved_value[0];
 				}
-				echo '<input type="checkbox" ' . ( isset( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" value="' . esc_attr( $options[0] ) . '" ' . checked( $options[0], $saved_value, false ) . ' />';
-				echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '<span></span></label>' : '';
+				echo '<input type="checkbox" ' . ( ! empty( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" value="' . esc_attr( $options[0] ) . '" ' . checked( $options[0], $saved_value, false ) . ' />';
+				echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '<span></span></label>' : '';
 
 				// Else display checkboxes just like radios
 			} else {
-				echo ! empty( $label ) ? '<label class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
+				echo ! empty( $label ) ? '<label class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
 				if ( ! empty( $options ) ) {
 					foreach ( $options as $option_value => $option_name ) {
-						echo '<input type="checkbox" id="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']' . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $option_value ) . '" ' . ( in_array( $option_value, $saved_value, true ) ? 'checked' : '' ) . ' />';
-						echo '<label for="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']' . '" class="dpsp-settings-field-checkbox">' . ( isset( $option_name ) ? esc_attr( $option_name ) : esc_attr( $option_value ) ) . '<span></span></label>';
+						echo '<input type="checkbox" id="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']" name="' . esc_attr( $name ) . '" value="' . esc_attr( $option_value ) . '" ' . ( in_array( $option_value, $saved_value, true ) ? 'checked' : '' ) . ' />';
+						echo '<label for="' . esc_attr( $name ) . '[' . esc_attr( $option_value ) . ']" class="dpsp-settings-field-checkbox">' . ( isset( $option_name ) ? esc_attr( $option_name ) : esc_attr( $option_value ) ) . '<span></span></label>';
 					}
 				}
 			}
@@ -230,29 +233,29 @@ function dpsp_settings_field( $type, $name, $saved_value = '', $label = '', $opt
 					$saved_value = $saved_value[0];
 				}
 				echo '<div class="dpsp-switch">';
-				echo '<input type="checkbox" ' . ( isset( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" class="cmn-toggle cmn-toggle-round" value="' . esc_attr( $options[0] ) . '" ' . checked( $options[0], $saved_value, false ) . ' />';
+				echo '<input type="checkbox" ' . ( ! empty( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" class="cmn-toggle cmn-toggle-round" value="' . esc_attr( $options[0] ) . '" ' . checked( $options[0], $saved_value, false ) . ' />';
 				echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '"></label>' : '';
 				echo '</div>';
-				echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '<span></span></label>' : '';
+				echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '<span></span></label>' : '';
 			}
 			break;
 
 		case 'select':
-			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
+			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
 			echo '<select id="' . esc_attr( $name ) . '" name="' . esc_attr( $name ) . '"' . esc_attr( $disabled ) . '>';
 			foreach ( $options as $option_value => $option_name ) {
-				echo '<option value="' . esc_attr( $option_value ) . '" ' . selected( $saved_value, $option_value, false ) . '>' . esc_attr( $option_name ) . '</option>';
+				echo '<option value="' . esc_attr( $option_value ) . '" ' . selected( $saved_value, $option_value, false ) . '>' . esc_html( $option_name ) . '</option>';
 			}
 			echo '</select>';
 			break;
 
 		case 'color-picker':
-			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
-			echo '<input class="dpsp-color-picker" type="text" ' . ( isset( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" value="' . esc_attr( $saved_value ) . '" />';
+			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
+			echo '<input class="dpsp-color-picker" type="text" ' . ( ! empty( $label ) ? 'id="' . esc_attr( $name ) . '"' : '' ) . ' name="' . esc_attr( $name ) . '" value="' . esc_attr( $saved_value ) . '" />';
 			break;
 
 		case 'image':
-			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_attr( $label ) . '</label>' : '';
+			echo ! empty( $label ) ? '<label for="' . esc_attr( $name ) . '" class="dpsp-setting-field-label">' . esc_html( $label ) . '</label>' : '';
 			echo '<div>';
 			if ( ! empty( $saved_value['id'] ) ) {
 				$thumb_details = wp_get_attachment_image_src( $saved_value['id'], 'medium' );
@@ -267,7 +270,7 @@ function dpsp_settings_field( $type, $name, $saved_value = '', $label = '', $opt
 				$saved_value['id'] = '';
 			}
 			echo '<div>';
-			echo '<img src="' . esc_attr( $thumb_src ) . '">';
+			echo '<img src="' . esc_url( $thumb_src ) . '">';
 			echo '</div>';
 			echo '<a class="dpsp-image-select button button-primary ' . ( ! empty( $saved_value['id'] ) ? 'hidden' : '' ) . '" href="#">' . esc_html__( 'Select Image', 'social-pug' ) . '</a>';
 			echo '<a class="dpsp-image-remove button button-secondary ' . ( empty( $saved_value['id'] ) ? 'hidden' : '' ) . '" href="#">' . esc_html__( 'Remove Image', 'social-pug' ) . '</a>';
@@ -290,11 +293,11 @@ function dpsp_settings_field( $type, $name, $saved_value = '', $label = '', $opt
 /**
  * Set the column_count option to 1 when displaying the buttons inside the WP dashboard admin
  *
- * @param array $settings - the settings array for the current location
+ * @param array  $settings - the settings array for the current location
  * @param string $action - the current type of action ( share/follow )
  * @param string $location - the display location for the buttons
  *
- * @return array
+ * @return mixed
  */
 function dpsp_admin_buttons_display_column_count_to_one( $settings, $action, $location ) {
 	if ( empty( $settings['display']['column_count'] ) ) {
@@ -317,7 +320,7 @@ function dpsp_admin_buttons_display_column_count_to_one( $settings, $action, $lo
  *
  * @return string
  */
-function dpsp_output_selectable_networks( $networks = [], $settings_networks ) {
+function dpsp_output_selectable_networks( array $networks = [], array $settings_networks = [] ) : string {
 	$networks_container = Networks::get_instance();
 	$output             = '<div id="dpsp-networks-selector-wrapper">';
 	$output            .= '<ul id="dpsp-networks-selector">';
@@ -357,19 +360,18 @@ function dpsp_output_selectable_networks( $networks = [], $settings_networks ) {
 /**
  * Returns the HTML output with the sortable networks.
  *
- * @param $networks
- * @param $settings_name
+ * @param array  $networks The networks to sort
+ * @param string $settings_name The name for the setting that the sorted networks will be saved to
  *
  * @return string
  */
-function dpsp_output_sortable_networks( $networks, $settings_name ) {
+function dpsp_output_sortable_networks( array $networks, string $settings_name = '' ) : string {
 	$networks_container = Networks::get_instance();
 	$output             = '<ul class="dpsp-social-platforms-sort-list sortable">';
 	$current_network    = 1;
 	if ( ! empty( $networks ) ) {
 
 		foreach ( $networks as $network_slug => $network_name ) {
-			//var_dump($networks[$network_slug]);
 			$network = $networks_container->get( $network_slug );
 			if ( ! $network ) {
 				continue;
@@ -389,8 +391,8 @@ function dpsp_output_sortable_networks( $networks, $settings_name ) {
 
 			// List item actions
 			$output .= '<div class="dpsp-list-actions">';
-			$output .= '<a class="dpsp-list-edit-label" href="#"><span class="dashicons dashicons-edit"></span>' . esc_html__( 'Edit Label' ) . '</a>';
-			$output .= '<a class="dpsp-list-remove" href="#"><span class="dashicons dashicons-no-alt"></span>' . esc_html__( 'Remove' ) . '</a>';
+			$output .= '<a class="dpsp-list-edit-label" href="#"><span class="dashicons dashicons-edit"></span>' . esc_html__( 'Edit Label', 'social-pug' ) . '</a>';
+			$output .= '<a class="dpsp-list-remove" href="#"><span class="dashicons dashicons-no-alt"></span>' . esc_html__( 'Remove', 'social-pug' ) . '</a>';
 			$output .= '</div>';
 			$output .= '</li>';
 
@@ -408,12 +410,12 @@ function dpsp_output_sortable_networks( $networks, $settings_name ) {
 /**
  * Outputs the HTML of the tooltip
  *
- * @param string tooltip - the text of the tooltip
- * @param bool $return - wether to return or to output the HTML
+ * @param string $tooltip - the text of the tooltip
+ * @param bool   $return - whether to return or to output the HTML
  *
  * @return string
  */
-function dpsp_output_backend_tooltip( $tooltip = '', $return = false ) {
+function dpsp_output_backend_tooltip( string $tooltip = '', bool $return = false ) : ?string {
 	$output  = '<div class="dpsp-setting-field-tooltip-wrapper ' . ( ( strpos( $tooltip, '</a>' ) !== false ) ? 'dpsp-has-link' : '' ) . '">';
 	$output .= '<span class="dpsp-setting-field-tooltip-icon"></span>';
 	$output .= '<div class="dpsp-setting-field-tooltip dpsp-transition">' . $tooltip . '</div>';
@@ -424,6 +426,8 @@ function dpsp_output_backend_tooltip( $tooltip = '', $return = false ) {
 	} else {
 		echo wp_kses( $output, View_Loader::get_allowed_tags() );
 	}
+
+	return null;
 }
 
 /**
@@ -444,7 +448,7 @@ function dpsp_register_custom_post_type_columns() {
 /**
  * Adds the Shares column to all active post types.
  *
- * @param array $columns
+ * @param array $columns The current columns in the post editor screen
  *
  * @return array
  */
@@ -467,7 +471,7 @@ function dpsp_set_shares_column( $columns ) {
 /**
  * Defines the total shares column as sortable.
  *
- * @param array $columns
+ * @param array $columns The current sortable columns
  *
  * @return array
  */
@@ -480,12 +484,12 @@ function dpsp_set_shares_column_sortable( $columns ) {
 /**
  * Outputs the share counts in the Shares columns.
  *
- * @param string $column_name
- * @param int $post_id
+ * @param string $column_name The column name, this function will not do anything if it's not the share count column
+ * @param int    $post_id The post id for this row
  */
-function dpsp_output_shares_column( $column_name, $post_id ) {
+function dpsp_output_shares_column( string $column_name, int $post_id ) : void {
 	if ( 'dpsp_shares' === $column_name ) {
-		echo '<span class="dpsp-list-table-post-share-count">' . esc_html( dpsp_get_post_total_share_count( $post_id ) ) . '</span>';
+		echo '<span class="dpsp-list-table-post-share-count">' . esc_html( Share_Counts::post_total_share_counts( $post_id ) ) . '</span>';
 	}
 }
 
@@ -493,7 +497,7 @@ function dpsp_output_shares_column( $column_name, $post_id ) {
 /**
  * Check to see if the user selected to order the posts by share counts and changes the query accordingly.
  *
- * @param WP_Query $query
+ * @param WP_Query $query The current Query
  */
 function dpsp_pre_get_posts_shares_query( $query ) {
 	if ( ! is_admin() ) {
@@ -510,10 +514,10 @@ function dpsp_pre_get_posts_shares_query( $query ) {
 /**
  * Makes a call to Facebook to scrape the post's Open Graph data after the post has been saved.
  *
- * @param int $post_id
- * @param WP_Post $post
+ * @param int     $post_id the post id to scrape
+ * @param WP_Post $post The post itself
  */
-function dpsp_save_post_facebook_scrape_url( $post_id, $post ) {
+function dpsp_save_post_facebook_scrape_url( $post_id, $post ) : void {
 	if ( ! is_admin() ) {
 		return;
 	}

@@ -19,7 +19,7 @@
 
 				<div class="dpsp-card-inner">
 
-					<?php dpsp_settings_field( 'text', 'dpsp_settings[twitter_username]', ( isset( $dpsp_settings['twitter_username'] ) ? $dpsp_settings['twitter_username'] : '' ), __( 'Twitter Username', 'social-pug' ), '' ); ?>
+					<?php dpsp_settings_field( 'text', 'dpsp_settings[twitter_username]', ( isset( $dpsp_settings['twitter_username'] ) ? $dpsp_settings['twitter_username'] : '' ), __( 'Twitter Username', 'social-pug' ), [] ); ?>
 					<?php dpsp_settings_field( 'switch', 'dpsp_settings[tweets_have_username]', ( isset( $dpsp_settings['tweets_have_username'] ) ? $dpsp_settings['tweets_have_username'] : '' ), __( 'Add Twitter Username to all tweets', 'social-pug' ), [ 'yes' ] ); ?>
 
 				</div>
@@ -100,24 +100,9 @@
 
 					</div>
 
-					<?php dpsp_settings_field( 'text', 'dpsp_settings[facebook_app_id]', ( isset( $dpsp_settings['facebook_app_id'] ) ? $dpsp_settings['facebook_app_id'] : '' ), __( 'Facebook App ID', 'social-pug' ), '' ); ?>
-					<?php dpsp_settings_field( 'text', 'dpsp_settings[facebook_app_secret]', ( isset( $dpsp_settings['facebook_app_secret'] ) ? $dpsp_settings['facebook_app_secret'] : '' ), __( 'Facebook App Secret', 'social-pug' ), '' ); ?>
+					<?php dpsp_settings_field( 'text', 'dpsp_settings[facebook_app_id]', ( isset( $dpsp_settings['facebook_app_id'] ) ? $dpsp_settings['facebook_app_id'] : '' ), __( 'Facebook App ID', 'social-pug' ), [] ); ?>
+					<?php dpsp_settings_field( 'text', 'dpsp_settings[facebook_app_secret]', ( isset( $dpsp_settings['facebook_app_secret'] ) ? $dpsp_settings['facebook_app_secret'] : '' ), __( 'Facebook App Secret', 'social-pug' ), [] ); ?>
 					<?php dpsp_settings_field( 'switch', 'dpsp_settings[disable_meta_tags]', ( isset( $dpsp_settings['disable_meta_tags'] ) ? $dpsp_settings['disable_meta_tags'] : '' ), __( 'Disable Open Graph Meta Tags', 'social-pug' ), [ 'yes' ] ); ?>
-					<?php
-					dpsp_settings_field(
-						'switch',
-						'dpsp_settings[twitter_share_counts]',
-						( isset( $dpsp_settings['twitter_share_counts'] ) ? $dpsp_settings['twitter_share_counts'] : '' ),
-						__( 'Enable Twitter Tweet Counts', 'social-pug' ),
-						[ 'yes' ],
-						sprintf(
-							// translators: %1$s, %2$s
-							__( 'You will need to register your website on %1$sTwitCount%2$s in order for Grow to be able to return the share counts.', 'social-pug' ),
-							'<a href="http://twitcount.com/" target="_blank">',
-							'</a>'
-						)
-					);
-					?>
 
 				</div>
 

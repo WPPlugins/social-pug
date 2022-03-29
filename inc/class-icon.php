@@ -1,6 +1,9 @@
 <?php
 namespace Mediavine\Grow;
 
+/**
+ * Represents a single Icon
+ */
 class Icon {
 
 	/** @var int Width of icon that represents pixel width and SVG coordinate width, used for width and viewBox attributes  */
@@ -22,9 +25,9 @@ class Icon {
 	 * Icon constructor.
 	 *
 	 * @param string $slug Identifier for this icon
-	 * @param array $args Icon Data to regsiter with
+	 * @param array  $args Icon Data to regsiter with
 	 */
-	public function __construct( $slug = '', $args ) {
+	public function __construct( string $slug = '', array $args = [] ) {
 		$this->slug       = $slug;
 		$this->width      = $args['width'];
 		$this->height     = $args['height'];

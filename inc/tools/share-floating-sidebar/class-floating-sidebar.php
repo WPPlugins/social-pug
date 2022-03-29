@@ -3,6 +3,7 @@ namespace Mediavine\Grow\Tools;
 
 use Mediavine\Grow\Settings;
 use Mediavine\Grow\Custom_Color;
+use Mediavine\Grow\Share_Counts;
 
 class Floating_Sidebar extends Tool {
 	use Renderable;
@@ -52,7 +53,7 @@ class Floating_Sidebar extends Tool {
 	 */
 	public static function get_prepared_settings() {
 		$settings                     = Settings::get_setting( 'dpsp_location_sidebar', [] );
-		$settings['show_total_count'] = ! isset( $settings['display']['minimum_count'] ) || empty( $settings['display']['minimum_count'] ) || ( ! empty( $settings['display']['minimum_count'] ) && (int) $settings['display']['minimum_count'] < dpsp_get_post_total_share_count() );
+		$settings['show_total_count'] = ! isset( $settings['display']['minimum_count'] ) || empty( $settings['display']['minimum_count'] ) || ( ! empty( $settings['display']['minimum_count'] ) && (int) $settings['display']['minimum_count'] < Share_Counts::post_total_share_counts() );
 		return $settings;
 	}
 
@@ -90,14 +91,20 @@ class Floating_Sidebar extends Tool {
 	public function inline_styles( $styles ) {
 		if ( $this->active ) {
 			$mobile_screen_width = ( ! empty( $this->settings['display']['screen_size'] ) ? (int) $this->settings['display']['screen_size'] : $this->default_mobile_breakpoint );
-			$styles             .= '
+			$plugin_settings     = Settings::get_setting( 'dpsp_settings', [] );
+			$whatsapp_style      = '';
+			if ( ! empty( $plugin_settings['whatsapp_display_only_mobile'] ) ) {
+				$whatsapp_style = '@media screen and ( min-width : ' . $mobile_screen_width . 'px ) { #dpsp-floating-sidebar .dpsp-network-list-item.dpsp-network-list-item-whatsapp { display: none } }';
+			}
+			$styles .= '
 			@media screen and ( max-width : ' . $mobile_screen_width . 'px ) {
 				#dpsp-floating-sidebar.dpsp-hide-on-mobile.opened {
 					display: none;
 				}
 			}
 			';
-			$styles             .= Custom_Color::get_style( 'sidebar' );
+			$styles .= $whatsapp_style;
+			$styles .= Custom_Color::get_style( 'sidebar' );
 		}
 
 		return $styles;

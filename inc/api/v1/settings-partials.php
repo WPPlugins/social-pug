@@ -3,6 +3,11 @@
 
 namespace Mediavine\Grow\API\V1\Partials;
 
+/**
+ * Get settings partials.
+ *
+ * @return array[]
+ */
 function get_settings_partials() {
 	return [
 		'active'                              => [
@@ -297,15 +302,6 @@ function get_settings_partials() {
 				'own_app',
 			],
 		],
-		'twitter_share_counts'                => [
-			'type'        => 'boolean',
-			'description' => esc_html__( 'Enable Twitter Tweet Counts', 'mediavine' ),
-		],
-		'twitter_share_counts_provider'       => [
-			'type'        => 'string',
-			'description' => esc_html__( 'Tweet Counts Provider', 'mediavine' ),
-			'enum'        => [ 'twitcount' ],
-		],
 		'shortening_service'                  => [
 			'type'        => 'string',
 			'description' => esc_html__( 'WHich Shortening Service to use', 'mediavine' ),
@@ -321,6 +317,10 @@ function get_settings_partials() {
 		'legacy_javascript'                   => [
 			'type'        => 'boolean',
 			'description' => esc_html__( 'Use Legacy jQuery javascript', 'mediavine' ),
+		],
+		'inline_critical_css'                 => [
+			'type'        => 'boolean',
+			'description' => esc_html__( 'Inline Critical CSS to reduce Cumulative Layout Shift when CSS loading deferred', 'mediavine' ),
 		],
 		'tweets_have_username'                => [
 			'type'        => 'boolean',

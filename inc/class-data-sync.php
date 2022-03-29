@@ -1,6 +1,9 @@
 <?php
 namespace Mediavine\Grow;
 
+/**
+ * Data syncing.
+ */
 class Data_Sync extends \Social_Pug {
 
 	/** @var null  */
@@ -120,6 +123,7 @@ class Data_Sync extends \Social_Pug {
 		}
 
 		// Get site domain and remove www if exists
+		$site_domain = false;
 		if ( isset( $_SERVER['HTTP_HOST'] ) ) { // Input var okay
 			$site_domain = wp_unslash( $_SERVER['HTTP_HOST'] ); // Input var okay; sanitization okay.
 			if ( strpos( $site_domain, 'www.' ) === 0 ) {

@@ -9,8 +9,6 @@ function dpsp_register_extensions_subpage() {
 
 /**
  * Function that adds content to the extensions subpage.
- *
- * @return string
  */
 function dpsp_extensions_subpage() {
 	$sub_page = filter_input( INPUT_GET, 'sub-page', FILTER_SANITIZE_STRING );

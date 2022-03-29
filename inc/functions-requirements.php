@@ -32,8 +32,8 @@ function mv_grow_is_compatible_check( $minimum, $compare = 0 ) {
  */
 function mv_grow_is_compatible( $return_errors = false ) {
 	$minimum_wp      = '5.2';
-	$deprecated_wp   = '5.2';
-	$minimum_php     = '5.6';
+	$deprecated_wp   = '5.4';
+	$minimum_php     = '7.1';
 	$deprecated_php  = '7.3'; // WP requires 5.6.20, but that's not the last version of EOL PHP 5.6
 	$recommended_php = '7.4';
 	$errors          = [];
@@ -101,17 +101,15 @@ function mv_grow_admin_error_notice( $message, $level = 'error' ) {
 function mv_grow_incompatible_notice() {
 	$compatible_errors = mv_grow_is_compatible( true );
 	$deactivate_plugin = false;
-	$branding          = \Social_Pug::get_branding_name();
 	if ( is_array( $compatible_errors ) ) {
 		if ( isset( $compatible_errors['php'] ) ) {
 			$notice = sprintf(
 				// translators: Required PHP version number; Recommended PHP version number; Current PHP version number; Link to learn about updating PHP
-				__( '<strong>%5$s</strong> requires PHP version %1$s or higher, but recommends %2$s or higher. This site is running PHP version %3$s. %4$s.', 'mediavine' ),
+				__( '<strong>Grow Social Pro by Mediavine</strong> requires PHP version %1$s or higher, but recommends %2$s or higher. This site is running PHP version %3$s. %4$s.', 'mediavine' ),
 				$compatible_errors['php'],
 				$compatible_errors['recommended_php'],
 				PHP_VERSION,
-				'<a href="https://wordpress.org/support/update-php/" target="_blank">' . __( 'Learn about updating PHP', 'mediavine' ) . '</a>',
-				$branding
+				'<a href="https://wordpress.org/support/update-php/" target="_blank">' . __( 'Learn about updating PHP', 'mediavine' ) . '</a>'
 			);
 			mv_grow_admin_error_notice( $notice );
 			$deactivate_plugin = true;
@@ -120,10 +118,9 @@ function mv_grow_incompatible_notice() {
 			global $wp_version;
 			$notice = sprintf(
 				// translators: Required WP version number; Current WP version number
-				__( '<strong>%3$s</strong> requires WordPress %1$s or higher. This site is running WordPress %2$s. Please update WordPress to activate <strong>%3$s</strong>.', 'mediavine' ),
+				__( '<strong>Grow Social Pro by Mediavine</strong> requires WordPress %1$s or higher. This site is running WordPress %2$s. Please update WordPress to activate <strong>Grow Social Pro by Mediavine</strong>.', 'mediavine' ),
 				$compatible_errors['wp'],
-				$wp_version,
-				$branding
+				$wp_version
 			);
 			mv_grow_admin_error_notice( $notice );
 			$deactivate_plugin = true;
@@ -131,12 +128,11 @@ function mv_grow_incompatible_notice() {
 		if ( isset( $compatible_errors['deprecated_php'] ) ) {
 			$notice = sprintf(
 				// translators: Required PHP version number; Recommended PHP version number; Current PHP version number; Link to learn about updating PHP
-				__( 'A future version of <strong>%5$s</strong> will require PHP version %1$s, but recommends %2$s or higher. This site is running PHP version %3$s. To maintain compatibility with <strong>%5$s</strong>, please upgrade your PHP version. %4$s.', 'mediavine' ),
+				__( 'A future version of <strong>Grow Social Pro by Mediavine</strong> will require PHP version %1$s, but recommends %2$s or higher. This site is running PHP version %3$s. To maintain compatibility with <strong>Grow Social Pro by Mediavine</strong>, please upgrade your PHP version. %4$s.', 'mediavine' ),
 				$compatible_errors['deprecated_php'],
 				$compatible_errors['recommended_php'],
 				PHP_VERSION,
-				'<a href="https://wordpress.org/support/update-php/" target="_blank">' . __( 'Learn about updating PHP', 'mediavine' ) . '</a>',
-				$branding
+				'<a href="https://wordpress.org/support/update-php/" target="_blank">' . __( 'Learn about updating PHP', 'mediavine' ) . '</a>'
 			);
 			mv_grow_admin_error_notice( $notice );
 		}
@@ -147,10 +143,9 @@ function mv_grow_incompatible_notice() {
 			$notice  = '<div style="border-bottom: solid 3px #5ca2a8; font-size: 1.25em; padding-bottom: 1em; margin-bottom: 1em;">';
 			$notice .= sprintf(
 				// translators: Date within styled tag; Required WP version number
-				__( 'Starting %1$s, WordPress %2$s will be required for all functionality, however keeping WordPress up-to-date at the latest version is still recommended. To maintain future compatibility with <strong>%3$s</strong>, please update WordPress.', 'mediavine' ),
+				__( 'Starting %1$s, WordPress %2$s will be required for all functionality, however keeping WordPress up-to-date at the latest version is still recommended. To maintain future compatibility with <strong>Grow Social Pro by Mediavine</strong>, please update WordPress.', 'mediavine' ),
 				'<strong style="font-size: 1.2em;">' . __( 'January 2021', 'mediavine' ) . '</strong>',
-				$compatible_errors['deprecated_wp'],
-				$branding
+				$compatible_errors['deprecated_wp']
 			);
 			$notice .= '<br><br><a href="https://wordpress.org/support/article/updating-wordpress/" target="_blank">' . __( 'Learn about updating WordPress', 'mediavine' ) . '</a>';
 			mv_grow_admin_error_notice( $notice );
@@ -158,12 +153,7 @@ function mv_grow_incompatible_notice() {
 
 		// Should we deactivate the plugin?
 		if ( $deactivate_plugin ) {
-			$notice = sprintf(
-				// translators: The plugin branding name, either pro or free version
-				__( '<strong>%1$s</strong> has been deactivated.', 'mediavine' ),
-				$branding
-			);
-			mv_grow_admin_error_notice( $notice );
+			mv_grow_admin_error_notice( __( '<strong>Grow Social Pro by Mediavine</strong> has been deactivated.', 'mediavine' ) );
 			deactivate_plugins( plugin_basename( __FILE__ ) );
 			return;
 		}
@@ -188,13 +178,12 @@ function mv_grow_throw_warnings() {
 		return;
 	}
 
-	$message  = trim( implode( ', ', $missing_items ), ', ' );
-	$branding = \Social_Pug::get_branding_name();
-	$notice   = sprintf(
+	$message = trim( implode( ', ', $missing_items ), ', ' );
+
+	$notice = sprintf(
 		// translators: a list of disabled PHP extensions
-		__( '<strong>%2$s</strong> requires the following disabled PHP extensions in order to function properly: <code>%1$s</code>.<br/><br/>Your hosting environment does not currently have these enabled.<br/><br/>Please contact your hosting provider and ask them to ensure these extensions are enabled.', 'mediavine' ),
-		$message,
-		$branding
+		__( '<strong>Grow Social Pro by Mediavine</strong> requires the following disabled PHP extensions in order to function properly: <code>%1$s</code>.<br/><br/>Your hosting environment does not currently have these enabled.<br/><br/>Please contact your hosting provider and ask them to ensure these extensions are enabled.', 'mediavine' ),
+		$message
 	);
 
 	mv_grow_admin_error_notice( $notice );

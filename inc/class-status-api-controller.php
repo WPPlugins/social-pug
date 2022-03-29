@@ -27,7 +27,7 @@ class Status_API_Controller extends WP_REST_Controller {
 	 * @param WP_REST_Server $wp_rest_server Server object.
 	 * @param Social_Pug     $addon_class Primary addon class.
 	 */
-	public function __construct( $wp_rest_server, $addon_class ) {
+	public function __construct( WP_REST_Server $wp_rest_server, Social_Pug $addon_class ) {
 		$this->plugin_instance = $addon_class;
 		$this->wp_rest_server  = $wp_rest_server;
 	}
@@ -37,7 +37,7 @@ class Status_API_Controller extends WP_REST_Controller {
 	 *
 	 * @return WP_REST_Response
 	 */
-	public function get_status() {
+	public function get_status() : WP_REST_Response {
 		$data = [
 			'is_pro'  => $this->plugin_instance->is_pro(),
 			'version' => $this->plugin_instance->get_version(),
@@ -48,7 +48,7 @@ class Status_API_Controller extends WP_REST_Controller {
 	/**
 	 * Registers the routes for the objects of the controller.
 	 */
-	public function register_routes() {
+	public function register_routes() : void {
 		$status_schema = new Status_Schema();
 		$this->wp_rest_server->register_route(
 			Social_Pug::API_NAMESPACE,

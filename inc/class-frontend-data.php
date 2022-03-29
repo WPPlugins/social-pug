@@ -1,7 +1,9 @@
 <?php
 namespace Mediavine\Grow;
 
+use Mediavine\Grow\Tools\Toolkit;
 use Social_Pug;
+use Mediavine\Grow\Share_Counts;
 use WP_Post;
 use WP_Term;
 
@@ -47,6 +49,7 @@ class Frontend_Data extends Asset_Loader {
 		add_filter( 'mv_grow_frontend_admin_data', [ $this, 'get_admin_svg' ] );
 		add_filter( 'mv_grow_frontend_admin_data', [ $this, 'get_admin_is_free' ] );
 		add_filter( 'mv_grow_frontend_admin_data', [ $this, 'get_admin_api_data' ] );
+		add_filter( 'mv_grow_frontend_admin_data', [ $this, 'get_admin_is_development' ] );
 	}
 
 	/**
@@ -78,7 +81,7 @@ class Frontend_Data extends Asset_Loader {
 	public function get_counts( $data = [] ) {
 		$post = dpsp_get_current_post();
 		if ( $post ) {
-			$data['shareCounts'] = dpsp_get_post_share_counts( $post->ID );
+			$data['shareCounts'] = Share_Counts::post_share_counts( $post->ID );
 
 			foreach ( $data['shareCounts'] as $social => $value ) {
 				$data['shareCounts'][ $social ] = (int) $value;
@@ -116,9 +119,22 @@ class Frontend_Data extends Asset_Loader {
 	 * @return array
 	 */
 	public function general_data( $data = [] ) {
-		$general         = [
+		$trellis_integration = \Mediavine\Grow\Integrations\MV_Trellis::get_instance();
+		$general             = [
 			'contentSelector' => apply_filters( 'mv_grow_content_wrapper_selector', false ),
+			'show_count'      => [],
+			'isTrellis'       => $trellis_integration->should_run(),
 		];
+		$tools_with_counts   = [ 'content', 'pop_up', 'sidebar', 'sticky_bar' ];
+		foreach ( Toolkit::get_instance()->get_all() as $tool_slug => $tool ) {
+			if ( ! in_array( $tool_slug, $tools_with_counts, true ) ) {
+				continue;
+			}
+			$tool_settings                       = $tool->get_settings();
+			$show_count                          = $tool_settings['display']['show_count'] ?? null;
+			$general['show_count'][ $tool_slug ] = filter_var( $show_count, FILTER_VALIDATE_BOOLEAN );
+		}
+
 		$data['general'] = $general;
 
 		$data = $this->with_current_post( $data );
@@ -162,6 +178,17 @@ class Frontend_Data extends Asset_Loader {
 	}
 
 	/**
+	 * Output Whether or not the plugin is running in development mode
+	 *
+	 * @param $admin_data array Existing data that will be output to frontend
+	 * @return array
+	 */
+	public function get_admin_is_development( $admin_data = [] ) {
+		$admin_data['isDevelopment'] = apply_filters( 'mv_grow_dev_mode', false );
+		return $admin_data;
+	}
+
+	/**
 	 * Output API Data for Admin
 	 *
 	 * @param $admin_data array Existing data that will be output to frontend
@@ -181,7 +208,7 @@ class Frontend_Data extends Asset_Loader {
 	 * @param array $data Current Grow data.
 	 * @return array
 	 */
-	private function with_current_post( $data ) {
+	private function with_current_post( array $data ) : array {
 		if ( 'post' !== get_post_type() || false === is_single() ) {
 			$data['post'] = null;
 			return $data;

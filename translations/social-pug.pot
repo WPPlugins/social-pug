@@ -2,24 +2,25 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Grow Social Pro by Mediavine 99: Development, this build not for production\n"
+"Project-Id-Version: Grow Social Pro by Mediavine 2.16.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator:  \n"
 "Language-Team:  \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2022-01-19T17:56:47+00:00\n"
+"POT-Creation-Date: 2022-03-10T23:25:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.5.0\n"
+"X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: social-pug\n"
 
 #. Plugin Name of the plugin
-#: inc/class-social-pug.php:503
+#: inc/class-social-pug.php:531
 msgid "Grow Social Pro by Mediavine"
 msgstr ""
 
 #. Plugin URI of the plugin
+#. Author URI of the plugin
 msgid "https://marketplace.mediavine.com/grow-social-pro/"
 msgstr ""
 
@@ -31,182 +32,179 @@ msgstr ""
 msgid "Mediavine"
 msgstr ""
 
-#. Author URI of the plugin
-msgid "https://marketplace.mediavine.com/"
-msgstr ""
-
-#: inc/admin/admin-metaboxes.php:26
+#: inc/admin/admin-metaboxes.php:30
 msgid "Grow: Share Options"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:30
+#: inc/admin/admin-metaboxes.php:32
 msgid "Grow: Share Statistics"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:34
+#: inc/admin/admin-metaboxes.php:36
 msgid "Grow: Debug Log"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:70
+#: inc/admin/admin-metaboxes.php:73
 msgid "Social Media Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:71
+#: inc/admin/admin-metaboxes.php:74
 msgid "Add an image that will populate the \"og:image\" Open Graph meta tag. For maximum exposure on Facebook, Google, or LinkedIn we recommend an image size of 1200px X 630px."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:96
-#: inc/admin/admin-metaboxes.php:164
-#: inc/functions-admin.php:272
+#: inc/admin/admin-metaboxes.php:99
+#: inc/admin/admin-metaboxes.php:167
+#: inc/functions-admin.php:275
 msgid "Select Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:97
-#: inc/admin/admin-metaboxes.php:165
-#: inc/functions-admin.php:273
+#: inc/admin/admin-metaboxes.php:100
+#: inc/admin/admin-metaboxes.php:168
+#: inc/functions-admin.php:276
 msgid "Remove Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:112
+#: inc/admin/admin-metaboxes.php:115
 msgid "Social Media Title"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:112
-#: inc/admin/admin-metaboxes.php:125
-#: inc/admin/admin-metaboxes.php:180
-#: inc/admin/admin-metaboxes.php:192
-#: inc/admin/admin-metaboxes.php:210
+#: inc/admin/admin-metaboxes.php:115
+#: inc/admin/admin-metaboxes.php:128
+#: inc/admin/admin-metaboxes.php:183
+#: inc/admin/admin-metaboxes.php:195
+#: inc/admin/admin-metaboxes.php:214
 msgid "Characters Remaining"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:113
+#: inc/admin/admin-metaboxes.php:116
 msgid "Add a title that will populate the \"og:title\" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn. The title of the post will be used if this field is empty."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:115
+#: inc/admin/admin-metaboxes.php:118
 msgid "Write a social media title..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:125
+#: inc/admin/admin-metaboxes.php:128
 msgid "Social Media Description"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:126
+#: inc/admin/admin-metaboxes.php:129
 msgid "Add a description that will populate the \"og:description\" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:128
+#: inc/admin/admin-metaboxes.php:131
 msgid "Write a social media description..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:138
+#: inc/admin/admin-metaboxes.php:141
 msgid "Pinterest Image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:139
+#: inc/admin/admin-metaboxes.php:142
 msgid "Add an image that will be used when this post is shared on Pinterest. For maximum exposure we recommend using an image that has a 2:3 aspect ratio, for example 800px X 1200px."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:180
+#: inc/admin/admin-metaboxes.php:183
 msgid "Pinterest Title"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:181
+#: inc/admin/admin-metaboxes.php:184
 msgid "Write a custom Pinterest title..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:182
-msgid "Please note: Pinterest does not yet support pin titles. Pinterest is still in the process of releasing this feature. We've added the field in advance, to make sure you're ready for when the feature rolls out."
-msgstr ""
-
-#: inc/admin/admin-metaboxes.php:192
-msgid "Pinterest Description"
-msgstr ""
-
-#: inc/admin/admin-metaboxes.php:193
-msgid "Add a customized message that will be used when this post is shared on Pinterest."
+#: inc/admin/admin-metaboxes.php:185
+msgid "Please note: Pinterest has unofficially switched from custom titles to Open Graph metadata to pull titles. You can add og:title using the Social Media Title field. The Custom Title field will be visible to show historic values."
 msgstr ""
 
 #: inc/admin/admin-metaboxes.php:195
+msgid "Pinterest Description"
+msgstr ""
+
+#: inc/admin/admin-metaboxes.php:196
+msgid "Add a customized message that will be used when this post is shared on Pinterest."
+msgstr ""
+
+#: inc/admin/admin-metaboxes.php:198
 msgid "Write a custom Pinterest description..."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:210
-msgid "Custom Tweet"
-msgstr ""
-
-#: inc/admin/admin-metaboxes.php:211
-msgid "Add a customized tweet that will be used when this post is shared on Twitter."
-msgstr ""
-
-#: inc/admin/admin-metaboxes.php:213
-msgid "Write a custom tweet..."
+#: inc/admin/admin-metaboxes.php:199
+msgid "Please Note: Pinterest has unofficially switched from custom descriptions to Open Graph metadata to pull descriptions. You can add the og:description using the Social Media Description field. The Custom Descriptions field will be visible to show historic values."
 msgstr ""
 
 #: inc/admin/admin-metaboxes.php:214
+msgid "Custom Tweet"
+msgstr ""
+
+#: inc/admin/admin-metaboxes.php:215
+msgid "Add a customized tweet that will be used when this post is shared on Twitter."
+msgstr ""
+
+#: inc/admin/admin-metaboxes.php:217
+msgid "Write a custom tweet..."
+msgstr ""
+
+#: inc/admin/admin-metaboxes.php:218
 msgid "Maximum characters is based off of the Twitter maximum, the post permalink, and whether your Twitter username is included in the tweet."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:229
+#: inc/admin/admin-metaboxes.php:233
 msgid "Pinterest Hidden Images"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:249
+#: inc/admin/admin-metaboxes.php:253
 msgid "Remove image"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:261
+#: inc/admin/admin-metaboxes.php:265
 msgid "Add images"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:273
+#: inc/admin/admin-metaboxes.php:277
 msgid "Display Options"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:275
+#: inc/admin/admin-metaboxes.php:279
 msgid "Hide buttons for the"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:278
+#: inc/admin/admin-metaboxes.php:282
 msgid "Show buttons for the"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:305
+#: inc/admin/admin-metaboxes.php:314
 msgid "Network"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:306
-#: inc/functions-admin.php:452
+#: inc/admin/admin-metaboxes.php:315
+#: inc/functions-admin.php:456
 msgid "Shares"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:337
+#: inc/admin/admin-metaboxes.php:361
 msgid "Total shares"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:343
-msgid "Refresh shares"
-msgstr ""
-
-#: inc/admin/admin-metaboxes.php:365
+#: inc/admin/admin-metaboxes.php:393
 #: inc/tools/misc-social-shares-recovery/views/view-submenu-page-settings-general-tab-social-shares-recovery.php:5
 msgid "Social Shares Recovery"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:367
+#: inc/admin/admin-metaboxes.php:395
 msgid "If you have modified the permalink for this particular post, add the previous URL variations for the post, so that Grow can recover the social shares for each individual URL."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:373
+#: inc/admin/admin-metaboxes.php:401
 msgid "If you have ever modified the permalink for this particular post and want to recover lost shares for any previous links this post had, add the old links by pressing the Add Link button."
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:385
-#: inc/admin/admin-metaboxes.php:401
+#: inc/admin/admin-metaboxes.php:413
+#: inc/admin/admin-metaboxes.php:429
+#: inc/functions-admin.php:395
 msgid "Remove"
 msgstr ""
 
-#: inc/admin/admin-metaboxes.php:392
+#: inc/admin/admin-metaboxes.php:420
 msgid "Add Link"
 msgstr ""
 
@@ -288,10 +286,10 @@ msgid "Extensions"
 msgstr ""
 
 #: inc/admin/submenu-page-settings.php:7
-#: inc/admin/views/view-submenu-page-settings-pro.php:16
+#: inc/admin/views/view-submenu-page-settings-pro.php:19
 #: inc/admin/views/view-submenu-page-settings.php:3
-#: inc/class-social-pug.php:463
-#: inc/functions-admin.php:131
+#: inc/class-social-pug.php:491
+#: inc/functions-admin.php:134
 msgid "Settings"
 msgstr ""
 
@@ -304,11 +302,11 @@ msgstr ""
 msgid "Social Identity"
 msgstr ""
 
-#: inc/admin/submenu-page-settings.php:121
+#: inc/admin/submenu-page-settings.php:125
 msgid "Serial key is valid."
 msgstr ""
 
-#: inc/admin/submenu-page-settings.php:124
+#: inc/admin/submenu-page-settings.php:128
 msgid "Serial key is invalid or expired."
 msgstr ""
 
@@ -468,230 +466,215 @@ msgstr ""
 msgid "Track shared links with the help of the UTM parameters."
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:69
+#: inc/admin/views/view-submenu-page-settings-pro.php:72
 msgid "Google Analytics UTM Tracking"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:74
+#: inc/admin/views/view-submenu-page-settings-pro.php:77
 msgid "Activate UTM Tracking"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:75
+#: inc/admin/views/view-submenu-page-settings-pro.php:78
 msgid "Campaign Source"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:75
+#: inc/admin/views/view-submenu-page-settings-pro.php:78
 msgid "Use utm_source to identify a search engine, newsletter name, or other source. Using \"{{network_name}}\" as value here will add the name of the social network button as the value of the utm_source parameter."
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:76
+#: inc/admin/views/view-submenu-page-settings-pro.php:79
 msgid "Campaign Medium"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:76
+#: inc/admin/views/view-submenu-page-settings-pro.php:79
 msgid "Use utm_medium to identify a medium such as email or social."
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:77
+#: inc/admin/views/view-submenu-page-settings-pro.php:80
 msgid "Campaign Name"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:77
+#: inc/admin/views/view-submenu-page-settings-pro.php:80
 msgid "Use utm_campaign to identify a specific product promotion or strategic campaign."
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:86
+#: inc/admin/views/view-submenu-page-settings-pro.php:89
 #: inc/admin/views/view-submenu-page-settings.php:33
 msgid "Misc"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:95
+#: inc/admin/views/view-submenu-page-settings-pro.php:98
 #: inc/admin/views/view-submenu-page-settings.php:40
 msgid "Facebook Share Counts Provider"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:97
-#: inc/class-social-pug.php:305
-#: inc/class-social-pug.php:500
+#: inc/admin/views/view-submenu-page-settings-pro.php:100
+#: inc/class-social-pug.php:326
+#: inc/class-social-pug.php:528
 msgid "Grow Social by Mediavine"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:98
+#: inc/admin/views/view-submenu-page-settings-pro.php:101
 #: inc/admin/views/view-submenu-page-settings.php:42
 msgid "Facebook Graph API"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:116
+#: inc/admin/views/view-submenu-page-settings-pro.php:119
 #: inc/admin/views/view-submenu-page-settings.php:57
 msgid "Authorized"
 msgstr ""
 
 #. translators: %s
-#: inc/admin/views/view-submenu-page-settings-pro.php:119
+#: inc/admin/views/view-submenu-page-settings-pro.php:122
 msgid "- Expires on %s"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:127
+#: inc/admin/views/view-submenu-page-settings-pro.php:130
 #: inc/admin/views/view-submenu-page-settings.php:68
 msgid "Authorization Expired"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:128
+#: inc/admin/views/view-submenu-page-settings-pro.php:131
 msgid "-  Please reauthorize."
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:147
+#: inc/admin/views/view-submenu-page-settings-pro.php:150
 #: inc/admin/views/view-submenu-page-settings.php:81
 msgid "Reauthorize Grow"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:168
+#: inc/admin/views/view-submenu-page-settings-pro.php:171
 #: inc/admin/views/view-submenu-page-settings.php:97
 msgid "Authorize Grow"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:174
+#: inc/admin/views/view-submenu-page-settings-pro.php:177
 #: inc/admin/views/view-submenu-page-settings.php:103
 msgid "Facebook App ID"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:175
+#: inc/admin/views/view-submenu-page-settings-pro.php:178
 #: inc/admin/views/view-submenu-page-settings.php:104
 msgid "Facebook App Secret"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:177
-#: inc/admin/views/view-submenu-page-settings.php:111
-msgid "Enable Twitter Tweet Counts"
-msgstr ""
-
-#: inc/admin/views/view-submenu-page-settings-pro.php:183
-msgid "Tweet Counts Provider"
-msgstr ""
-
-#: inc/admin/views/view-submenu-page-settings-pro.php:184
-msgid "TwitCount"
-msgstr ""
-
-#. translators: %1$s, %2$s
-#: inc/admin/views/view-submenu-page-settings-pro.php:186
-#: inc/admin/views/view-submenu-page-settings.php:115
-msgid "You will need to register your website on %1$sTwitCount%2$s in order for Grow to be able to return the share counts."
-msgstr ""
-
-#: inc/admin/views/view-submenu-page-settings-pro.php:189
+#: inc/admin/views/view-submenu-page-settings-pro.php:180
 #: inc/admin/views/view-submenu-page-settings.php:105
 msgid "Disable Open Graph Meta Tags"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:190
+#: inc/admin/views/view-submenu-page-settings-pro.php:181
 msgid "WhatsApp only on mobile devices"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:190
+#: inc/admin/views/view-submenu-page-settings-pro.php:181
 msgid "The WhatsApp share button will be displayed on all devices by default. By checking this option the WhatsApp button will only be shown on mobile devices."
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:191
+#: inc/admin/views/view-submenu-page-settings-pro.php:182
 msgid "Enable System Debugger"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:192
+#: inc/admin/views/view-submenu-page-settings-pro.php:183
 msgid "Use jQuery JavaScript"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:195
+#: inc/admin/views/view-submenu-page-settings-pro.php:186
+msgid "CLS Optimization"
+msgstr ""
+
+#: inc/admin/views/view-submenu-page-settings-pro.php:191
 msgid "Refresh all share counts"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:207
+#: inc/admin/views/view-submenu-page-settings-pro.php:204
 msgid "Register Version"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:217
+#: inc/admin/views/view-submenu-page-settings-pro.php:214
 msgid "Previous Social Pug Serial"
 msgstr ""
 
 #. translators: %s Plugin Name
-#: inc/admin/views/view-submenu-page-settings-pro.php:223
+#: inc/admin/views/view-submenu-page-settings-pro.php:220
 msgid "%s License"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:242
+#: inc/admin/views/view-submenu-page-settings-pro.php:239
 msgid "Facebook Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:243
+#: inc/admin/views/view-submenu-page-settings-pro.php:240
 #: inc/admin/views/view-submenu-page-settings.php:22
 msgid "Twitter Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:244
+#: inc/admin/views/view-submenu-page-settings-pro.php:241
 #: inc/admin/views/view-submenu-page-settings.php:23
 msgid "Add Twitter Username to all tweets"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:245
+#: inc/admin/views/view-submenu-page-settings-pro.php:242
 msgid "Pinterest Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:246
+#: inc/admin/views/view-submenu-page-settings-pro.php:243
 msgid "LinkedIn Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:247
+#: inc/admin/views/view-submenu-page-settings-pro.php:244
 msgid "Reddit Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:248
+#: inc/admin/views/view-submenu-page-settings-pro.php:245
 msgid "VK Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:249
+#: inc/admin/views/view-submenu-page-settings-pro.php:246
 msgid "Tumblr Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:250
+#: inc/admin/views/view-submenu-page-settings-pro.php:247
 msgid "Instagram Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:251
+#: inc/admin/views/view-submenu-page-settings-pro.php:248
 msgid "YouTube Channel"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:252
+#: inc/admin/views/view-submenu-page-settings-pro.php:249
 msgid "Vimeo Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:253
+#: inc/admin/views/view-submenu-page-settings-pro.php:250
 msgid "SoundCloud Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:254
+#: inc/admin/views/view-submenu-page-settings-pro.php:251
 msgid "Twitch Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:255
+#: inc/admin/views/view-submenu-page-settings-pro.php:252
 msgid "Yummly Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:256
+#: inc/admin/views/view-submenu-page-settings-pro.php:253
 msgid "Behance Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:257
+#: inc/admin/views/view-submenu-page-settings-pro.php:254
 msgid "Xing Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:258
+#: inc/admin/views/view-submenu-page-settings-pro.php:255
 msgid "Github Username"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:259
+#: inc/admin/views/view-submenu-page-settings-pro.php:256
 msgid "Telegram Username/Channel"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-settings-pro.php:260
+#: inc/admin/views/view-submenu-page-settings-pro.php:257
 msgid "Medium Username"
 msgstr ""
 
@@ -870,86 +853,70 @@ msgid "For screen widths smaller than this value ( in pixels ) the buttons will 
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:85
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:181
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:216
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:180
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:215
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:191
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:150
 msgid "Buttons Share Counts"
 msgstr ""
 
-#: inc/admin/views/view-submenu-page-sidebar.php:90
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:186
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:221
-#: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:196
-#: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:155
-msgid "Show share count"
-msgstr ""
-
-#: inc/admin/views/view-submenu-page-sidebar.php:90
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:186
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:221
-#: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:196
-#: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:155
-msgid "Display the share count for each social network."
-msgstr ""
-
 #: inc/admin/views/view-submenu-page-sidebar.php:92
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:188
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:223
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:187
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:222
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:198
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:157
 msgid "Show total share count"
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:92
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:188
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:223
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:187
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:222
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:198
 msgid "Display the share count for all social networks."
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:96
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:195
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:230
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:194
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:229
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:205
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:164
 msgid "Total count position"
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:97
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:197
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:232
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:196
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:231
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:207
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:166
 msgid "Before Buttons"
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:98
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:198
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:233
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:197
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:232
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:208
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:167
 msgid "After Buttons"
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:103
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:206
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:241
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:205
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:240
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:216
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:175
 msgid "Share count round"
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:103
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:206
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:241
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:205
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:240
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:216
 msgid "If the share count for each network is bigger than 1000 it will be rounded to one decimal ( eg. 1267 will show as 1.2k ). Applies to Total Share Counts as well."
 msgstr ""
 
 #: inc/admin/views/view-submenu-page-sidebar.php:113
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:237
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:273
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:235
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:271
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:352
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:208
 msgid "Post Type Display Settings"
@@ -967,236 +934,234 @@ msgstr ""
 msgid "Misc Tools"
 msgstr ""
 
-#: inc/class-admin-notices.php:111
+#: inc/class-admin-notices.php:107
 msgid "Settings saved."
 msgstr ""
 
-#: inc/class-admin-notices.php:112
+#: inc/class-admin-notices.php:108
 msgid "Settings imported."
 msgstr ""
 
-#: inc/class-admin-notices.php:113
+#: inc/class-admin-notices.php:109
 msgid "Please select an import file."
 msgstr ""
 
-#: inc/class-admin-notices.php:114
+#: inc/class-admin-notices.php:110
 msgid "Import file is not valid."
 msgstr ""
 
-#: inc/class-admin-notices.php:115
+#: inc/class-admin-notices.php:111
 msgid "Grow Social by Mediavine App authorized successfully."
 msgstr ""
 
 #. translators: %1$s is replaced by admin url, %2$s is replaced by store url
-#: inc/class-admin-notices.php:139
+#: inc/class-admin-notices.php:135
 msgid "Your <strong>Grow Social Pro by Mediavine</strong> license key is empty. Please <a href=\"%1$s\">register your copy</a> to receive automatic updates and support. <br /><br /> Need a license key? <a class=\"dpsp-get-license button button-primary\" target=\"_blank\" href=\"%2$s\">Get your license here</a>"
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:189
-#: inc/class-admin-notices.php:220
-#: inc/class-admin-notices.php:253
+#: inc/class-admin-notices.php:178
+#: inc/class-admin-notices.php:209
 msgid "%s Important Notification"
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:191
+#: inc/class-admin-notices.php:180
 msgid "Your %s Facebook app authorization has expired. Please reauthorize the app for continued Facebook share counts functionality."
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:192
+#: inc/class-admin-notices.php:181
 msgid "Reauthorize Grow Social by Mediavine App"
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:222
+#: inc/class-admin-notices.php:211
 msgid "As you may already know, Google+ has shut down on April 2nd. As a result, with this latest update, %s no longer supports Google+ functionality."
 msgstr ""
 
 #. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:223
+#: inc/class-admin-notices.php:212
 msgid "Please make sure to verify your settings, your widgets, your shortcodes, and remove any Google+ buttons you may have placed within your website."
 msgstr ""
 
-#: inc/class-admin-notices.php:224
-#: inc/class-admin-notices.php:289
-#: inc/class-admin-notices.php:330
+#: inc/class-admin-notices.php:213
+#: inc/class-admin-notices.php:246
+#: inc/class-admin-notices.php:287
 msgid "Thank you, I understand."
 msgstr ""
 
-#. translators: %s Branding name, free or pro version
-#: inc/class-admin-notices.php:255
-msgid "Social share counts for Twitter are not functioning as intended due to limitations with Twitter's API. In order to make them function properly, we are changing the way they operate which is causing us to incur additional costs. As such, version %1$s will remove share counts for Twitter from our free offering. Facebook and Pinterest share counts will remain in both versions of the plugin."
-msgstr ""
-
-#: inc/class-admin-notices.php:285
+#: inc/class-admin-notices.php:242
 msgid "Social Pug is now Grow Social by Mediavine!"
 msgstr ""
 
-#: inc/class-admin-notices.php:286
+#: inc/class-admin-notices.php:243
 msgid "You're going to notice some new paint and a new name today and we wanted to let you know what that's all about. The short version is that Grow Social by Mediavine is the same plugin you know and love but with a new, larger development team!"
 msgstr ""
 
-#: inc/class-admin-notices.php:287
+#: inc/class-admin-notices.php:244
 msgid "Check out the blog post"
 msgstr ""
 
-#: inc/class-admin-notices.php:287
+#: inc/class-admin-notices.php:244
 msgid " for all the details on this development and our exciting plans to continue Growing an already awesome plugin."
 msgstr ""
 
-#: inc/class-admin-notices.php:288
+#: inc/class-admin-notices.php:245
 msgid "(Those who are familiar with Mediavine for our full-service ad management, rest assured that this plugin is totally independent of ads and available to anyone and everyone who wants to Grow their social presence.)"
 msgstr ""
 
-#: inc/class-admin-notices.php:314
+#: inc/class-admin-notices.php:271
 msgid "<strong>Your Grow Social Pro by Mediavine JavaScript has been optimized!</strong>"
 msgstr ""
 
-#: inc/class-admin-notices.php:316
+#: inc/class-admin-notices.php:273
 msgid "The Legacy jQuery version of our JavaScript is now deprecated, and all users have been switched to the Optimized JavaScipt. "
 msgstr ""
 
 #. translators: Link to contact Mediavine
-#: inc/class-admin-notices.php:319
+#: inc/class-admin-notices.php:276
 msgid "If you find an issue with the optimized settings where you need to revert to the jQuery JavaScript, %s. "
 msgstr ""
 
 #. translators: Link to contact Mediavine
-#: inc/class-admin-notices.php:320
+#: inc/class-admin-notices.php:277
 msgid "please contact Mediavine"
 msgstr ""
 
 #. translators: Link to settings
-#: inc/class-admin-notices.php:324
+#: inc/class-admin-notices.php:281
 msgid "You can revert the JavaScript so on the %s."
 msgstr ""
 
 #. translators: Link to settings
-#: inc/class-admin-notices.php:325
+#: inc/class-admin-notices.php:282
 msgid "Grow Settings page under Misc"
 msgstr ""
 
-#: inc/class-admin-notices.php:328
+#: inc/class-admin-notices.php:285
 msgid "<strong>After July 2021, the jQuery JavaScript will be removed completely.</strong>"
 msgstr ""
 
-#: inc/class-admin-notices.php:352
+#: inc/class-admin-notices.php:309
 msgid "Grow Social by Mediavine Notification"
 msgstr ""
 
-#: inc/class-admin-notices.php:353
+#: inc/class-admin-notices.php:310
 msgid "Looking to get started with Grow Social? Click the button below for a step by step guide to setting everything up!"
 msgstr ""
 
-#: inc/class-admin-notices.php:354
+#: inc/class-admin-notices.php:311
 msgid "Learn how to set up Grow Social"
 msgstr ""
 
 #. translators: %s
-#: inc/class-dpsp-network-buttons-outputter.php:223
+#: inc/class-dpsp-network-buttons-outputter.php:230
 msgid "Share on %s"
 msgstr ""
 
-#: inc/class-dpsp-network-buttons-outputter.php:226
+#: inc/class-dpsp-network-buttons-outputter.php:233
 msgid "Save to Pinterest"
 msgstr ""
 
-#: inc/class-dpsp-network-buttons-outputter.php:230
+#: inc/class-dpsp-network-buttons-outputter.php:237
 msgid "Send over email"
 msgstr ""
 
-#: inc/class-dpsp-network-buttons-outputter.php:234
+#: inc/class-dpsp-network-buttons-outputter.php:241
 msgid "Print this webpage"
 msgstr ""
 
-#: inc/class-dpsp-network-buttons-outputter.php:238
+#: inc/class-dpsp-network-buttons-outputter.php:245
 msgid "Save on Grow.me"
 msgstr ""
 
 #. translators: %s
-#: inc/class-dpsp-network-buttons-outputter.php:262
+#: inc/class-dpsp-network-buttons-outputter.php:269
 msgid "Follow on %s"
 msgstr ""
 
-#: inc/class-social-pug.php:305
+#: inc/class-social-pug.php:326
 msgid "Grow"
 msgstr ""
 
-#: inc/functions-admin.php:136
+#: inc/functions-admin.php:139
 msgid "Active"
 msgstr ""
 
-#: inc/functions-admin.php:136
+#: inc/functions-admin.php:139
 msgid "Inactive"
 msgstr ""
 
-#: inc/functions-admin.php:147
+#: inc/functions-admin.php:150
 msgid "Learn More"
 msgstr ""
 
-#: inc/functions-admin.php:349
+#: inc/functions-admin.php:352
 msgid "Apply Selection"
 msgstr ""
 
-#: inc/functions-admin.php:387
+#: inc/functions-admin.php:389
 msgid "This button has no label text."
 msgstr ""
 
-#: inc/functions-admin.php:565
-msgid "Skyrocket your social media marketing"
-msgstr ""
-
-#: inc/functions-admin.php:566
-msgid "Force a custom image to be shared on Pinterest when using the Pinterest button."
-msgstr ""
-
-#: inc/functions-admin.php:567
-msgid "Add unlimited hidden Pinterest images to your posts and pages."
-msgstr ""
-
-#: inc/functions-admin.php:568
-msgid "Make your website mobile-friendly with sticky footer social share buttons."
+#: inc/functions-admin.php:394
+msgid "Edit Label"
 msgstr ""
 
 #: inc/functions-admin.php:569
-msgid "Trigger a pop-up with the social sharing buttons when a user starts to scroll, arrives at the bottom of a post or begins to leave your site."
+msgid "Skyrocket your social media marketing"
 msgstr ""
 
 #: inc/functions-admin.php:570
-msgid "Attract users to your social media profiles with our Follow Buttons Widget and follow shortcode. You can place it in your sidebar, template files, or anywhere on your site. Buttons include Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly, and Behance."
+msgid "Force a custom image to be shared on Pinterest when using the Pinterest button."
 msgstr ""
 
 #: inc/functions-admin.php:571
-msgid "Display Social Share counts for Facebook, Twitter, Pinterest, and Reddit."
+msgid "Add unlimited hidden Pinterest images to your posts and pages."
 msgstr ""
 
 #: inc/functions-admin.php:572
-msgid "Add a \"Pin It\" button that appears when visitors hover your in-post images."
+msgid "Make your website mobile-friendly with sticky footer social share buttons."
 msgstr ""
 
 #: inc/functions-admin.php:573
-msgid "Add custom pin descriptions and repin IDs to your in-post images."
+msgid "Trigger a pop-up with the social sharing buttons when a user starts to scroll, arrives at the bottom of a post or begins to leave your site."
 msgstr ""
 
 #: inc/functions-admin.php:574
-msgid "Recover your lost social share counts if you've ever changed your permalink structure."
+msgid "Attract users to your social media profiles with our Follow Buttons Widget and follow shortcode. You can place it in your sidebar, template files, or anywhere on your site. Buttons include Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly, and Behance."
 msgstr ""
 
 #: inc/functions-admin.php:575
-msgid "Add unlimited \"Click to Tweet\" boxes so that your users can share your content on Twitter with just one click."
+msgid "Display Social Share counts for Facebook, Twitter, Pinterest, and Reddit."
 msgstr ""
 
 #: inc/functions-admin.php:576
-msgid "Get immediate help with priority support."
+msgid "Add a \"Pin It\" button that appears when visitors hover your in-post images."
 msgstr ""
 
 #: inc/functions-admin.php:577
-msgid "And much, much more..."
+msgid "Add custom pin descriptions and repin IDs to your in-post images."
+msgstr ""
+
+#: inc/functions-admin.php:578
+msgid "Recover your lost social share counts if you've ever changed your permalink structure."
+msgstr ""
+
+#: inc/functions-admin.php:579
+msgid "Add unlimited \"Click to Tweet\" boxes so that your users can share your content on Twitter with just one click."
 msgstr ""
 
 #: inc/functions-admin.php:580
+msgid "Get immediate help with priority support."
+msgstr ""
+
+#: inc/functions-admin.php:581
+msgid "And much, much more..."
+msgstr ""
+
+#: inc/functions-admin.php:584
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -1208,44 +1173,44 @@ msgstr ""
 msgid "Once every week"
 msgstr ""
 
-#: inc/functions-frontend.php:41
+#: inc/functions-frontend.php:43
 msgid "shares"
 msgstr ""
 
-#: inc/functions.php:469
+#: inc/functions.php:475
 msgid "Sharing is Caring"
 msgstr ""
 
-#: inc/functions.php:470
+#: inc/functions.php:476
 msgid "Help spread the word. You're awesome for doing it!"
 msgstr ""
 
-#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:16
+#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:19
 msgid "Grow Social by Mediavine: Social Media Follow Buttons"
 msgstr ""
 
-#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:17
+#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:20
 msgid "Display social media follow buttons."
 msgstr ""
 
-#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:60
-#: inc/widgets/class-dpsp-top-shared-posts.php:158
+#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:63
+#: inc/widgets/class-dpsp-top-shared-posts.php:164
 msgid "Title:"
 msgstr ""
 
-#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:66
+#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:69
 msgid "Description:"
 msgstr ""
 
-#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:72
+#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:75
 msgid "Buttons Settings:"
 msgstr ""
 
-#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:73
+#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:76
 msgid "You can edit the look and feel of the buttons by pressing the button below:"
 msgstr ""
 
-#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:74
+#: inc/tools/follow-widget/class-dpsp-social-media-follow-buttons.php:77
 msgid "Buttons Settings"
 msgstr ""
 
@@ -1352,24 +1317,24 @@ msgid "Center"
 msgstr ""
 
 #: inc/tools/follow-widget/views/view-submenu-page-follow-widget.php:211
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:220
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:256
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:218
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:254
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:230
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:190
 msgid "Buttons Custom Colors"
 msgstr ""
 
 #: inc/tools/follow-widget/views/view-submenu-page-follow-widget.php:216
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:225
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:261
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:223
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:259
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:235
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:195
 msgid "Buttons color"
 msgstr ""
 
 #: inc/tools/follow-widget/views/view-submenu-page-follow-widget.php:217
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:226
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:262
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:224
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:260
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:236
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:196
 msgid "Buttons hover color"
@@ -1648,7 +1613,7 @@ msgstr ""
 msgid "Will animate the call to action icon when the user hovers over the Click to Tweet box."
 msgstr ""
 
-#: inc/tools/share-floating-sidebar/class-floating-sidebar.php:16
+#: inc/tools/share-floating-sidebar/class-floating-sidebar.php:17
 #: inc/tools/share-floating-sidebar/share-floating-sidebar.php:12
 #: inc/tools/share-floating-sidebar/submenu-page-sidebar.php:12
 msgid "Floating Sidebar"
@@ -1706,35 +1671,35 @@ msgstr ""
 msgid "Hides the floating sidebar when it reaches this element on the page. By default, an empty value here will make it so the floating sidebar will not hide when it reaches the footer area."
 msgstr ""
 
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:208
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:243
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:207
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:242
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:218
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:177
 msgid "Minimum global share count"
 msgstr ""
 
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:208
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:243
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:207
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:242
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:218
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:177
 msgid "Display share counts only if the total share count is higher than this value."
 msgstr ""
 
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:210
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:245
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:209
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:244
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:220
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:179
 msgid "Minimum individual share count"
 msgstr ""
 
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:210
-#: inc/tools/share-inline-content/views/view-submenu-page-content.php:245
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:209
+#: inc/tools/share-inline-content/views/view-submenu-page-content.php:244
 #: inc/tools/share-pop-up/views/view-submenu-page-pop-up.php:220
 #: inc/tools/share-sticky-bar/views/view-submenu-page-sticky-bar.php:179
 msgid "Display share counts for an individual network only if the share count for that network is higher than this value."
 msgstr ""
 
-#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:251
+#: inc/tools/share-floating-sidebar/views/view-submenu-page-sidebar.php:249
 msgid "Save Changes"
 msgstr ""
 
@@ -1754,27 +1719,27 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: inc/tools/share-images-pinterest/share-images-pinterest.php:644
+#: inc/tools/share-images-pinterest/share-images-pinterest.php:645
 msgid "Grow Social by Mediavine: Pin Title"
 msgstr ""
 
-#: inc/tools/share-images-pinterest/share-images-pinterest.php:651
+#: inc/tools/share-images-pinterest/share-images-pinterest.php:652
 msgid "Grow Social by Mediavine: Pin Description"
 msgstr ""
 
-#: inc/tools/share-images-pinterest/share-images-pinterest.php:657
+#: inc/tools/share-images-pinterest/share-images-pinterest.php:659
 msgid "Grow Social by Mediavine: Pin Repin ID"
 msgstr ""
 
-#: inc/tools/share-images-pinterest/share-images-pinterest.php:662
+#: inc/tools/share-images-pinterest/share-images-pinterest.php:664
 msgid "Grow Social by Mediavine: Disable Pinning"
 msgstr ""
 
-#: inc/tools/share-images-pinterest/share-images-pinterest.php:663
+#: inc/tools/share-images-pinterest/share-images-pinterest.php:665
 msgid "No"
 msgstr ""
 
-#: inc/tools/share-images-pinterest/share-images-pinterest.php:663
+#: inc/tools/share-images-pinterest/share-images-pinterest.php:665
 msgid "Yes"
 msgstr ""
 
@@ -1962,9 +1927,10 @@ msgstr ""
 msgid "Post type display"
 msgstr ""
 
-#: inc/tools/share-inline-content/class-inline-content.php:15
+#: inc/tools/share-inline-content/class-inline-content.php:16
 #: inc/tools/share-inline-content/share-inline-content.php:11
 #: inc/tools/share-inline-content/submenu-page-content.php:12
+#: tests/test-admin-functions.php:129
 msgid "Inline Content"
 msgstr ""
 
@@ -2000,7 +1966,7 @@ msgstr ""
 msgid "By default, Grow displays the inline content buttons a single time. Some themes and plugins may cause Grow to display at an incorrect time and cause it not to appear. Enabling this setting can help with this issue."
 msgstr ""
 
-#: inc/tools/share-pop-up/class-pop-up.php:15
+#: inc/tools/share-pop-up/class-pop-up.php:16
 #: inc/tools/share-pop-up/share-pop-up.php:11
 #: inc/tools/share-pop-up/submenu-page-pop-up.php:12
 msgid "Pop-Up"
@@ -2098,7 +2064,7 @@ msgstr ""
 msgid "The pop-up will appear to users once every X number of days you select. If you select \"Everytime\" the pop-up will appear for each page the user visits."
 msgstr ""
 
-#: inc/tools/share-sticky-bar/class-sticky-bar.php:15
+#: inc/tools/share-sticky-bar/class-sticky-bar.php:16
 #: inc/tools/share-sticky-bar/share-sticky-bar.php:12
 #: inc/tools/share-sticky-bar/submenu-page-sticky-bar.php:12
 msgid "Sticky Bar"
@@ -2158,42 +2124,42 @@ msgstr ""
 msgid "Bar background color"
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:19
+#: inc/widgets/class-dpsp-top-shared-posts.php:21
 msgid "Grow Social by Mediavine: Top Shared Posts"
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:20
+#: inc/widgets/class-dpsp-top-shared-posts.php:22
 msgid "Display the most shared posts from any custom post type."
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:125
+#: inc/widgets/class-dpsp-top-shared-posts.php:131
 msgid "Shares: "
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:164
+#: inc/widgets/class-dpsp-top-shared-posts.php:170
 msgid "Post types:"
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:174
+#: inc/widgets/class-dpsp-top-shared-posts.php:180
 msgid "Post Options:"
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:175
+#: inc/widgets/class-dpsp-top-shared-posts.php:181
 msgid "Number of posts to show: "
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:181
+#: inc/widgets/class-dpsp-top-shared-posts.php:187
 msgid "Display featured image:"
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:187
+#: inc/widgets/class-dpsp-top-shared-posts.php:193
 msgid "Featured image size: "
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:199
+#: inc/widgets/class-dpsp-top-shared-posts.php:205
 msgid "Display post excerpt:"
 msgstr ""
 
-#: inc/widgets/class-dpsp-top-shared-posts.php:205
+#: inc/widgets/class-dpsp-top-shared-posts.php:211
 msgid "Display post total share count:"
 msgstr ""

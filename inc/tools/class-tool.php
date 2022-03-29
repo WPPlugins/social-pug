@@ -173,6 +173,11 @@ abstract class Tool implements Has_Settings_API {
 	 */
 	public function update_settings( $settings ) {
 		$this->settings = $settings;
+		if ( $settings['active'] ) {
+			$this->active = true;
+		} else {
+			$this->active = false;
+		}
 		return update_option( $this->get_settings_slug(), $settings );
 	}
 

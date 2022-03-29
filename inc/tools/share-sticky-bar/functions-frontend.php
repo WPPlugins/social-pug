@@ -4,6 +4,7 @@
 global $dpsp_output_front_end_sticky_bar;
 
 use Mediavine\Grow\View_Loader;
+use Mediavine\Grow\Share_Counts;
 
 /**
  * Displays the sticky bar sharing buttons.
@@ -37,7 +38,7 @@ function dpsp_output_front_end_sticky_bar() {
 
 	// Button total share counts
 	$minimum_count    = ( ! empty( $settings['display']['minimum_count'] ) ? (int) $settings['display']['minimum_count'] : 0 );
-	$show_total_count = ( $minimum_count <= (int) dpsp_get_post_total_share_count() && ! empty( $settings['display']['show_count_total'] ) ? true : false );
+	$show_total_count = ( $minimum_count <= (int) Share_Counts::post_total_share_counts() && ! empty( $settings['display']['show_count_total'] ) ? true : false );
 
 	$wrapper_classes[] = ( $show_total_count ? 'dpsp-show-total-share-count' : '' );
 	$wrapper_classes[] = ( $show_total_count ? ( ! empty( $settings['display']['total_count_position'] ) ? 'dpsp-show-total-share-count-' . $settings['display']['total_count_position'] : 'dpsp-show-total-share-count-before' ) : '' );

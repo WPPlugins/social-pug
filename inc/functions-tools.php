@@ -53,9 +53,13 @@ function dpsp_get_active_tools() {
 	$legacy_slugs = array_diff( array_keys( $tools ), $active_tools );
 
 	// Check the tool settings to see if any of the tools not in the active tools array are in fact active, then merge in.
-	$active_tools = array_merge( $active_tools, array_filter( $legacy_slugs, function ( $tool_slug ) use ( $tools ) {
-		return dpsp_is_legacy_tool_active( $tools[ $tool_slug ] );
-	} ) );
+	$active_tools = array_merge(
+		$active_tools, array_filter(
+			$legacy_slugs, function ( $tool_slug ) use ( $tools ) {
+				return dpsp_is_legacy_tool_active( $tools[ $tool_slug ] );
+			}
+		)
+	);
 
 	return $active_tools;
 }
@@ -104,20 +108,24 @@ function dpsp_is_legacy_tool_active( $tool ) {
 function dpsp_activate_tool() {
 	$tool = dpsp_validate_tool_ajax_action();
 
-	dpsp_update_combined_tools_active_setting( $tool, function ( $active_tools, $tool ) {
+	dpsp_update_combined_tools_active_setting(
+		$tool, function ( $active_tools, $tool ) {
 		if ( ! in_array( $tool, $active_tools, true ) ) {
 			array_push( $active_tools, $tool );
 		}
 
 		return $active_tools;
-	} );
+		}
+	);
 
-	dpsp_update_tool_activation_setting( $tool, function ( $settings, $active_option, $is_active ) {
+	dpsp_update_tool_activation_setting(
+		$tool, function ( $settings, $active_option, $is_active ) {
 		if ( ! $is_active ) {
 			$settings[ $active_option ] = 1;
 		}
 		return $settings;
-	} );
+		}
+	);
 
 	echo 1;
 	wp_die();
@@ -130,7 +138,8 @@ function dpsp_activate_tool() {
 function dpsp_deactivate_tool() {
 	$tool = dpsp_validate_tool_ajax_action();
 
-	dpsp_update_combined_tools_active_setting( $tool, function ( $active_tools, $tool ) {
+	dpsp_update_combined_tools_active_setting(
+		$tool, function ( $active_tools, $tool ) {
 		$key = array_search( $tool, $active_tools, true );
 		if ( false !== $key ) {
 			unset( $active_tools[ $key ] );
@@ -138,14 +147,17 @@ function dpsp_deactivate_tool() {
 		}
 
 		return $active_tools;
-	} );
+		}
+	);
 
-	dpsp_update_tool_activation_setting( $tool, function ( $settings, $active_option, $is_active ) {
+	dpsp_update_tool_activation_setting(
+		$tool, function ( $settings, $active_option, $is_active ) {
 		if ( $is_active ) {
 			unset( $settings[ $active_option ] );
 		}
 		return $settings;
-	} );
+		}
+	);
 	echo 1;
 	wp_die();
 }

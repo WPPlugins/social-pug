@@ -1,10 +1,69 @@
 <?php
 namespace Mediavine\Grow;
 
+use InvalidArgumentException;
+use Requests_Exception_HTTP;
+use RuntimeException;
+use WP_Error;
+use WP_HTTP_Requests_Response;
+
+/**
+ * Handler for license and activation requirements.
+ */
 class Activation extends \Social_Pug {
+
+	public const ITEM_ID = 28;
+
+	public const MARKETPLACE_API_BASE_URL = 'https://marketplace.mediavine.com';
+
+	public const LICENSE_STATUS_INVALID = 'invalid';
+
+	public const LICENSE_STATUS_EXPIRED = 'expired';
+
+	public const LICENSE_STATUS_VALID = 'valid';
+
+	public const OPTION_LICENSE_STATUS = 'mv_grow_license_status';
+
+	public const OPTION_LICENSE_STATUS_DATE = 'mv_grow_license_status_date';
 
 	/** @var null  */
 	private static $instance = null;
+
+	/**
+	 * Make a request to the marketplace API.
+	 *
+	 * @param array $query Query string to pass as part of the request.
+	 * @return array
+	 * @throws RuntimeException If an error is encountered during the request.
+	 */
+	private function api_request( array $query = [] ) : array {
+		$query_string = http_build_query( $query );
+		$url          = self::MARKETPLACE_API_BASE_URL;
+		if ( ! empty( $query_string ) ) {
+			$url .= false === strstr( $url, '?' ) ? '?' : '&';
+			$url .= $query_string;
+		}
+
+		$request_result = wp_remote_get( $url );
+		if ( ! is_array( $request_result ) ) {
+			if ( $request_result instanceof WP_Error ) {
+				throw new RuntimeException( $request_result->get_error_message() );
+			} else {
+				throw new RuntimeException( 'An unknown error occurred while making a marketplace API request.' );
+			}
+		}
+
+		/** @var WP_HTTP_Requests_Response $requests_response */
+		$requests_response = $request_result['http_response'];
+		$requests_response->get_response_object()->throw_for_status();
+
+		$result = json_decode( $requests_response->get_data(), true );
+		if ( ! is_array( $result ) ) {
+			throw new RuntimeException( 'Unexpected format of marketplace API response.' );
+		}
+
+		return $result;
+	}
 
 	/**
 	 *
@@ -26,8 +85,6 @@ class Activation extends \Social_Pug {
 	public function init() {
 		add_action( 'update_option_dpsp_settings', [ $this, 'manage_grow_license' ], 10, 2 );
 		add_action( 'wp_loaded', [ $this, 'plugin_updated_check' ] );
-		add_action( 'mv_grow_plugin_updated', [ $this, 'relicense' ], 10 );
-		add_action( 'wp_loaded', [ $this, 'relicense_check' ] );
 
 		register_activation_hook( mv_grow_get_activation_path(), [ $this, 'plugin_activation' ] );
 		register_deactivation_hook( mv_grow_get_activation_path(), [ $this, 'plugin_deactivation' ] );
@@ -75,6 +132,7 @@ class Activation extends \Social_Pug {
 	/**
 	 * Checks to make sure there's a license, and runs relicense if not found.
 	 *
+	 * @deprecated 2.16 Old license system upgrade. Do not use.
 	 * @return void
 	 */
 	public function relicense_check() {
@@ -84,7 +142,7 @@ class Activation extends \Social_Pug {
 	}
 
 	/**
-	 *
+	 * @deprecated 2.16 Old license system upgrade. Do not use.
 	 */
 	public function relicense() {
 		if ( 'LOCK' === get_transient( 'mv_grow_relicense_lockout' ) ) {
@@ -141,60 +199,102 @@ class Activation extends \Social_Pug {
 		$settings['mv_grow_license'] = $body->license->license_key;
 		update_option( 'dpsp_settings', $settings );
 		update_option( 'mv_grow_license', $body->license->license_key );
-		$KernlUpdater = new \MV_GROW_PRO_PluginUpdateChecker_2_0(
-			'https://kernl.us/api/v1/updates/5d9de9137dd3c26d2ebaad23/',
-			mv_grow_get_activation_path(),
-			'social-pug',
-			1,
-			'Grow Social Pro by Mediavine',
-			'external_updates-mv-grow'
-		);
-
-		$KernlUpdater->license = $body->license->license_key;
-		add_filter( 'puc_check_now-social-pug', '__return_true' );
-		$KernlUpdater->handleManualCheck();
-	}
-
-	function validate_license( $old_values, $new_values ) {
-		$grow_license = $new_values['mv_grow_license'];
-		update_option( 'mv_grow_license', $new_values['mv_grow_license'] );
-
-		$params = [
-			'edd_action' => 'activate_license',
-			'item_id'    => '28',
-			'license'    => $grow_license,
-			'url'        => get_site_url(),
-		];
-
-		$url_string = http_build_query( $params );
-		$result     = wp_remote_get( 'https://marketplace.mediavine.com/?' . $url_string );
-
-		$KernlUpdater          = new \MV_GROW_PRO_PluginUpdateChecker_2_0(
-			'https://kernl.us/api/v1/updates/5d9de9137dd3c26d2ebaad23/',
-			mv_grow_get_activation_path(),
-			'social-pug',
-			1,
-			'Grow Social Pro by Mediavine',
-			'external_updates-mv-grow'
-		);
-		$KernlUpdater->license = $grow_license;
-		add_filter( 'puc_check_now-social-pug', '__return_true' );
-		$KernlUpdater->handleManualCheck();
 	}
 
 	/**
+	 * Set the addon license status.
 	 *
-	 *
-	 * @param $old_values
-	 * @param $new_values
+	 * @param string|null $license_status Updated license status. Must be one of the LICENSE_STATUS_* constants. Null to delete.
+	 * @throws InvalidArgumentException If $license_status is invalid.
 	 */
-	function manage_grow_license( $old_values, $new_values ) {
-		$grow_license = null;
-		if (
-			isset( $new_values['mv_grow_license'] ) &&
-			( $old_values['mv_grow_license'] !== $new_values['mv_grow_license'] )
-		) {
-			$this->validate_license( $old_values, $new_values );
+	private function set_license_status( ?string $license_status ) : void {
+		if ( null === $license_status ) {
+			delete_option( self::OPTION_LICENSE_STATUS );
+			delete_option( self::OPTION_LICENSE_STATUS_DATE );
+			return;
+		}
+
+		$valid_statuses = [
+			self::LICENSE_STATUS_EXPIRED => self::LICENSE_STATUS_EXPIRED,
+			self::LICENSE_STATUS_INVALID => self::LICENSE_STATUS_INVALID,
+			self::LICENSE_STATUS_VALID   => self::LICENSE_STATUS_VALID,
+		];
+		if ( ! array_key_exists( $license_status, $valid_statuses ) ) {
+			throw new InvalidArgumentException( 'Invalid $license_status: ' . $license_status );
+		}
+
+		update_option( self::OPTION_LICENSE_STATUS, $license_status );
+		update_option( self::OPTION_LICENSE_STATUS_DATE, time() );
+	}
+
+	/**
+	 * Validate a software license as part of a settings update.
+	 *
+	 * @param array $old_values Original settings form values.
+	 * @param array $new_values Updated settings form values.
+	 */
+	public function validate_license( $old_values, $new_values ) {
+		$grow_license = $new_values['mv_grow_license'] ?? null;
+		if ( null === $grow_license ) {
+			return;
+		}
+
+		try {
+			$response = $this->api_request( [
+				'edd_action' => 'check_license',
+				'item_id'    => self::ITEM_ID,
+				'license'    => $grow_license,
+				'url'        => get_site_url(),
+			] );
+		} catch ( \Exception $e ) {
+			add_settings_error(
+				'mv_grow_license',
+				'mv_grow_license_request_error',
+				__( 'An error was encountered while verifying the license.', 'mediavine' )
+			);
+			$this->set_license_status( null );
+			return;
+		}
+
+		$license_valid = $response['license'] ?? null;
+		switch ( $license_valid ) {
+			case 'expired':
+				$this->set_license_status( self::LICENSE_STATUS_EXPIRED );
+				return;
+			case 'invalid':
+				$this->set_license_status( self::LICENSE_STATUS_INVALID );
+				return;
+			case 'valid':
+				$this->set_license_status( self::LICENSE_STATUS_VALID );
+				return;
+		}
+
+		$this->set_license_status( null );
+		add_settings_error(
+			'mv_grow_license',
+			'mv_grow_license_invalid',
+			__( 'The Grow Social Pro license could not be validated.', 'mediavine' )
+		);
+	}
+
+	/**
+	 * Conditionally verify the license during a settings update, if modified.
+	 *
+	 * @param array $old_values Original settings form values.
+	 * @param array $new_values Updated settings form values.
+	 */
+	public function manage_grow_license( $old_values, $new_values ) {
+		$new_license = $new_values['mv_grow_license'] ?? null;
+		$old_license = $old_values['mv_grow_license'] ?? null;
+
+		if ( $old_license !== $new_license ) {
+			update_option( 'mv_grow_license', $new_license );
+
+			if ( ! empty( $new_license ) ) {
+				$this->validate_license( $old_values, $new_values );
+			} else {
+				$this->set_license_status( null );
+			}
 		}
 	}
 }

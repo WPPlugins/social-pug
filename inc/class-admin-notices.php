@@ -1,19 +1,15 @@
 <?php
 namespace Mediavine\Grow;
 
+use WP_Screen;
+
+/**
+ * Tools to help manage admin notices.
+ */
 class Admin_Notices {
 
 	/** @var null  */
 	private static $instance = null;
-
-	/** @var string */
-	const SHARE_REMOVAL_VERSION = '1.20.0';
-
-	/** @var string */
-	const SHARE_REMOVAL_FINAL_NOTICE_DATE = '2022-02-10 00:00:00';
-
-	/** @var string */
-	const SHARE_REMOVAL_DATE = 'February 2022';
 
 	/**
 	 *
@@ -37,15 +33,15 @@ class Admin_Notices {
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_initial_setup_nag' ] );
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_facebook_access_token_expired' ] );
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_google_plus_removal' ] );
-		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_free_share_count_removal' ] );
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_grow_name_change' ] );
 		add_action( 'admin_init', [ $this, 'dpsp_admin_notice_dismiss' ] );
 		add_action( 'dpsp_first_activation', [ $this, 'dpsp_setup_activation_notices' ] );
 		add_filter( 'removable_query_args', [ $this, 'dpsp_removable_query_args' ] );
 
 		if ( ! \Social_Pug::is_free() ) {
-			add_action( 'admin_notices', [ $this, 'dpsp_serial_admin_notification' ] );
+			add_action( 'admin_notices', [ $this, 'notify_license_status' ] );
 			add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_jquery_deprecation' ] );
+			add_action( 'admin_notices', [ $this, 'dpsp_serial_admin_notification' ] );
 		}
 	}
 
@@ -123,7 +119,7 @@ class Admin_Notices {
 	 * Adds admin notifications for entering the license serial key.
 	 */
 	function dpsp_serial_admin_notification() {
-		if ( ! current_user_can( 'manage_options' ) || \Social_Pug::is_free() ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
@@ -138,16 +134,9 @@ class Admin_Notices {
 			// translators: %1$s is replaced by admin url, %2$s is replaced by store url
 			$message = sprintf( __( 'Your <strong>Grow Social Pro by Mediavine</strong> license key is empty. Please <a href="%1$s">register your copy</a> to receive automatic updates and support. <br /><br /> Need a license key? <a class="dpsp-get-license button button-primary" target="_blank" href="%2$s">Get your license here</a>', 'social-pug' ), admin_url( 'admin.php?page=dpsp-settings' ), 'https://marketplace.mediavine.com/grow-social-pro/' );
 
-		}
-
-		// Display the notice if notice classes have been added
-		if ( isset( $notice_classes ) ) {
+			// Display the notice if notice classes have been added
 			echo '<div class="dpsp-admin-notice notice ' . esc_attr( $notice_classes ) . '">';
 			echo '<p>' . wp_kses( $message, View_Loader::get_allowed_tags() ) . '</p>';
-
-			if ( isset( $extra_content ) ) {
-				echo wp_kses_post( $extra_content );
-			}
 
 			echo '</div>';
 		}
@@ -222,38 +211,6 @@ class Admin_Notices {
 		echo '<p>' . sprintf( esc_html__( 'As you may already know, Google+ has shut down on April 2nd. As a result, with this latest update, %s no longer supports Google+ functionality.', 'social-pug' ), esc_html( $branding ) ) . '</p>';
 		echo '<p>' . esc_html__( 'Please make sure to verify your settings, your widgets, your shortcodes, and remove any Google+ buttons you may have placed within your website.', 'social-pug' ) . '</p>';
 		echo '<p><a href="' . esc_attr( add_query_arg( [ 'dpsp_admin_notice_google_plus_removal' => 1 ] ) ) . '">' . esc_html__( 'Thank you, I understand.', 'social-pug' ) . '</a></p>';
-		echo '</div>';
-	}
-
-	/**
-	 * Add admin notice to anounce the removal of Share Counts in Free.
-	 */
-	function dpsp_admin_notice_free_share_count_removal() {
-		// Do not display this notice if user cannot activate plugins
-		if ( ! current_user_can( 'activate_plugins' ) || ! \Social_Pug::is_free() ) {
-			return;
-		}
-
-		// Don't show this if the plugin has been activated after the Share Removal Final Notice Date
-		if ( $this->was_first_activation_after( self::SHARE_REMOVAL_FINAL_NOTICE_DATE ) ) {
-			return;
-		}
-
-		// Do not display this notice for users that have dismissed it
-		if ( '' !== get_user_meta( get_current_user_id(), 'dpsp_admin_notice_free_share_count_removal', true ) ) {
-			return;
-		}
-
-		$branding = \Social_Pug::get_branding_name();
-
-		// Echo the admin notice
-		echo '<div class="dpsp-admin-notice notice notice-info">';
-		echo '<a class="notice-dismiss" href="' . esc_attr( add_query_arg( [ 'dpsp_admin_notice_free_share_count_removal' => 1 ] ) ) . '"></a>';
-		// translators: %s Branding name, free or pro version
-		echo '<h4>' . sprintf( esc_html__( '%s Important Notification', 'social-pug' ), esc_html( $branding ) ) . '</h4>';
-		// translators: %s Branding name, free or pro version
-		echo '<p>' . sprintf( esc_html__( 'Social share counts for Twitter are not functioning as intended due to limitations with Twitter\'s API. In order to make them function properly, we are changing the way they operate which is causing us to incur additional costs. As such, version %1$s will remove share counts for Twitter from our free offering. Facebook and Pinterest share counts will remain in both versions of the plugin.', 'social-pug' ), esc_html( self::SHARE_REMOVAL_VERSION ) ) . '</p>';
-		echo '<p>If you would like to maintain share counts for Twitter please update to Grow Social Pro.</p><hr/><p>Have you ever wished you could bundle <em>all</em> your audience engagement tools in one program? We\'re GROWing something pretty great, coming soon!</p>';
 		echo '</div>';
 	}
 
@@ -386,10 +343,6 @@ class Admin_Notices {
 			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_google_plus_removal', 1, true );
 		}
 
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_free_share_count_removal' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_free_share_count_removal', 1, true );
-		}
-
 		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_grow_name_change' ) ) ) {
 			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_grow_name_change', 1, true );
 		}
@@ -413,5 +366,52 @@ class Admin_Notices {
 		$new_args = [ 'dpsp_message_id', 'dpsp_message_class', 'dpsp_admin_notice_dismiss_button_icon_animation', 'dpsp_admin_notice_activate_button_icon_animation', 'dpsp_admin_notice_activate_button_icon_animation_done' ];
 
 		return array_merge( $new_args, $removable_query_args );
+	}
+
+	/**
+	 * Notify users of their current license status, if available, while on the Grow Social settings page.
+	 */
+	public function notify_license_status() : void {
+		$screen = get_current_screen();
+		if ( ! ( $screen instanceof WP_Screen ) || 'grow_page_dpsp-settings' !== $screen->id ) {
+			return;
+		}
+
+		$license_status      = get_option( Activation::OPTION_LICENSE_STATUS );
+		$license_status_date = get_option( Activation::OPTION_LICENSE_STATUS_DATE );
+
+		if ( ! $license_status ) {
+			return;
+		}
+
+		switch ( $license_status ) {
+			case Activation::LICENSE_STATUS_VALID:
+				$notice_type    = Admin_Messages::MESSAGE_TYPE_SUCCESS;
+				$license_notice = __( 'The Grow Social Pro license is valid.', 'mediavine' );
+				break;
+			case Activation::LICENSE_STATUS_INVALID:
+				$notice_type    = Admin_Messages::MESSAGE_TYPE_ERROR;
+				$license_notice = __( 'The Grow Social Pro license is not valid.', 'mediavine' );
+				break;
+			case Activation::LICENSE_STATUS_EXPIRED:
+				$notice_type    = Admin_Messages::MESSAGE_TYPE_WARNING;
+				$license_notice = __( 'The Grow Social Pro license has expired.', 'mediavine' );
+				break;
+			default:
+				return;
+		}
+
+		if ( $license_status_date && filter_var( $license_status_date, FILTER_VALIDATE_INT ) ) {
+			$date_format                   = get_option( 'date_format', 'F j, Y' );
+			$license_status_date_formatted = gmdate( $date_format, $license_status_date );
+			$license_notice                = sprintf(
+				// translators: %1$s is the license status message, %2$s is the last-checked date.
+				__( '%1$s Last checked %2$s.', 'mediavine' ),
+				$license_notice,
+				$license_status_date_formatted
+			);
+		}
+
+		mv_grow_admin_error_notice( $license_notice, $notice_type );
 	}
 }

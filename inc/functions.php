@@ -244,10 +244,10 @@ function dpsp_get_active_post_types() {
  * Returns the saved option, but replaces the saved social network
  * data with simple data to display in the back-end
  *
- * @param string $option_name
+ * @param string $option_name Name of the option to get
  * @return array $settings
  */
-function dpsp_get_back_end_display_option( $option_name ) {
+function dpsp_get_back_end_display_option( string $option_name ) : array {
 	$settings = Mediavine\Grow\Settings::get_setting( $option_name );
 	$networks = dpsp_get_networks( 'all' );
 
@@ -261,7 +261,9 @@ function dpsp_get_back_end_display_option( $option_name ) {
 			if ( $current_network > 2 ) {
 				unset( $settings['networks'][ $network_slug ] );
 			} else {
-				$settings['networks'][ $network_slug ] = [ 'label' => $networks[ $network_slug ] ];
+				if ( ! empty( $networks[ $network_slug ] ) ) {
+					$settings['networks'][ $network_slug ] = [ 'label' => $networks[ $network_slug ] ];
+				}
 			}
 
 			$current_network ++;
@@ -283,16 +285,16 @@ function dpsp_get_back_end_display_option( $option_name ) {
 /**
  * Returns the share link for a social network given the network slug.
  *
- * @param string $network_slug
- * @param string $post_url
- * @param string $post_title
- * @param string $post_description
- * @param string $post_image
+ * @param string $network_slug Slug for Network
+ * @param string $post_url Post URL to get share link for
+ * @param string $post_title Post Title to be included in share link
+ * @param string $post_description Post description to be included in share link
+ * @param string $post_image Post image to be included in share link
  *
  * @return string
  *
  */
-function dpsp_get_network_share_link( $network_slug = '', $post_url = null, $post_title = null, $post_description = null, $post_image = null ) {
+function dpsp_get_network_share_link( string $network_slug = '', string $post_url = null, string $post_title = null, string $post_description = null, string $post_image = null ) : string {
 	if ( empty( $network_slug ) ) {
 		return '';
 	}
@@ -377,7 +379,7 @@ function dpsp_first_activation_active_networks( $networks = [], $for = 'share' )
 		return $networks;
 	}
 
-	$networks = [ 'facebook', 'pinterest', 'pinterest' ];
+	$networks = [ 'facebook', 'twitter', 'pinterest' ];
 
 	return $networks;
 }
@@ -413,6 +415,10 @@ function dpsp_default_settings() {
 
 	if ( ! isset( $dpsp_settings['utm_campaign'] ) ) {
 		$dpsp_settings['utm_campaign'] = 'grow-social-pro';
+	}
+
+	if ( ! isset( $dpsp_settings['inline_critical_css'] ) ) {
+		$dpsp_settings['inline_critical_css'] = '1';
 	}
 
 	// Update settings
@@ -713,13 +719,17 @@ function dpsp_get_svg_data_for_networks( $networks ) {
 	$icons = \Mediavine\Grow\Icons::get_instance();
 	$slugs = array_keys( $networks );
 	$data  = [];
+
+	$share_icon = $icons->get( 'share' );
+
+	$data['share'] = $share_icon ? $share_icon->get_data() : [];
+
 	foreach ( $slugs as $slug ) {
 		$icon = $icons->get( $slug );
 		if ( empty( $icon ) ) {
 			continue;
 		}
-		$icon_override = $icons->get( $slug . '_override' );
-		$data[ $slug ] = empty( $icon_override ) ? $icon->get_data() : $icon_override->get_data();
+		$data[ $slug ] = $icon->get_data();
 	}
 	return $data;
 }

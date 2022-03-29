@@ -2,6 +2,7 @@
 namespace Mediavine\Grow\Tools;
 
 use Mediavine\Grow\Custom_Color;
+use \Mediavine\Grow\Settings;
 
 class Inline_Content extends Tool {
 	use Renderable;
@@ -80,7 +81,12 @@ class Inline_Content extends Tool {
 	public function inline_styles( $styles ) {
 		if ( $this->active ) {
 			$mobile_screen_width = ( ! empty( $this->settings['display']['screen_size'] ) ? (int) $this->settings['display']['screen_size'] : $this->default_mobile_breakpoint );
-			$styles             .= '
+			$plugin_settings     = Settings::get_setting( 'dpsp_settings', [] );
+			$whatsapp_style      = '';
+			if ( ! empty( $plugin_settings['whatsapp_display_only_mobile'] ) ) {
+				$whatsapp_style = '@media screen and ( min-width : ' . $mobile_screen_width . 'px ) { .dpsp-content-wrapper .dpsp-network-list-item.dpsp-network-list-item-whatsapp { display: none } }';
+			}
+			$styles .= '
 				@media screen and ( max-width : ' . $mobile_screen_width . 'px ) {
 					.dpsp-content-wrapper.dpsp-hide-on-mobile,
 					.dpsp-share-text.dpsp-hide-on-mobile,
@@ -103,7 +109,8 @@ class Inline_Content extends Tool {
 					}
 				}
 			';
-			$styles             .= Custom_Color::get_style( $this->slug );
+			$styles .= $whatsapp_style;
+			$styles .= Custom_Color::get_style( $this->slug );
 		}
 
 		return $styles;

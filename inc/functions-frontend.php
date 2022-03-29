@@ -1,5 +1,7 @@
 <?php
 
+use Mediavine\Grow\Share_Counts;
+
 /**
  * Returns the social network buttons.
  *
@@ -30,15 +32,16 @@ function dpsp_get_output_total_share_count( $location = '', $networks = [] ) {
 		return null;
 	}
 
-	$total_shares = dpsp_get_post_total_share_count( $post_obj->ID, $networks, $location );
+	$total_shares = Share_Counts::post_total_share_counts( $post_obj->ID, $location );
 	if ( is_null( $total_shares ) ) {
 		return '';
 	}
 
 	$args = [
-		'icon'  => dpsp_get_svg_icon_output( 'share' ),
-		'count' => apply_filters( 'dpsp_get_output_total_share_count', $total_shares, $location ),
-		'text'  => apply_filters( 'dpsp_total_share_count_text', __( 'shares', 'social-pug' ) ),
+		'icon'     => dpsp_get_svg_icon_output( 'share' ),
+		'count'    => apply_filters( 'dpsp_get_output_total_share_count', $total_shares, $location ),
+		'text'     => apply_filters( 'dpsp_total_share_count_text', __( 'shares', 'social-pug' ) ),
+		'location' => $location,
 	];
 
 	return \Mediavine\Grow\View_Loader::get_view( '/inc/views/total-share-count.php', $args );
@@ -177,8 +180,8 @@ function dpsp_get_share_buttons( $args = [] ) {
 	// Round counts cannot be changed direcly because they are too dependent on the location settings saved in the database.
 	// For the moment removing the filters and adding them again is the only solution.
 	if ( ! isset( $settings['display']['count_round'] ) ) {
-		remove_filter( 'dpsp_get_output_post_shares_counts', 'dpsp_round_share_counts', 10, 2 );
-		remove_filter( 'dpsp_get_output_total_share_count', 'dpsp_round_share_counts', 10, 2 );
+		remove_filter( 'dpsp_get_output_post_shares_counts', 'Mediavine\Grow\Share_Counts::round_counts', 10, 2 );
+		remove_filter( 'dpsp_get_output_total_share_count', 'Mediavine\Grow\Share_Counts::round_counts', 10, 2 );
 	}
 
 	// Start outputing
@@ -196,7 +199,7 @@ function dpsp_get_share_buttons( $args = [] ) {
 
 	// Button total share counts
 	$minimum_count    = ( ! empty( $settings['display']['minimum_count'] ) ? (int) $settings['display']['minimum_count'] : 0 );
-	$show_total_count = ( $minimum_count <= (int) dpsp_get_post_total_share_count() && ! empty( $settings['display']['show_count_total'] ) ? true : false );
+	$show_total_count = ( $minimum_count <= (int) Share_Counts::post_total_share_counts() && ! empty( $settings['display']['show_count_total'] ) ? true : false );
 
 	$wrapper_classes[] = ( $show_total_count ? 'dpsp-show-total-share-count' : '' );
 	$wrapper_classes[] = ( $show_total_count ? ( ! empty( $settings['display']['total_count_position'] ) ? 'dpsp-show-total-share-count-' . $settings['display']['total_count_position'] : 'dpsp-show-total-share-count-before' ) : '' );
@@ -220,8 +223,8 @@ function dpsp_get_share_buttons( $args = [] ) {
 
 	// Add back the filters
 	if ( ! isset( $settings['display']['count_round'] ) ) {
-		add_filter( 'dpsp_get_output_post_shares_counts', 'dpsp_round_share_counts', 10, 2 );
-		add_filter( 'dpsp_get_output_total_share_count', 'dpsp_round_share_counts', 10, 2 );
+		add_filter( 'dpsp_get_output_post_shares_counts', 'Mediavine\Grow\Share_Counts::round_counts', 10, 2 );
+		add_filter( 'dpsp_get_output_total_share_count', 'Mediavine\Grow\Share_Counts::round_counts', 10, 2 );
 	}
 
 	return $output;

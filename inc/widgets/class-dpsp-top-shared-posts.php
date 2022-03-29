@@ -5,6 +5,8 @@ if ( ! class_exists( 'WP_Widget' ) ) {
 	return;
 }
 
+use Mediavine\Grow\Share_Counts;
+
 /**
  * Class DPSP_Top_Shared_Posts
  */
@@ -22,10 +24,13 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 	}
 
 	/**
-	 * Outputs the content of the widget in the front-end.
+	 * Echoes the widget content.
 	 *
-	 * @param array $args
-	 * @param array $instance
+	 * Sub-classes should over-ride this function to generate their widget code.
+	 *
+	 * @param array $args     Display arguments including 'before_title', 'after_title',
+	 *                        'before_widget', and 'after_widget'.
+	 * @param array $instance The settings for the particular instance of the widget.
 	 */
 	public function widget( $args, $instance ) {
 		add_filter( 'mv_grow_scripts_should_enqueue', '__return_true' );
@@ -73,13 +78,14 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 			echo( isset( $args['after_title'] ) ? wp_kses_post( $args['after_title'] ) : '' );
 
 			// If there are posts loop through them and display them
+			$total_share_count = 0;
 			if ( ! empty( $top_shared_posts ) ) {
 				foreach ( $top_shared_posts as $top_post ) {
 					$permalink = get_permalink( $top_post->ID );
 					$title     = $top_post->post_title;
 
 					if ( ! empty( $display_share_count ) ) {
-						$total_share_count = dpsp_get_post_total_share_count( $top_post->ID );
+						$total_share_count = Share_Counts::post_total_share_counts( $top_post->ID );
 					}
 
 					// Open top post wrapper
@@ -205,6 +211,9 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 		echo '<label class="dpsp-widget-label" for="' . esc_attr( $this->get_field_id( 'display_share_count' ) ) . '">' . esc_html__( 'Display post total share count:', 'social-pug' ) . '</label>';
 		echo '<input type="checkbox" id="' . esc_attr( $this->get_field_id( 'display_share_count' ) ) . '" name="' . esc_attr( $this->get_field_name( 'display_share_count' ) ) . '" value="yes" ' . checked( $display_share_count, 'yes', false ) . ' />';
 		echo '</p>';
+
+		// Need to match the signature of the parent method. Returning noform will render no save button. Otherwise, save is rendered.
+		return '';
 	}
 
 	/**

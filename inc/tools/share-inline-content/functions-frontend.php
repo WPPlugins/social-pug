@@ -3,10 +3,16 @@ namespace Mediavine\Grow;
 
 use Mediavine\Grow\Tools\Renderable;
 use Mediavine\Grow\Tools\Toolkit;
+use Mediavine\Grow\Share_Counts;
 
+/**
+ * Handles the front end of the Inline Content tool
+ *
+ * To be merged with the main inline conten class
+ */
 class Frontend_Content {
 
-	/** @var Frontend_Content|null */
+	/** @var Frontend_Content|null $instance */
 	private static $instance = null;
 
 	/** @var array $markup  */
@@ -18,12 +24,14 @@ class Frontend_Content {
 	/** @var array  */
 	private $hooks = [];
 
+	private const OUTPUT_HOOK_PRIORITY = 30;
+
 	/**
 	 * Makes sure class is only instantiated once and runs init.
 	 *
-	 * @return object Instantiated class
+	 * @return Frontend_Content Instantiated class
 	 */
-	public static function get_instance() {
+	public static function get_instance() : Frontend_Content {
 		if ( ! self::$instance ) {
 			self::$instance = new self();
 			self::$instance->init();
@@ -38,9 +46,9 @@ class Frontend_Content {
 	 * @return void
 	 */
 	public function init() {
-		// Only run if share content is active
 		$toolkit        = Toolkit::get_instance();
 		$inline_content = $toolkit->get( 'content' );
+		// Only run if share content is active
 		if ( ! ( $inline_content && $inline_content->is_active() ) ) {
 			return;
 		}
@@ -53,17 +61,18 @@ class Frontend_Content {
 
 		$settings = $inline_content->get_settings();
 
-		if ( ! empty( $settings['post_type_display'] ) && in_array( 'product', $settings['post_type_display'], true ) ) {
+		if ( ! empty( $settings['post_type_display'] ) && in_array( 'product', $settings['post_type_display'] ) ) {
 			add_filter( 'woocommerce_short_description', [ $this, 'generate_content_markup' ], 20 );
 		}
 		add_filter( 'mv_grow_frontend_data', [ $this, 'localize_icon_svg_data' ] );
+		self::critical_inline_css();
 	}
 
 	/**
 	 * Perform checks to determine if it's safe to hook to the_content.
 	 * @return bool Whether or not the output has been added to the proper hooks.
 	 */
-	public function pre_output_frontend_content() {
+	public function pre_output_frontend_content() : bool {
 		if ( ! self::is_valid_location() ) {
 			return false;
 		}
@@ -116,17 +125,17 @@ class Frontend_Content {
 
 		// Loop through hooks
 		foreach ( $this->hooks as $hook ) {
-			add_filter( $hook, [ $this, 'output_frontend_content' ] );
+			add_filter( $hook, [ $this, 'output_frontend_content' ], self::OUTPUT_HOOK_PRIORITY );
 		}
 	}
 
 	/**
 	 * Output content.
 	 *
-	 * @param string $content
-	 * @return string
+	 * @param string $content Content passed through filter
+	 * @return string|null
 	 */
-	public function output_frontend_content( $content = null ) {
+	public function output_frontend_content( string $content = '' ) : ?string {
 		if ( empty( $this->markup ) ) {
 			return $content;
 		}
@@ -146,6 +155,7 @@ class Frontend_Content {
 			echo wp_kses_post( $this->markup['bottom'] );
 			return null;
 		}
+
 		return null;
 	}
 
@@ -156,7 +166,7 @@ class Frontend_Content {
 		foreach ( $this->hooks as $hook ) {
 			if ( ( 'the_content' !== $hook ) && ( doing_action( $hook ) || did_action( $hook ) ) ) {
 				if ( has_filter( 'the_content', [ $this, 'output_frontend_content' ] ) ) {
-					remove_filter( 'the_content', [ $this, 'output_frontend_content' ] );
+					remove_filter( 'the_content', [ $this, 'output_frontend_content' ], self::OUTPUT_HOOK_PRIORITY );
 				}
 			}
 		}
@@ -167,9 +177,8 @@ class Frontend_Content {
 	 *
 	 * @return boolean
 	 */
-	public static function is_blocked_filter() {
+	public static function is_blocked_filter() : bool {
 		global $wp_current_filter;
-
 		// We need to filter out all instances where this callback functions is applied
 		// due to the_content filter being used by other plugins
 		if ( ! empty( $wp_current_filter ) && is_array( $wp_current_filter ) ) {
@@ -200,7 +209,7 @@ class Frontend_Content {
 	 *
 	 * @return bool
 	 */
-	public static function is_valid_location() {
+	public static function is_valid_location() : bool {
 		if ( self::is_blocked_filter() ) {
 			return false;
 		}
@@ -266,14 +275,14 @@ class Frontend_Content {
 	 *
 	 * @return array
 	 */
-	public static function get_prepared_settings() {
+	public static function get_prepared_settings() : array {
 		$settings = dpsp_get_location_settings( 'content' );
 
 		// Get minimum count or default to 0
 		$settings['minimum_count'] = ( ! empty( $settings['display']['minimum_count'] ) ? (int) $settings['display']['minimum_count'] : 0 );
 
 		// Check show total count setting and also check count against the minimum to determine if the total will actually be shown for this post.
-		$settings['show_total_count'] = $settings['minimum_count'] <= (int) dpsp_get_post_total_share_count() && ! empty( $settings['display']['show_count_total'] );
+		$settings['show_total_count'] = $settings['minimum_count'] <= (int) Share_Counts::post_total_share_counts() && ! empty( $settings['display']['show_count_total'] );
 
 		return $settings;
 	}
@@ -283,7 +292,7 @@ class Frontend_Content {
 	 *
 	 * @return array Content with buttons added
 	 */
-	public function dpsp_prepare_front_end_content() {
+	public function dpsp_prepare_front_end_content() : array {
 		// Get saved settings
 		$settings = self::get_prepared_settings();
 		$output   = [];
@@ -317,7 +326,7 @@ class Frontend_Content {
 	 * @param array $settings Tool settings
 	 * @return string CSS Classes separated by space
 	 */
-	public static function get_wrapper_classes( $settings ) {
+	public static function get_wrapper_classes( array $settings = [] ) : string {
 		$wrapper_classes   = [ 'dpsp-content-wrapper' ];
 		$wrapper_classes[] = ( isset( $settings['display']['shape'] ) ? 'dpsp-shape-' . $settings['display']['shape'] : '' );
 		$wrapper_classes[] = ( isset( $settings['display']['size'] ) ? 'dpsp-size-' . $settings['display']['size'] : 'dpsp-size-medium' );
@@ -341,7 +350,7 @@ class Frontend_Content {
 	 * @param array $settings Tool settings
 	 * @return string
 	 */
-	public static function compose_buttons( $settings ) {
+	public static function compose_buttons( array $settings ) : string {
 		$button_output = '';
 
 		// Output total share counts
@@ -363,14 +372,17 @@ class Frontend_Content {
 	 * @param array $data Data coming in from the filter
 	 * @return array Data to be output
 	 */
-	public function localize_icon_svg_data( $data = [] ) {
+	public function localize_icon_svg_data( array $data = [] ): array {
 		$settings = dpsp_get_location_settings( 'content' );
 		if ( ! isset( $settings['networks'] ) || empty( $settings['networks'] ) ) {
 			return $data;
 		}
-		$svg_arr           = isset( $data['buttonSVG'] ) ? $data['buttonSVG'] : [];
+		$svg_arr = $data['buttonSVG'] ?? [];
+		if ( isset( $settings['networks']['grow'] ) ) {
+			// @TODO: Clean up grow.me icon variation better
+			$settings['networks']['grow_override'] = [ 'label' => 'Save' ];
+		}
 		$data['buttonSVG'] = array_merge( $svg_arr, dpsp_get_svg_data_for_networks( $settings['networks'] ) );
-
 		return $data;
 	}
 
@@ -379,7 +391,7 @@ class Frontend_Content {
 	 *
 	 * @return bool
 	 */
-	public static function has_pagebuilder() {
+	public static function has_pagebuilder() : bool {
 		if ( class_exists( 'ET_GB_Block_Layout' ) ) {
 			return ( \ET_GB_Block_Layout::is_layout_block_preview() && is_main_query() );
 		}
@@ -396,13 +408,13 @@ class Frontend_Content {
 	 * @param string $content Post content string. Required.
 	 * @return string
 	 */
-	public function generate_content_markup( $content ) {
+	public function generate_content_markup( string $content ) : string {
 		if ( ! dpsp_is_location_displayable( 'content' ) ) {
 			return $content;
 		}
 		// if $this->markup is empty, then this method is being called directly
 		// or hooked to a 3rd party content filter, for example woocommerce_short_description
-		if ( ! $this->markup ) {
+		if ( empty( $this->markup ) ) {
 			$this->markup = $this->dpsp_prepare_front_end_content();
 		}
 
@@ -412,9 +424,46 @@ class Frontend_Content {
 
 		--$this->markup_count_limit;
 		if ( 1 > $this->markup_count_limit ) {
-			$this->markup = false;
+			$this->markup = [];
 		}
 
 		return $content;
+	}
+
+	/**
+	 * Generate critical inline css for the buttons to reduce layout shift when external css may be deferred
+	 *
+	 * @since 2.16.0
+	 *
+	 * @return bool
+	 */
+	public static function critical_inline_css() : bool {
+		$settings             = self::get_prepared_settings();
+		$size                 = empty( $settings ) || empty( $settings['display'] ) || empty( $settings['display']['size'] ) ? 'medium' : $settings['display']['size'];
+		$height_map           = [
+			'large'  => '46px',
+			'medium' => '40px',
+			'small'  => '32px',
+		];
+		$total_share_position = ( empty( $settings ) || empty( $settings['display'] ) || empty( $settings['display']['total_count_position'] ) || 'after' === $settings['display']['total_count_position'] ) ? 'right' : 'left';
+		$critical_map         = [
+			'single-button-link'      => [ 'font-size:14px', 'padding:0rem', 'max-height:' . $height_map[ $size ] ],
+			'single-button-list-item' => [ 'float:left' ],
+			'button-list-wrapper'     => [ 'padding:0', 'margin:0', 'list-style-type:none' ],
+			'content-wrapper'         => [ 'min-height:' . $height_map[ $size ], 'position:relative' ],
+			'content-share-text'      => [ 'margin-bottom:10px' ],
+			'total-share-wrapper'     => [ 'position:absolute', $total_share_position . ':0' ],
+		];
+
+		add_filter(
+			'mv_grow_critical_styles_content', function( $styles, $slug ) use ( $critical_map ) {
+				if ( empty( $critical_map[ $slug ] ) ) {
+					return $styles;
+				}
+				return array_merge( $styles, $critical_map[ $slug ] );
+			}, 100, 2
+		);
+
+		return true;
 	}
 }

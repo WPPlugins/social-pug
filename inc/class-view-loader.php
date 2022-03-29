@@ -32,7 +32,7 @@ class View_Loader {
 	/**
 	 * Custom version of wp_kses to allow SVG tags.
 	 *
-	 * @return string
+	 * @return array
 	 */
 	public static function get_allowed_tags() {
 		$kses_defaults = wp_kses_allowed_html( 'post' );
@@ -47,6 +47,7 @@ class View_Loader {
 				'width'               => true,
 				'height'              => true,
 				'viewbox'             => true, // <= Must be lower case!
+				'fill'                => true,
 			],
 			'g'       => [ 'fill' => true ],
 			'title'   => [ 'title' => true ],
@@ -63,6 +64,7 @@ class View_Loader {
 				'class'  => true,
 				'rx'     => true,
 				'ry'     => true,
+				'fill'   => true,
 			],
 			'ellipse' => [
 				'x'      => true,
@@ -70,6 +72,7 @@ class View_Loader {
 				'height' => true,
 				'width'  => true,
 				'class'  => true,
+				'fill'   => true,
 			],
 		];
 

@@ -2,7 +2,11 @@
 /**
  * Meta-boxes file
  */
+
+use Mediavine\Grow\Share_Count_Url_Counts;
 use Mediavine\Grow\View_Loader;
+use Mediavine\Grow\Share_Counts;
+use Mediavine\Grow\Admin_Messages;
 /**
  * Individual posts share statistics meta-box.
  */
@@ -24,11 +28,9 @@ function dpsp_meta_boxes() {
 		// Share option meta-box (Pro only)
 		if ( ! Social_Pug::is_free() ) {
 			add_meta_box( 'dpsp_share_options', __( 'Grow: Share Options', 'social-pug' ), 'dpsp_share_options_output', $screen, 'normal', 'core' );
+			// Share statistics meta-box
+			add_meta_box( 'dpsp_share_statistics', __( 'Grow: Share Statistics', 'social-pug' ), 'dpsp_share_statistics_output', $screen, 'normal', 'core' );
 		}
-
-		// Share statistics meta-box
-		add_meta_box( 'dpsp_share_statistics', __( 'Grow: Share Statistics', 'social-pug' ), 'dpsp_share_statistics_output', $screen, 'normal', 'core' );
-
 		// Add debugger metabox
 		if ( ! empty( $settings['debugger_enabled'] ) ) {
 			add_meta_box( 'dpsp_post_debugger', __( 'Grow: Debug Log', 'social-pug' ), 'dpsp_post_debugger_output', $screen, 'normal', 'core' );
@@ -40,6 +42,7 @@ function dpsp_meta_boxes() {
 /**
  * Callback for the Share Options meta box
  *
+ * @param mixed $post The post the output share options for
  */
 function dpsp_share_options_output( $post ) {
 
@@ -67,7 +70,7 @@ function dpsp_share_options_output( $post ) {
 		echo '<div class="dpsp-section">';
 			// Social media image
 			echo '<div class="dpsp-setting-field-wrapper dpsp-setting-field-image">';
-				echo '<label for="dpsp_share_options[custom_image]">' . '<span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Image', 'social-pug' );
+				echo '<label for="dpsp_share_options[custom_image]"><span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Image', 'social-pug' );
 				dpsp_output_backend_tooltip( __( 'Add an image that will populate the "og:image" Open Graph meta tag. For maximum exposure on Facebook, Google, or LinkedIn we recommend an image size of 1200px X 630px.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<div>';
@@ -109,7 +112,7 @@ function dpsp_share_options_output( $post ) {
 				$current_count   = ( ! empty( $share_options['custom_title'] ) ? strlen( wp_kses_post( $share_options['custom_title'] ) ) : 0 );
 				$remaining_count = $maximum_count - $current_count;
 
-					echo '<label for="dpsp_share_options[custom_title]">' . '<span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Title', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
+					echo '<label for="dpsp_share_options[custom_title]"><span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Title', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
 					dpsp_output_backend_tooltip( __( 'Add a title that will populate the "og:title" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn. The title of the post will be used if this field is empty.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<textarea id="dpsp_share_options[custom_title]" name="dpsp_share_options[custom_title]" placeholder="' . esc_attr__( 'Write a social media title...', 'social-pug' ) . '">' . ( isset( $share_options['custom_title'] ) ? wp_kses_post( $share_options['custom_title'] ) : '' ) . '</textarea>';
@@ -122,7 +125,7 @@ function dpsp_share_options_output( $post ) {
 				$current_count   = ( ! empty( $share_options['custom_description'] ) ? strlen( wp_kses_post( $share_options['custom_description'] ) ) : 0 );
 				$remaining_count = $maximum_count - $current_count;
 
-					echo '<label for="dpsp_share_options[custom_description]">' . '<span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Description', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
+					echo '<label for="dpsp_share_options[custom_description]"><span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Description', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
 					dpsp_output_backend_tooltip( __( 'Add a description that will populate the "og:description" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<textarea id="dpsp_share_options[custom_description]" name="dpsp_share_options[custom_description]" placeholder="' . esc_html__( 'Write a social media description...', 'social-pug' ) . '">' . ( isset( $share_options['custom_description'] ) ? wp_kses_post( $share_options['custom_description'] ) : '' ) . '</textarea>';
@@ -135,7 +138,7 @@ function dpsp_share_options_output( $post ) {
 
 			// Pinterest image
 			echo '<div class="dpsp-setting-field-wrapper dpsp-setting-field-image">';
-				echo '<label for="dpsp_share_options[custom_image_pinterest]">' . '<span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Image', 'social-pug' );
+				echo '<label for="dpsp_share_options[custom_image_pinterest]"><span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Image', 'social-pug' );
 				dpsp_output_backend_tooltip( __( 'Add an image that will be used when this post is shared on Pinterest. For maximum exposure we recommend using an image that has a 2:3 aspect ratio, for example 800px X 1200px.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<div>';
@@ -177,9 +180,9 @@ function dpsp_share_options_output( $post ) {
 				$current_count   = ( ! empty( $share_options['custom_title_pinterest'] ) ? strlen( wp_kses_post( $share_options['custom_title_pinterest'] ) ) : 0 );
 				$remaining_count = $maximum_count - $current_count;
 
-			echo '<label for="dpsp_share_options[custom_title_pinterest]">' . '<span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Title', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span></label>';
+			echo '<label for="dpsp_share_options[custom_title_pinterest]"><span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Title', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span></label>';
 				echo '<textarea id="dpsp_share_options[custom_title_pinterest]" name="dpsp_share_options[custom_title_pinterest]" placeholder="' . esc_attr__( 'Write a custom Pinterest title...', 'social-pug' ) . '">' . ( isset( $share_options['custom_title_pinterest'] ) ? wp_kses_post( $share_options['custom_title_pinterest'] ) : '' ) . '</textarea>';
-				echo '<p class="description">' . esc_attr__( "Please note: Pinterest does not yet support pin titles. Pinterest is still in the process of releasing this feature. We've added the field in advance, to make sure you're ready for when the feature rolls out.", 'social-pug' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'Please note: Pinterest has unofficially switched from custom titles to Open Graph metadata to pull titles. You can add og:title using the Social Media Title field. The Custom Title field will be visible to show historic values.', 'social-pug' ) . '</p>';
 			echo '</div>';
 
 			// Pinterest description
@@ -189,10 +192,11 @@ function dpsp_share_options_output( $post ) {
 				$current_count   = ( ! empty( $share_options['custom_description_pinterest'] ) ? strlen( wp_kses_post( $share_options['custom_description_pinterest'] ) ) : 0 );
 				$remaining_count = $maximum_count - $current_count;
 
-				echo '<label for="dpsp_share_options[custom_description_pinterest]">' . '<span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Description', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
+				echo '<label for="dpsp_share_options[custom_description_pinterest]"><span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Description', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
 				dpsp_output_backend_tooltip( __( 'Add a customized message that will be used when this post is shared on Pinterest.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<textarea id="dpsp_share_options[custom_description_pinterest]" name="dpsp_share_options[custom_description_pinterest]" placeholder="' . esc_attr__( 'Write a custom Pinterest description...', 'social-pug' ) . '">' . ( isset( $share_options['custom_description_pinterest'] ) ? wp_kses_post( $share_options['custom_description_pinterest'] ) : '' ) . '</textarea>';
+				echo '<p class="description">' . esc_html__( 'Please Note: Pinterest has unofficially switched from custom descriptions to Open Graph metadata to pull descriptions. You can add the og:description using the Social Media Description field. The Custom Descriptions field will be visible to show historic values.', 'social-pug' ) . '</p>';
 			echo '</div>';
 
 			// Twitter custom tweet
@@ -207,7 +211,7 @@ function dpsp_share_options_output( $post ) {
 				$current_count   = ( ! empty( $share_options['custom_tweet'] ) ? strlen( wp_kses_post( $share_options['custom_tweet'] ) ) : 0 );
 				$remaining_count = $maximum_count - $current_count;
 
-				echo '<label for="dpsp_share_options[custom_tweet]">' . '<span class="dpsp-admin-icon dpsp-admin-icon-twitter">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_attr__( 'Custom Tweet', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
+				echo '<label for="dpsp_share_options[custom_tweet]"><span class="dpsp-admin-icon dpsp-admin-icon-twitter">' . wp_kses( dpsp_get_svg_icon_output( 'twitter' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Custom Tweet', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_html( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
 				dpsp_output_backend_tooltip( __( 'Add a customized tweet that will be used when this post is shared on Twitter.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<textarea id="dpsp_share_options[custom_tweet]" name="dpsp_share_options[custom_tweet]" placeholder="' . esc_attr__( 'Write a custom tweet...', 'social-pug' ) . '">' . ( isset( $share_options['custom_tweet'] ) ? wp_kses_post( $share_options['custom_tweet'] ) : '' ) . '</textarea>';
@@ -226,7 +230,7 @@ function dpsp_share_options_output( $post ) {
 
 				echo '<div class="dpsp-setting-field-wrapper">';
 
-					echo '<label>' . '<span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Hidden Images', 'social-pug' ) . '</label>';
+					echo '<label><span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Hidden Images', 'social-pug' ) . '</label>';
 
 					$hidden_images = dpsp_maybe_unserialize( get_post_meta( $post->ID, 'dpsp_pinterest_hidden_images', true ) );
 					$hidden_images = ( ! empty( $hidden_images ) && is_array( $hidden_images ) ? $hidden_images : [] );
@@ -283,22 +287,27 @@ function dpsp_share_options_output( $post ) {
 
 /**
  * Callback for the share statistics meta-box.
+ *
+ * @param WP_Post $post WordPress post object instance.
+ * @param array   $config Config options for the rendered output.
  */
-function dpsp_share_statistics_output( $post ) {
+function dpsp_share_statistics_output( $post, array $config = [] ) {
 
 	$networks = dpsp_get_active_networks();
 
 	if ( ! empty( $networks ) ) {
+
+		$messages = ! empty( $config['messages'] ) ? $config['messages'] : new Admin_Messages();
 
 		$networks_container = \Mediavine\Grow\Networks::get_instance();
 
 		echo '<div class="dpsp-statistic-bars-wrapper">';
 
 		// Get share counts
-		$networks_shares = dpsp_get_post_share_counts( $post->ID );
+		$networks_shares = Share_Counts::post_share_counts( $post->ID );
 
 		// Get total share counts
-		$total_shares = dpsp_get_post_total_share_count( $post->ID );
+		$total_shares = Share_Counts::post_total_share_counts( $post->ID );
 
 		// Shares header
 		echo '<div class="dpsp-statistic-bar-wrapper dpsp-statistic-bar-header">';
@@ -332,15 +341,34 @@ function dpsp_share_statistics_output( $post ) {
 
 		}
 
+		$has_refresh_timeout = Share_Counts::has_refresh_timeout( $post );
+
+		if ( $has_refresh_timeout ) {
+			$refresh_timeout   = (int) Share_Counts::get_refresh_timeout( $post );
+			$minutes_remaining = ceil(abs( $refresh_timeout - time() ) / 60 );
+
+			/* translators: %d: Minutes until the counts may be refreshed. */
+			$refresh_shares_message = esc_html__(
+				'This post may only be refreshed once per hour and the clock is ticking! Please wait %d minutes before refreshing again',
+				'mediavine'
+			);
+			$rendered_message       = sprintf($refresh_shares_message, $minutes_remaining);
+			$messages->add_message( $rendered_message, Admin_Messages::MESSAGE_TYPE_WARNING );
+		}
+
 		// Shares footer with total count
 		echo '<div class="dpsp-statistic-bar-wrapper dpsp-statistic-bar-footer">';
 			echo '<label>' . esc_html__( 'Total shares', 'social-pug' ) . '</label>';
 			echo '<div class="dpsp-network-share-count"><span class="dpsp-count">' . esc_html( $total_shares ) . '</span></div>';
 		echo '</div>';
 
+		// phpcs:disable WordPress.Security.EscapeOutput
+		echo $messages;
+		// phpcs:enable
+
 		// Refresh counts button
 		echo '<div id="dpsp-refresh-share-counts-wrapper">';
-			echo '<a id="dpsp-refresh-share-counts" class="dpsp-button-secondary" href="#">' . esc_html__( 'Refresh shares', 'social-pug' ) . '</a>';
+			echo '<a id="dpsp-refresh-share-counts" class="dpsp-button-secondary ' . ( $has_refresh_timeout ? 'dpsp-refresh-shares-timeout disabled' : '' ) . '" href="#">' . esc_html__( 'Refresh shares', 'mediavine' ) . '</a>';
 			echo '<span class="spinner"></span>';
 			wp_nonce_field( 'dpsp_refresh_share_counts', 'dpsp_refresh_share_counts', false, true );
 		echo '</div>';
@@ -461,38 +489,59 @@ function dpsp_post_debugger_output( $post ) {
  */
 function dpsp_refresh_share_counts() {
 
+	$messages = new Admin_Messages();
+
 	if ( empty( $_POST['action'] ) || empty( $_POST['nonce'] ) || empty( $_POST['post_id'] ) ) {
-		return;
+		wp_die( 'Invalid Request, missing parameters', 'Missing Parameters', [ 'response' => 400 ] );
 	}
 
 	$action = filter_input( INPUT_POST, 'action' );
 	if ( 'dpsp_refresh_share_counts' !== $action ) {
-		return;
+		wp_die('Incorrect Action, Share counts not retrieved.', 'Incorrect Action', [ 'response' => 400 ] );
 	}
+
 
 	$nonce = filter_input( INPUT_POST, 'nonce' );
 	if ( ! wp_verify_nonce( $nonce, 'dpsp_refresh_share_counts' ) ) {
-		return;
+		wp_die('Nonce not verified, please try again.', 'Invalid Nonce', [ 'response' => 403 ] );
 	}
 
 	$post_id = (int) $_POST['post_id'];
 	$post    = get_post( $post_id );
 
-	if ( ! in_array( $post->post_status, [ 'future', 'draft', 'pending', 'trash', 'auto-draft' ], true ) ) {
+	$valid_post_status = ! in_array( $post->post_status, [ 'future', 'draft', 'pending', 'trash', 'auto-draft' ], true );
+
+	if ( $valid_post_status ) {
 
 		// Flush existing shares before pulling a new set
 		update_post_meta( $post_id, 'dpsp_networks_shares', '' );
 
+		$share_count_instance = Share_Counts::get_instance();
 		// Get social shares from the networks
-		$share_counts = dpsp_pull_post_share_counts( $post_id );
+		try {
+			$share_counts = $share_count_instance->refresh_post_share_counts( $post );
+		} catch ( Exception $e ) {
+			$share_counts = null;
+			$messages->add_message( $e->getMessage(), Admin_Messages::MESSAGE_TYPE_ERROR );
+		}
+
+		// Flush existing shares before pulling a new set
+		if ( $share_counts instanceof Share_Count_Url_Counts ) {
+			update_post_meta( $post_id, 'dpsp_networks_shares', '' );
+		}
 
 		// Update share counts in the db
-		$shares_updated = dpsp_update_post_share_counts( $post_id, $share_counts );
+		$shares_updated = $share_counts && $share_count_instance->update_post_share_counts( $post, $share_counts );
 
+		if ( $shares_updated ) {
+			$messages->add_message('Share Counts refreshed successfully', Admin_Messages::MESSAGE_TYPE_SUCCESS);
+		}
+	} else {
+		$messages->add_message('Only Published Posts can refresh share counts.', Admin_Messages::MESSAGE_TYPE_ERROR );
 	}
 
 	// Echos the share statistics
-	dpsp_share_statistics_output( $post );
+	dpsp_share_statistics_output( $post, [ 'messages' => $messages ] );
 	wp_die();
 }
 
@@ -563,7 +612,7 @@ function dpsp_save_post_meta( $post_id ) {
 	}
 
 	// Save information for the Share Statistics meta-box
-	$dpsp_post_single_previous_urls = filter_input( INPUT_POST, 'dpsp_post_single_previous_urls' );
+	$dpsp_post_single_previous_urls = filter_input( INPUT_POST, 'dpsp_post_single_previous_urls', FILTER_DEFAULT, FILTER_REQUIRE_ARRAY );
 	if ( ! empty( $dpsp_post_single_previous_urls ) ) {
 
 		$previous_urls = ( is_array( $dpsp_post_single_previous_urls ) ? $dpsp_post_single_previous_urls : [] );
@@ -603,7 +652,7 @@ function dpsp_refresh_all_share_counts_ajax() {
 		return;
 	}
 
-	dpsp_invalidate_all_share_counts();
+	Share_Counts::invalidate_all();
 	wp_die();
 }
 
