@@ -40,6 +40,7 @@ return array(
     'Mediavine\\Grow\\Share_Count_Url_Counts' => $baseDir . '/inc/class-share-count-url-counts.php',
     'Mediavine\\Grow\\Share_Counts' => $baseDir . '/inc/class-share-counts.php',
     'Mediavine\\Grow\\Status_API_Controller' => $baseDir . '/inc/class-status-api-controller.php',
+    'Mediavine\\Grow\\Subscribe_Widget' => $baseDir . '/inc/class-subscribe-widget.php',
     'Mediavine\\Grow\\Tools\\Floating_Sidebar' => $baseDir . '/inc/tools/share-floating-sidebar/class-floating-sidebar.php',
     'Mediavine\\Grow\\Tools\\Follow_Widget' => $baseDir . '/inc/tools/follow-widget/class-follow-widget.php',
     'Mediavine\\Grow\\Tools\\Import_Export' => $baseDir . '/inc/tools/misc-import-export/class-import-export.php',

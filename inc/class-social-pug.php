@@ -12,7 +12,7 @@ class Social_Pug {
 	public const API_NAMESPACE = 'mv-grow-social/v1';
 
 	/** @var string|null Build tool sets this. */
-	const VERSION = '1.20.0';
+	const VERSION = '1.20.1';
 
 	/** @var string|null Version number for this release. @deprecated Use MV_GROW_VERSION */
 	public static $VERSION;
@@ -39,6 +39,9 @@ class Social_Pug {
 
 	/**  @var \Mediavine\Grow\Icons */
 	public $icons = null;
+
+	/**  @var \Mediavine\Grow\Subscribe_Widget */
+	public $subscribe_widget = null;
 
 	/** @var \Mediavine\Grow\Tools\Toolkit Container for all the tools. */
 	public $tools = null;
@@ -127,10 +130,11 @@ class Social_Pug {
 		$this->setup_integrations();
 		$this->setup_free_tools();
 
-		$this->asset_loader  = \Mediavine\Grow\Asset_Loader::get_instance();
-		$this->frontend_data = \Mediavine\Grow\Frontend_Data::get_instance();
-		$this->networks      = \Mediavine\Grow\Networks::get_instance();
-		$this->icons         = \Mediavine\Grow\Icons::get_instance();
+		$this->asset_loader     = \Mediavine\Grow\Asset_Loader::get_instance();
+		$this->frontend_data    = \Mediavine\Grow\Frontend_Data::get_instance();
+		$this->networks         = \Mediavine\Grow\Networks::get_instance();
+		$this->icons            = \Mediavine\Grow\Icons::get_instance();
+		$this->subscribe_widget = \Mediavine\Grow\Subscribe_Widget::get_instance();
 
 		// Meta tags
 		add_action( apply_filters( 'mv_grow_meta_tag_hook', 'wp_head' ), [ 'Mediavine\Grow\Meta_Tags', 'build_and_output' ], 1 );

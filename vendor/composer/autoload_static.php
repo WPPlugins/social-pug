@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit176c1a369d4446f3c21d03bb975ee0b7
+class ComposerStaticInit1aff96530f477f5e37e16bae665a2634
 {
     public static $files = array (
         'bda24f59d7a3a75993aec917eda2b203' => __DIR__ . '/..' . '/kernl/kernl-update-checker/load-v4p10.php',
@@ -72,6 +72,7 @@ class ComposerStaticInit176c1a369d4446f3c21d03bb975ee0b7
         'Mediavine\\Grow\\Share_Count_Url_Counts' => __DIR__ . '/../..' . '/inc/class-share-count-url-counts.php',
         'Mediavine\\Grow\\Share_Counts' => __DIR__ . '/../..' . '/inc/class-share-counts.php',
         'Mediavine\\Grow\\Status_API_Controller' => __DIR__ . '/../..' . '/inc/class-status-api-controller.php',
+        'Mediavine\\Grow\\Subscribe_Widget' => __DIR__ . '/../..' . '/inc/class-subscribe-widget.php',
         'Mediavine\\Grow\\Tools\\Floating_Sidebar' => __DIR__ . '/../..' . '/inc/tools/share-floating-sidebar/class-floating-sidebar.php',
         'Mediavine\\Grow\\Tools\\Follow_Widget' => __DIR__ . '/../..' . '/inc/tools/follow-widget/class-follow-widget.php',
         'Mediavine\\Grow\\Tools\\Import_Export' => __DIR__ . '/../..' . '/inc/tools/misc-import-export/class-import-export.php',
@@ -90,7 +91,7 @@ class ComposerStaticInit176c1a369d4446f3c21d03bb975ee0b7
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInit176c1a369d4446f3c21d03bb975ee0b7::$classMap;
+            $loader->classMap = ComposerStaticInit1aff96530f477f5e37e16bae665a2634::$classMap;
 
         }, null, ClassLoader::class);
     }

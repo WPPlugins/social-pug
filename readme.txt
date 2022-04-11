@@ -2,7 +2,7 @@
 Contributors: Mediavine, iova.mihai
 Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
 Requires at least: 4.7
-Tested up to: 5.8
+Tested up to: 5.9.2
 Requires PHP: 7.1
 Stable tag: trunk
 License: GPLv2 or later
@@ -21,7 +21,7 @@ For each social media platform you can customize the social share button to your
 
 You can place the social sharing buttons before and after the post content or have them follow your readers as they scroll up and down the page, in the form of a social media floating sidebar.
 
-**Social Share Count**: Display the posts social share count **( including Twitter )** to provide social media proof and increase your website's credibility.
+**Social Share Count**: Display the posts social share count to provide social media proof and increase your website's credibility.
 
 **Social Share Buttons Locations**: You can place the social sharing buttons in 4 different locations of your website. You can opt in to display them before and/or after the content of your posts on whichever post type you want. Also you can choose to display the social share buttons in a floating sidebar that follows the user as he/she scrolls the page. The floating sidebar can be placed on the left or on the right side of the screen.
 
@@ -100,6 +100,9 @@ You can place both the inline social share buttons and the floating sidebar soci
 
 == Changelog ==
 [Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
+
+= 1.20.1 =
+* Add post class to be targeted by Grow
 
 = 1.20.0 =
 * Add Inline Critical CSS to Inline Content Tool to reduce Layout Shift when CSS loading deferred
