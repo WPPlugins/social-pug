@@ -52,7 +52,7 @@ class Status_API_Controller extends WP_REST_Controller {
 		$status_schema = new Status_Schema();
 		$this->wp_rest_server->register_route(
 			Social_Pug::API_NAMESPACE,
-			Social_Pug::API_NAMESPACE . '/status',
+			'/' . Social_Pug::API_NAMESPACE . '/status',
 			[
 				[
 					'args'                => [],
