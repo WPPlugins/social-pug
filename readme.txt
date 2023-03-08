@@ -101,6 +101,11 @@ You can place both the inline social share buttons and the floating sidebar soci
 == Changelog ==
 [Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
 
+= 1.20.3 =
+* MISC: Update the tooltip content for the Grow button in the Floating Sidebar page's Select Networks settings.
+* MISC: Update the Grow sidebar button logo SVG paths.
+* COSMETIC: Update the default color of the Grow sidebar buttons.
+
 = 1.20.2 =
 * Fix: Resolve Issues with Plugin Status Endpoint
 

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitda540c9105e42e1deffcd728ad59b2a0
+class ComposerStaticInit6783944f647bffca93c661ef5e03e292
 {
     public static $files = array (
         'bda24f59d7a3a75993aec917eda2b203' => __DIR__ . '/..' . '/kernl/kernl-update-checker/load-v4p10.php',
@@ -91,7 +91,7 @@ class ComposerStaticInitda540c9105e42e1deffcd728ad59b2a0
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInitda540c9105e42e1deffcd728ad59b2a0::$classMap;
+            $loader->classMap = ComposerStaticInit6783944f647bffca93c661ef5e03e292::$classMap;
 
         }, null, ClassLoader::class);
     }

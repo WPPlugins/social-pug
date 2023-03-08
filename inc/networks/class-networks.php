@@ -84,7 +84,7 @@ class Networks {
 				'label_override' => 'Save',
 				'icon_override'  => 'grow-heart',
 				'share_format'   => '#',
-				'tooltip'        => 'The Grow button will only show as an option if the Grow widget is also on the post. Currently, the Grow widget is only available to Mediavine Publishers. <a rel="noopener" href="https://www.grow.me/">Learn more about Grow</a>',
+				'tooltip'        => 'The Grow button will only show as an option if the Grow widget is also on the post. <a rel="noopener" href="https://help.grow.me/hc/en-us/articles/4416469985819-What-is-Grow">Learn more about Grow</a>',
 			],
 			[
 				'slug'         => 'email',
