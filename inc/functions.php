@@ -414,11 +414,7 @@ function dpsp_default_settings() {
 	}
 
 	if ( ! isset( $dpsp_settings['utm_campaign'] ) ) {
-		$dpsp_settings['utm_campaign'] = 'grow-social-pro';
-	}
-
-	if ( ! isset( $dpsp_settings['inline_critical_css'] ) ) {
-		$dpsp_settings['inline_critical_css'] = '1';
+		$dpsp_settings['utm_campaign'] = 'hubbub-pro';
 	}
 
 	// Update settings

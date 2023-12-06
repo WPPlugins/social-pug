@@ -9,7 +9,6 @@ use Mediavine\Grow\Share_Counts;
  */
 class DPSP_Network_Buttons_Outputter {
 
-	/** @var array $button_defaults Default button Settings */
 	private static $button_defaults = [
 		'tag'               => 'a',
 		'rel'               => '',
@@ -29,10 +28,10 @@ class DPSP_Network_Buttons_Outputter {
 	/**
 	 * Return the output for a button location.
 	 *
-	 * @param array  $settings Array of settings for this location
+	 * @param array $settings Array of settings for this location
 	 * @param string $action The action these buttons will be used for, either share or follow
 	 * @param string $location The location slug where these buttons will be output
-	 * @param array  $data Other data about how these buttons should be output
+	 * @param array $data Other data about how these buttons should be output
 	 * @return string
 	 */
 	public static function get_render( $settings = [], $action = '', $location = '', $data = [] ) {
@@ -78,9 +77,9 @@ class DPSP_Network_Buttons_Outputter {
 	 * Collects general data about the current post.
 	 *
 	 * @param array $data Data about the current call for buttons
-	 * @return array|bool $post_details
+	 * @return array $post_details
 	 */
-	public static function get_post_details( array $data ) {
+	public static function get_post_details( $data ) {
 		if ( is_admin() ) {
 			return [];
 		}
@@ -172,7 +171,7 @@ class DPSP_Network_Buttons_Outputter {
 			'action'          => $data['action'],
 		];
 
-		$button_data['show_share_counts'] = self::should_count_show( $data['settings'], $slug, $data['post_details']['networks_shares_unfiltered'][ $slug ] ?? 0 );
+		$button_data['show_share_counts'] = self::should_count_show( $data['settings'], $slug, ! empty( $data['post_details']['networks_shares_unfiltered'][ $slug ] ) && is_int($data['post_details']['networks_shares_unfiltered'][ $slug ]) ? $data['post_details']['networks_shares_unfiltered'][ $slug ] : 0 );
 		$button_data['show_labels']       = self::should_label_show( $data['settings'] );
 
 		// Get the link of the button
@@ -221,8 +220,8 @@ class DPSP_Network_Buttons_Outputter {
 	/**
 	 * Returns the value that should be populated in the link's "title" attribute, based on the provided network.
 	 *
-	 * @param string $network_slug Network Slug to get the title attribute for
-	 * @param string $network_label The Label to use for the title attribute
+	 * @param string $network_slug
+	 * @param string $network_label
 	 * @return string
 	 */
 	private static function get_share_link_title_attribute( $network_slug, $network_label ) {
@@ -260,8 +259,8 @@ class DPSP_Network_Buttons_Outputter {
 	/**
 	 * Returns the value that should be populated in the link's "title" attribute, based on the provided network.
 	 *
-	 * @param string $network_slug Network to get title attribute for
-	 * @param string $network_label Label to use for the title attribute
+	 * @param string $network_slug
+	 * @param string $network_label
 	 * @return string
 	 */
 	private static function get_follow_link_title_attribute( $network_slug, $network_label ) {
@@ -294,6 +293,9 @@ class DPSP_Network_Buttons_Outputter {
 	 * @return bool
 	 */
 	private static function should_count_show( array $settings, string $network_slug, int $network_shares ) : bool {
+		if ( \Social_Pug::is_free() ) {
+			return false;
+		}
 		if ( ! isset( $settings['display']['show_count'] ) ) {
 			// Settings are not set for showing count
 			return false;
@@ -333,7 +335,7 @@ class DPSP_Network_Buttons_Outputter {
 	 * Get the url string that a button or link will point to.
 	 *
 	 * @param string $network_slug Machine readable name of the network
-	 * @param array  $data Data bout the post and button output
+	 * @param array $data Data bout the post and button output
 	 * @return string
 	 */
 	private static function get_button_share_link( $network_slug, $data ) {

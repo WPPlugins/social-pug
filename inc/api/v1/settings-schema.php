@@ -86,7 +86,6 @@ function get_general_settings() : array {
 			'shortening_service',
 			'debugger_enabled',
 			'legacy_javascript',
-			'inline_critical_css',
 			'tweets_have_username',
 			'twitter_username',
 			'facebook_username',

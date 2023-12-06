@@ -23,25 +23,10 @@ function dpsp_settings_subpage() {
 }
 
 /**
- *
+ * Register DPSP Settings
  */
 function dpsp_settings_register_settings() {
-	register_setting( 'dpsp_settings', 'dpsp_settings', 'dpsp_settings_sanitize' );
-}
-
-/**
- * Filter and sanitize settings.
- *
- * @param array $new_settings Incoming settings values.
- * @return array
- */
-function dpsp_settings_sanitize( $new_settings ) {
-	// Explicitly save a value for the inline_critical_css setting.
-	if ( ! isset( $new_settings['inline_critical_css'] ) ) {
-		$new_settings['inline_critical_css'] = '1';
-	}
-
-	return $new_settings;
+	register_setting( 'dpsp_settings', 'dpsp_settings' );
 }
 
 /**

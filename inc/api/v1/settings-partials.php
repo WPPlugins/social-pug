@@ -280,7 +280,7 @@ function get_settings_partials() {
 		],
 		'mv_grow_license'                     => [
 			'type'        => 'string',
-			'description' => esc_html__( 'License for Grow Social Pro', 'mediavine' ),
+			'description' => esc_html__( 'License for Hubbub Pro', 'mediavine' ),
 		],
 		'facebook_app_id'                     => [
 			'type'        => 'string',
@@ -292,7 +292,7 @@ function get_settings_partials() {
 		],
 		'facebook_app_access_token'           => [
 			'type'        => 'string',
-			'description' => esc_html__( 'FB Access token for the Grow Social Pro Facebook App', 'mediavine' ),
+			'description' => esc_html__( 'FB Access token for the Hubbub Pro Facebook App', 'mediavine' ),
 		],
 		'facebook_share_counts_provider'      => [
 			'type'        => 'string',
@@ -304,7 +304,7 @@ function get_settings_partials() {
 		],
 		'shortening_service'                  => [
 			'type'        => 'string',
-			'description' => esc_html__( 'WHich Shortening Service to use', 'mediavine' ),
+			'description' => esc_html__( 'Which URL Shortening Service to use', 'mediavine' ),
 			'enum'        => [
 				'branch',
 				'bitly',
@@ -318,13 +318,9 @@ function get_settings_partials() {
 			'type'        => 'boolean',
 			'description' => esc_html__( 'Use Legacy jQuery javascript', 'mediavine' ),
 		],
-		'inline_critical_css'                 => [
-			'type'        => 'boolean',
-			'description' => esc_html__( 'Inline Critical CSS to reduce Cumulative Layout Shift when CSS loading deferred', 'mediavine' ),
-		],
 		'tweets_have_username'                => [
 			'type'        => 'boolean',
-			'description' => esc_html__( 'Add Twitter Username to all tweets', 'mediavine' ),
+			'description' => esc_html__( 'Add Twitter username to all tweets', 'mediavine' ),
 		],
 		'twitter_username'                    => [
 			'type'        => 'string',

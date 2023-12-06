@@ -2,7 +2,11 @@
 namespace Mediavine\Grow;
 
 use Exception;
+use Mediavine\Grow\Block\Share;
+use Mediavine\Grow\Share_Count_Url_Counts;
 use Mediavine\Grow\Tools\Toolkit;
+use Mediavine\Grow\Settings;
+use Mediavine\Grow\Share_Count_URL;
 use Social_Pug;
 
 /**
@@ -28,9 +32,6 @@ class Share_Counts extends \Social_Pug {
 	/** @var null|Share_Counts */
 	private static $instance = null;
 
-	/** @var null|Share_Count_Client Share count client for use by this class */
-	private $share_count_client = null;
-
 	/**
 	 * @return Share_Counts|null
 	 */
@@ -52,20 +53,6 @@ class Share_Counts extends \Social_Pug {
 		add_filter( 'dpsp_get_post_total_share_count', __CLASS__ . '::post_total_shares_minimum', 20, 3 );
 		add_filter( 'dpsp_get_output_post_shares_counts', 'Mediavine\Grow\Share_Counts::round_counts', 10, 2 );
 		add_filter( 'dpsp_get_output_total_share_count', 'Mediavine\Grow\Share_Counts::round_counts', 10, 2 );
-	}
-
-	/**
-	 * Grab a share count API client.
-	 *
-	 * @return Share_Count_Client
-	 */
-	private function get_share_count_client() : ?Share_Count_Client {
-		if ( ! ( $this->share_count_client instanceof Share_Count_Client ) ) {
-			$license                  = Settings::get_setting( 'mv_grow_license', '' );
-			$this->share_count_client = new Share_Count_Client( site_url(), $license );
-		}
-
-		return $this->share_count_client;
 	}
 
 	/**
@@ -103,10 +90,10 @@ class Share_Counts extends \Social_Pug {
 	/**
 	 * Determine if counts should be retrieved
 	 *
-	 * @param \WP_Post $current_post The current post to check counts for.
+	 * @param \WP_Post|null $current_post The current post to check counts for.
 	 * @return bool;
 	 */
-	public static function should_get_count( \WP_Post $current_post ) {
+	public static function should_get_count( ?\WP_Post $current_post ) {
 		if ( isset( $_SERVER['HTTP_USER_AGENT'] ) && preg_match( '/bot|crawl|facebookexternalhit|slurp|spider/i', wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) ) { // @codingStandardsIgnoreLine
 			return false;
 		}
@@ -271,6 +258,9 @@ class Share_Counts extends \Social_Pug {
 	 * @return bool
 	 */
 	public static function are_counts_enabled() : bool {
+		if ( \Social_Pug::is_free() ) {
+			return false;
+		}
 		// Get all Tools
 		$tools = Toolkit::get_instance()->get_all();
 
@@ -348,7 +338,12 @@ class Share_Counts extends \Social_Pug {
 	 */
 	public static function post_share_counts( int $post_id ) : array {
 		$meta_shares = dpsp_maybe_unserialize( get_post_meta( $post_id, 'dpsp_networks_shares', true ) );
-		$shares      = $meta_shares ? $meta_shares : [];
+		if ( is_string( $meta_shares ) && strpos( $meta_shares, '1:' ) === 0 ) {
+			$meta_shares[0] = 's';
+			$meta_shares = dpsp_maybe_unserialize( $meta_shares );
+		}
+
+		$shares      = is_array( $meta_shares ) ? $meta_shares : [];
 		return apply_filters( 'dpsp_get_post_share_counts', $shares, $post_id );
 	}
 
@@ -390,40 +385,7 @@ class Share_Counts extends \Social_Pug {
 	 * @return Share_Count_Url_Counts
 	 */
 	public function pull_post_share_counts( \WP_Post $current_post ) : Share_Count_Url_Counts {
-		if ( Social_Pug::is_pro() && Social_Pug::get_instance()->has_license ) {
-			$settings = Settings::get_setting( 'dpsp_settings' );
-
-			$permalink             = get_permalink( $current_post );
-			$is_recently_published = mysql2date( 'U', $current_post->post_date, false ) <= 10 * DAY_IN_SECONDS;
-
-			$previous_urls = new Previous_URLs( $current_post->ID, $settings );
-
-			$all_urls = array_merge( [ $permalink ], $previous_urls->get_previous_urls() );
-
-			$share_count_url_chunks = $this->build_url_groups( $all_urls, $is_recently_published );
-			$share_count_client     = $this->get_share_count_client();
-
-			$start_shares    = new Share_Count_Url_Counts( [] );
-			$combined_shares = array_reduce( $share_count_url_chunks, function ( Share_Count_Url_Counts $totals, array $share_count_urls ) use ( $share_count_client ) {
-				try {
-					$all_share_counts = $share_count_client->fetch_counts( $share_count_urls, true );
-				} catch ( Exception $e ) {
-					$all_share_counts = null;
-				}
-				if ( ! is_array( $all_share_counts ) ) {
-					return $totals;
-				}
-
-				$new_shares = reset( $all_share_counts );
-				if ( ! ( $new_shares instanceof Share_Count_Url_Counts ) ) {
-					return $totals;
-				}
-
-				return $totals->with_sum( $new_shares );
-			}, $start_shares );
-		} else {
-			$combined_shares = $this->fetch_counts_local( $current_post );
-		}
+		$combined_shares = $this->fetch_counts_local( $current_post );
 
 		return $combined_shares;
 	}
@@ -474,7 +436,7 @@ class Share_Counts extends \Social_Pug {
 	/**
 	 * Was this post published recently?
 	 *
-	 * @param \WP_Post $post A post.
+	 * @param \WP_Post $post Target post used to determine recently-posted status.
 	 * @return bool
 	 */
 	private function is_recently_published( \WP_Post $post ) : bool {

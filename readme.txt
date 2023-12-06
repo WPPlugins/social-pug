@@ -1,8 +1,8 @@
-=== Grow Social ===
-Contributors: Mediavine, iova.mihai
+=== Hubbub Lite (formerly Grow Social) ===
+Contributors: eatingrules, cdevroe, Mediavine, iova.mihai
 Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
 Requires at least: 4.7
-Tested up to: 6.0
+Tested up to: 6.4.1
 Requires PHP: 7.1
 Stable tag: trunk
 License: GPLv2 or later
@@ -11,9 +11,12 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 The best social sharing plugin for your WordPress website and the only social sharing plugin you will ever need.
 
 == Description ==
+
+New: NerdPress has acquired Grow Social from Mediavine. [Read our blog post](https://www.nerdpress.net/announcing-hubbub/)
+
 **The Best Looking Social Sharing Buttons**
 
-Grow Social by Mediavine is one of the easiest to use social sharing plugins available. It lets you add highly customizable social share buttons that will integrate beautifully with your website's design, leading to increased interactions and social media shares.
+Hubbub (formerly Grow Social by Mediavine) is one of the easiest to use social sharing plugins available. It lets you add highly customizable social share buttons that will integrate beautifully with your website's design, leading to increased interactions and social media shares.
 
 The free version of the plugin comes with five of the biggest social media platforms, mainly Facebook, Twitter, Pinterest and LinkedIn.
 
@@ -21,13 +24,14 @@ For each social media platform you can customize the social share button to your
 
 You can place the social sharing buttons before and after the post content or have them follow your readers as they scroll up and down the page, in the form of a social media floating sidebar.
 
-**Social Share Count**: Display the posts social share count to provide social media proof and increase your website's credibility.
+**Social Share Count**: Display the posts social share count **( including Twitter )** to provide social media proof and increase your website's credibility.
 
 **Social Share Buttons Locations**: You can place the social sharing buttons in 4 different locations of your website. You can opt in to display them before and/or after the content of your posts on whichever post type you want. Also you can choose to display the social share buttons in a floating sidebar that follows the user as he/she scrolls the page. The floating sidebar can be placed on the left or on the right side of the screen.
 
 = Main Features =
 * **Before and After Content Social Share Buttons** - Place the social share buttons right before your content, after your content or both
 * **Floating Sidebar Social Share Buttons** - Make the social share buttons follow the user as he/she scrolls up and down your webpage by adding floating buttons on the left or right side of the screen
+* **Social Share Counts and Total Share Counts** - Display social share counts for all social media networks, including Twitter
 * **Editable Button Labels** - Edit the labels that appear in the share buttons, to maximize your engagement
 * **Retina Ready Sharp Share Icons** - Grow Social by Mediavine uses an icon font to display the best looking social media icons on any screen
 
@@ -41,6 +45,7 @@ You can place the social sharing buttons before and after the post content or ha
 * **Google Analytics UTM tracking** - Track the source of your incoming traffic with the help of the Google Analytics UTM parameters
 * **Social Media Follow Buttons Widget** - Place social media follow buttons for the following social media networks: Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly and Behance. Use the [mv_grow_follow] shortcode to place the follow buttons anywere in your template files
 * **Sharable Quotes ( Click to Tweet ) Feature** - Let your readers easily share a custom tweet with just one click
+* **Top Social Media Shared Posts Widget** - Want to showcase your most social shared articles? No problem. You can use this widget in any widget area to add your top shared posts
 * **Import / Export Settings** - Move all the settings from one website to another with just a few clicks
 
 = Powerful Social Sharing Features =
@@ -55,15 +60,15 @@ Let your users share your posts on Twitter with just one click.
 Customize the social media images and descriptions that your users share on their social media profiles.
 
 = Help us Translate =
-We want to reach as many people as possible. Help us translate the plugin in your language and get a 20% discount code for your premium purchases. Contact us here: grow@mediavine.com
+We want to reach as many people as possible. Help us translate the plugin in your language and get a 20% discount code for your premium purchases. Contact us here: support@morehubbub.com
 
 = Documentation =
 
-https://product-help.mediavine.com/
+https://morehubbub.com/docs/
 
 = Website =
 
-https://marketplace.mediavine.com/grow-social-pro/
+https://morehubbub.com/
 
 == Installation ==
 
@@ -99,18 +104,15 @@ You can place both the inline social share buttons and the floating sidebar soci
 
 
 == Changelog ==
-[Looking for the changelog for Grow Social Pro? Click here to access it.](https://marketplace.mediavine.com/grow-social-pro/grow-social-pro-changelog/)
+This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https://morehubbub.com/changelog).
+
+= 1.30.0 =
+* New: Rebranded from Grow Social to Hubbub (for more information visit morehubbub.com)
 
 = 1.20.3 =
 * MISC: Update the tooltip content for the Grow button in the Floating Sidebar page's Select Networks settings.
 * MISC: Update the Grow sidebar button logo SVG paths.
 * COSMETIC: Update the default color of the Grow sidebar buttons.
-
-= 1.20.2 =
-* Fix: Resolve Issues with Plugin Status Endpoint
-
-= 1.20.1 =
-* Add post class to be targeted by Grow
 
 = 1.20.0 =
 * Add Inline Critical CSS to Inline Content Tool to reduce Layout Shift when CSS loading deferred
@@ -123,6 +125,7 @@ You can place both the inline social share buttons and the floating sidebar soci
 * Fix inline content buttons not showing up before WPRM Jump to Recipe
 * Fix Grow bookmark button not saving state
 * Fix checking requirements on older WordPress versions causing fatal error
+* Remove share counts
 
 = 1.19.2 =
 * FEATURE: Add notice of Share Count Removal
@@ -154,7 +157,6 @@ You can place both the inline social share buttons and the floating sidebar soci
 * COSMETIC: Fix Floating Sidebar Icon alignment issue
 * COSMETIC: Fix gap between outline and icon on some button styles.
 * ENHANCE: Add a notification for new users to check out setup documentation.
-
 
 = 1.18.2 =
 * FIX: Fixes issue where Pinterest shares were not being calculated
@@ -365,3 +367,8 @@ You can place both the inline social share buttons and the floating sidebar soci
 = 1.0.0 =
 
 * Initial release.
+
+== Upgrade Notice ==
+
+= 1.30.0 =
+* New: NerdPress has acquired Grow Social from Mediavine. Read our blog post: https://www.nerdpress.net/announcing-hubbub/

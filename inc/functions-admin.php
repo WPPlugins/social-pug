@@ -27,10 +27,11 @@ function dpsp_admin_header() {
  * @param string $page The current page that the header will appear on
  */
 function dpsp_get_admin_header( string $page ) : string {
-	$logo_base_url = 'https://grow-img-host.grow.me/grow-logo-icon-white-RGB.svg';
+	$logo_base_url 		= plugins_url() . '/social-pug/assets/dist/hubbub-logo-white.' . MV_GROW_VERSION . '.svg';
+	// $logo_base_url = 'https://grow-img-host.grow.me/grow-logo-icon-white-RGB.svg'; // TODO: Swap out with Hubbub Logo
 
 	// translators: %1$s is replaced by the type of logo (e.g. Grow Social).
-	$logo_alt           = esc_attr( sprintf( __( '%1$s logo', 'mediavine' ), __( 'Grow Social', 'mediavine' ) ) );
+	$logo_alt           = esc_attr( sprintf( __( '%1$s logo', 'mediavine' ), __( 'Hubbub', 'mediavine' ) ) );
 	$logo_src           = esc_attr( $logo_base_url );
 	$html_version       = esc_html(MV_GROW_VERSION );
 	$documentation_href = esc_attr( dpsp_get_documentation_link( $page ) );
@@ -40,7 +41,7 @@ function dpsp_get_admin_header( string $page ) : string {
 	<span class="dpsp-logo">
 	<img alt="{$logo_alt}" class="mv-grow-logo" src="{$logo_src}">
 
-	<span class="dpsp-logo-inner">Grow Social by Mediavine</span>
+	<span class="dpsp-logo-inner">Hubbub Lite (formerly Grow Social)</span>
 	<small class="dpsp-version">v.{$html_version}</small>
 	</span>
 
@@ -59,30 +60,31 @@ HTML;
  *
  * @return string
  */
+// TODO: Replace URLs in this function with Hubbub website URLs when we have them
 function dpsp_get_documentation_link( string $page ) : string {
 	$page = str_replace( 'dpsp-', '', $page );
 
 	switch ( $page ) {
 		case 'sidebar':
-			$url = 'https://product-help.mediavine.com/en/articles/4460979-how-to-add-social-sharing-buttons-as-a-floating-sidebar';
+			$url = 'https://morehubbub.com/docs/how-to-add-social-sharing-buttons-as-a-floating-sidebar/';
 			break;
 		case 'content':
-			$url = 'https://product-help.mediavine.com/en/articles/4460974-how-to-add-social-share-buttons-before-and-after-your-post-s-content';
+			$url = 'https://morehubbub.com/docs/how-to-add-social-share-buttons-before-and-after-your-post-s-content';
 			break;
 		case 'sticky-bar':
 		case 'mobile':
-			$url = 'https://product-help.mediavine.com/en/articles/4474178-sticky-bar-sharing-buttons';
+			$url = 'https://morehubbub.com/docs/sticky-bar-sharing-buttons';
 			break;
 		case 'pinterest-images':
-			$url = 'https://product-help.mediavine.com/en/articles/4460982-how-to-add-a-pin-it-button-to-your-post-s-images';
+			$url = 'https://morehubbub.com/docs/how-to-add-a-pin-it-button-to-your-post-s-images';
 			break;
 		case 'follow-widget':
-			$url = 'https://product-help.mediavine.com/en/articles/4460920-using-the-follow-widget-in-grow-social-pro';
+			$url = 'https://morehubbub.com/docs/using-the-follow-widget-in-grow-social-pro';
 			break;
 		case 'import-export':
 		case 'pop-up':
 		default:
-			$url = 'https://product-help.mediavine.com/en/collections/2458145-grow-social-pro';
+			$url = 'https://morehubbub.com/docs/';
 			break;
 	}
 
@@ -96,7 +98,7 @@ function dpsp_get_documentation_link( string $page ) : string {
  * @param array  $tool An array of data about the tool
  */
 function dpsp_output_tool_box( string $tool_slug, array $tool ) : void {
-	$grow_url     = 'https://marketplace.mediavine.com/grow-social-pro/';
+	$grow_url     = 'https://morehubbub.com';
 	$is_extension = empty( $tool['admin_page'] );
 	$box_class    = Social_Pug::is_free() && ! $is_extension ? 'dpsp-col-3-8' : 'dpsp-col-1-4';
 	echo '<div class="' . esc_attr( $box_class ) . '">';
@@ -558,7 +560,7 @@ function dpsp_save_post_facebook_scrape_url( $post_id, $post ) : void {
  */
 function dpsp_add_submenu_page_sidebar() {
 	$icon = '<span class="dpsp-dashicons"><span class="dashicons dashicons-yes"></span></span>';
-	$url  = 'https://marketplace.mediavine.com/grow-social-pro/?utm_source=plugin&utm_medium=sidebar&utm_campaign=social-pug';
+	$url  = 'https://morehubbub.com/?utm_source=plugin&utm_medium=sidebar&utm_campaign=social-pug';
 
 	echo '<div class="dpsp-settings-sidebar">';
 	echo '<div id="dpsp-settings-sidebar-social-pug-pro" class="dpsp-card">';

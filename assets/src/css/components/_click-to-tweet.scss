@@ -77,18 +77,10 @@
   margin-right: 10px;
   vertical-align: middle;
 }
-.dpsp-click-to-tweet:hover .dpsp-twitter .dpsp-network-icon-inner {
-  transition: all 0.2s ease-in-out;
+.dpsp-click-to-tweet.dpsp-click-to-tweet-cta-icon-animation:hover .dpsp-twitter .dpsp-network-icon-inner {
+  transition: all 0.2s cubic-bezier(0.62, 3.15, 0.4, -0.64);
+  transform: scale(1.5);
 }
-.dpsp-click-to-tweet.dpsp-click-to-tweet-cta-icon-animation:hover .dpsp-click-to-tweet-cta .dpsp-twitter .dpsp-network-icon-after {
-  margin-left: -10px;
-  opacity: 1;
-}
-.dpsp-click-to-tweet.dpsp-click-to-tweet-cta-icon-animation:hover .dpsp-click-to-tweet-cta .dpsp-twitter .dpsp-network-icon-before {
-  margin-left: 10px;
-  opacity: 0;
-}
-
 
 /* Click to Tweet Style 1 */
 a.dpsp-click-to-tweet.dpsp-style-1 {

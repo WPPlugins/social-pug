@@ -34,12 +34,12 @@ class Admin_Notices {
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_facebook_access_token_expired' ] );
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_google_plus_removal' ] );
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_grow_name_change' ] );
+		add_action( 'admin_notices', [ $this, 'notify_license_status' ] );
 		add_action( 'admin_init', [ $this, 'dpsp_admin_notice_dismiss' ] );
 		add_action( 'dpsp_first_activation', [ $this, 'dpsp_setup_activation_notices' ] );
 		add_filter( 'removable_query_args', [ $this, 'dpsp_removable_query_args' ] );
 
 		if ( ! \Social_Pug::is_free() ) {
-			add_action( 'admin_notices', [ $this, 'notify_license_status' ] );
 			add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_jquery_deprecation' ] );
 			add_action( 'admin_notices', [ $this, 'dpsp_serial_admin_notification' ] );
 		}
@@ -108,7 +108,7 @@ class Admin_Notices {
 				__( 'Settings imported.', 'social-pug' ),
 				__( 'Please select an import file.', 'social-pug' ),
 				__( 'Import file is not valid.', 'social-pug' ),
-				__( 'Grow Social by Mediavine App authorized successfully.', 'social-pug' ),
+				__( 'Hubbub App authorized successfully.', 'social-pug' ),
 			]
 		);
 
@@ -132,7 +132,7 @@ class Admin_Notices {
 
 			$notice_classes = 'dpsp-serial-missing';
 			// translators: %1$s is replaced by admin url, %2$s is replaced by store url
-			$message = sprintf( __( 'Your <strong>Grow Social Pro by Mediavine</strong> license key is empty. Please <a href="%1$s">register your copy</a> to receive automatic updates and support. <br /><br /> Need a license key? <a class="dpsp-get-license button button-primary" target="_blank" href="%2$s">Get your license here</a>', 'social-pug' ), admin_url( 'admin.php?page=dpsp-settings' ), 'https://marketplace.mediavine.com/grow-social-pro/' );
+			$message = sprintf( __( 'Your <strong>Hubbub Pro</strong> license key is empty. Please <a href="%1$s">register your copy</a> to receive automatic updates and support. <br /><br /> Need a license key? <a class="dpsp-get-license button button-primary" target="_blank" href="%2$s">Get your license here</a>', 'social-pug' ), admin_url( 'admin.php?page=dpsp-settings' ), 'https://morehubbub.com/' );
 
 			// Display the notice if notice classes have been added
 			echo '<div class="dpsp-admin-notice notice ' . esc_attr( $notice_classes ) . '">';
@@ -178,13 +178,14 @@ class Admin_Notices {
 		echo '<h4>' . sprintf( esc_html__( '%s Important Notification', 'social-pug' ), esc_html( $branding ) ) . '</h4>';
 		// translators: %s Branding name, free or pro version
 		echo '<p>' . sprintf( esc_html__( 'Your %s Facebook app authorization has expired. Please reauthorize the app for continued Facebook share counts functionality.', 'social-pug' ), esc_html( $branding ) ) . '</p>';
-		echo '<p><a class="dpsp-button-primary" href="' . esc_url( add_query_arg( [ 'page' => 'dpsp-settings' ], admin_url( 'admin.php' ) ) ) . '#dpsp-card-misc">' . esc_html__( 'Reauthorize Grow Social by Mediavine App', 'social-pug' ) . '</a></p>';
+		echo '<p><a class="dpsp-button-primary" href="' . esc_url( add_query_arg( [ 'page' => 'dpsp-settings' ], admin_url( 'admin.php' ) ) ) . '#dpsp-card-misc">' . esc_html__( 'Reauthorize Hubbub App', 'social-pug' ) . '</a></p>';
 		echo '</div>';
 	}
 
 	/**
 	 * Add admin notice to anounce the removal of Google+.
 	 */
+	// TODO: Remove this notice re: Google+ entirely
 	function dpsp_admin_notice_google_plus_removal() {
 		// Do not display this notice if user cannot activate plugins
 		if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -217,6 +218,7 @@ class Admin_Notices {
 	/**
 	 * Add admin notice to announce the name change.
 	 */
+	// TODO: Update this function to show the name change re: Hubbub from Grow Social Pro
 	function dpsp_admin_notice_grow_name_change() {
 		// Do not display this notice if user cannot activate plugins
 		if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -251,6 +253,7 @@ class Admin_Notices {
 	/**
 	 * Add admin notice to announce the deprecation of jQuery JS.
 	 */
+	// TODO: Remove this notification
 	function dpsp_admin_notice_jquery_deprecation() {
 		// Do not display this notice if user cannot activate plugins
 		if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -274,7 +277,7 @@ class Admin_Notices {
 			sprintf(
 				// translators: Link to contact Mediavine
 				__( 'If you find an issue with the optimized settings where you need to revert to the jQuery JavaScript, %s. ', 'social-pug' ),
-				'<a href="mailto:grow@mediavine.com">' . __( 'please contact Mediavine', 'social-pug' ) . '</a>'
+				'<a href="mailto:support@morehubbub.com">' . __( 'please contact Hubbub Support', 'social-pug' ) . '</a>'
 			) .
 			sprintf(
 				// translators: Link to settings
@@ -292,6 +295,7 @@ class Admin_Notices {
 	/**
 	 * Add admin notice for initial setup help documentation
 	 */
+	// TODO: Update URL to guide
 	function dpsp_admin_notice_initial_setup_nag() {
 		// Do not display this notice if user cannot activate plugins
 		if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -306,9 +310,9 @@ class Admin_Notices {
 		// Echo the admin notice
 		echo '<div class="dpsp-admin-notice notice notice-info">';
 		echo '<a class="notice-dismiss" href="' . esc_attr( add_query_arg( [ 'dpsp_admin_notice_initial_setup_nag' => 1 ] ) ) . '"></a>';
-		echo '<h4>' . esc_html__( 'Grow Social by Mediavine Notification', 'social-pug' ) . '</h4>';
-		echo '<p>' . esc_html__( 'Looking to get started with Grow Social? Click the button below for a step by step guide to setting everything up!', 'social-pug' ) . '</p>';
-		echo '<p><a class="dpsp-button-primary" target="_blank" href="https://product-help.mediavine.com/en/articles/4868647-getting-started-with-grow-social-and-grow-social-pro">' . esc_html__( 'Learn how to set up Grow Social', 'social-pug' ) . '</a></p>';
+		echo '<h4>' . esc_html__( 'Hubbub Notification', 'social-pug' ) . '</h4>';
+		echo '<p>' . esc_html__( 'Would you like help getting started with Hubbub? Click the button below for a step-by-step guide to setting everything up!', 'social-pug' ) . '</p>';
+		echo '<p><a class="dpsp-button-primary" target="_blank" href="https://morehubbub.com/docs/getting-started-with-social-pro/">' . esc_html__( 'Learn how to set up Hubbub', 'social-pug' ) . '</a></p>';
 		echo '</div>';
 	}
 

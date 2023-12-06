@@ -53,7 +53,7 @@ function dpsp_ajax_send_feedback() {
 	$message .= sanitize_text_field( $email );
 
 	// Send the email
-	$sent = wp_mail( 'grow@mediavine.com', 'Grow Social by Mediavine User Feedback', $message, $headers );
+	$sent = wp_mail( 'support@morehubbub.com', 'Hubbub User Feedback', $message, $headers );
 
 	// Return
 	echo ( $sent ? 1 : 0 );

@@ -43,7 +43,7 @@ class Meta_Tags {
 	 * @param array $tags
 	 */
 	public static function render( array $tags ) {
-		$attribution = 'Grow Social by Mediavine v.' . esc_attr( DPSP_VERSION ) . ' https://marketplace.mediavine.com/grow-social-pro/';
+		$attribution = 'Hubbub v.' . esc_attr( DPSP_VERSION ) . ' https://morehubbub.com/';
 
 		echo '<!-- ' . esc_attr( $attribution ) . ' -->';
 

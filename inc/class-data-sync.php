@@ -70,14 +70,26 @@ class Data_Sync extends \Social_Pug {
 	public function is_mcp_enabled() {
 		if (
 			(
-				class_exists( 'MV_Control_Panel' ) ||
-				class_exists( 'MVCP' )
-			) && get_option( 'MVCP_site_id' )
+				class_exists( 'Mediavine\\MCP\\MV_Control_Panel' ) ||
+				class_exists( 'MV_Control_Panel' ) || // Renamed to Mediavine\MCP\MV_Control_Panel in MCP v2.9.0.
+				class_exists( 'MVCP' ) // Renamed to MV_Control_Panel in MCP v1.9.0.
+			) && $this->bc_mcp_site_id() // Option renamed to mcp_site_id in MCP v2.9.0.
 		) {
 			return true;
 		}
 
 		return false;
+	}
+
+	/**
+	 * Backwards-compatible way of determining the current MCP site ID.
+	 *
+	 * @return string|false MCP Site ID, if it exists as a valid WordPress option, or a boolean false on failure.
+	 */
+	private function bc_mcp_site_id() {
+		$mcp_version = get_option('mcp_version');
+		$option_key  = is_string( $mcp_version ) && version_compare( $mcp_version, '2.9.0') >= 0 ? 'mcp_site_id' : 'MVCP_site_id';
+		return get_option( $option_key, false );
 	}
 
 	/**
@@ -88,7 +100,7 @@ class Data_Sync extends \Social_Pug {
 	public function get_mcp_site_id() {
 		$mcp_site_id = null;
 		if ( $this->is_mcp_enabled() ) {
-			$mcp_site_id = get_option( 'MVCP_site_id', false );
+			$mcp_site_id = $this->bc_mcp_site_id(); // Option renamed to mcp_site_id in MCP v2.9.0.
 		}
 
 		return $mcp_site_id;

@@ -4,7 +4,7 @@ use Mediavine\Grow\Networks;
 use Mediavine\Grow\Share_Counts;
 
 /**
- * Listens for the Facebook response with the access code from the Grow Social by Mediavine app.
+ * Listens for the Facebook response with the access code from the Hubbub Facebook app.
  */
 function dpsp_capture_authorize_facebook_access_token() {
 	$token = filter_input( INPUT_GET, 'tkn' );

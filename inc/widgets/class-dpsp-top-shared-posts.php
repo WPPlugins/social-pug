@@ -18,7 +18,7 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'dpsp_top_shared_posts',
-			__( 'Grow Social by Mediavine: Top Shared Posts', 'social-pug' ),
+			__( 'Hubbub: Top Shared Posts', 'social-pug' ),
 			[ 'description' => __( 'Display the most shared posts from any custom post type.', 'social-pug' ) ]
 		);
 	}

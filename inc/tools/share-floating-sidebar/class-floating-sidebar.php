@@ -98,7 +98,7 @@ class Floating_Sidebar extends Tool {
 			}
 			$styles .= '
 			@media screen and ( max-width : ' . $mobile_screen_width . 'px ) {
-				#dpsp-floating-sidebar.dpsp-hide-on-mobile.opened {
+				aside#dpsp-floating-sidebar.dpsp-hide-on-mobile.opened {
 					display: none;
 				}
 			}

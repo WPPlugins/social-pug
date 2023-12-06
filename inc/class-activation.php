@@ -2,7 +2,6 @@
 namespace Mediavine\Grow;
 
 use InvalidArgumentException;
-use Requests_Exception_HTTP;
 use RuntimeException;
 use WP_Error;
 use WP_HTTP_Requests_Response;
@@ -14,7 +13,7 @@ class Activation extends \Social_Pug {
 
 	public const ITEM_ID = 28;
 
-	public const MARKETPLACE_API_BASE_URL = 'https://marketplace.mediavine.com';
+	public const MARKETPLACE_API_BASE_URL = 'https://morehubbub.com';
 
 	public const LICENSE_STATUS_INVALID = 'invalid';
 
@@ -223,6 +222,13 @@ class Activation extends \Social_Pug {
 			throw new InvalidArgumentException( 'Invalid $license_status: ' . $license_status );
 		}
 
+		// Disallow invalid license status as of 2.16.0, clear existing status
+		if ( self::LICENSE_STATUS_INVALID === $license_status ) {
+			delete_option( self::OPTION_LICENSE_STATUS );
+			update_option( self::OPTION_LICENSE_STATUS_DATE, time() );
+			return;
+		}
+
 		update_option( self::OPTION_LICENSE_STATUS, $license_status );
 		update_option( self::OPTION_LICENSE_STATUS_DATE, time() );
 	}
@@ -273,7 +279,7 @@ class Activation extends \Social_Pug {
 		add_settings_error(
 			'mv_grow_license',
 			'mv_grow_license_invalid',
-			__( 'The Grow Social Pro license could not be validated.', 'mediavine' )
+			__( 'The Hubbub Pro license could not be validated.', 'mediavine' )
 		);
 	}
 

@@ -379,7 +379,7 @@ class Frontend_Content {
 		}
 		$svg_arr = $data['buttonSVG'] ?? [];
 		if ( isset( $settings['networks']['grow'] ) ) {
-			// @TODO: Clean up grow.me icon variation better
+			// TODO: Clean up grow.me icon variation better
 			$settings['networks']['grow_override'] = [ 'label' => 'Save' ];
 		}
 		$data['buttonSVG'] = array_merge( $svg_arr, dpsp_get_svg_data_for_networks( $settings['networks'] ) );

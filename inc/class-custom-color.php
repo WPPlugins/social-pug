@@ -89,8 +89,8 @@ class Custom_Color {
 		$variations = [
 			1 => [
 				'color'       => '
-								.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn .dpsp-network-icon,
-								.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn {
+								.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn .dpsp-network-icon,
+								.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn {
 									--customNetworkColor: %2$s;
 									--customNetworkHoverColor: %3$s;
 									background: %2$s;
@@ -99,10 +99,10 @@ class Custom_Color {
 							',
 
 				'hover_color' => '
-								.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover .dpsp-network-icon,
-								.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus .dpsp-network-icon,
-								.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover,
-								.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus {
+								.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover .dpsp-network-icon,
+								.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus .dpsp-network-icon,
+								.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover,
+								.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus {
 									border-color: %3$s !important;
 									background: %3$s !important;
 								}
@@ -124,12 +124,12 @@ class Custom_Color {
 						',
 
 				'hover_color' => '
-							.dpsp-button-style-2 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover,
-							.dpsp-button-style-2 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus,
-							.dpsp-button-style-2 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus .dpsp-network-icon,
-							.dpsp-button-style-2 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover .dpsp-network-icon,
-							.dpsp-button-style-2 .dpsp-networks-btns-%1$s .dpsp-network-btn.dpsp-has-count:focus,
-							.dpsp-button-style-2 .dpsp-networks-btns-%1$s .dpsp-network-btn.dpsp-has-count:hover {
+							.dpsp-button-style-2 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover,
+							.dpsp-button-style-2 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus,
+							.dpsp-button-style-2 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus .dpsp-network-icon,
+							.dpsp-button-style-2 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover .dpsp-network-icon,
+							.dpsp-button-style-2 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn.dpsp-has-count:focus,
+							.dpsp-button-style-2 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn.dpsp-has-count:hover {
 
 								background: %3$s;
 								border-color: %3$s;
@@ -152,10 +152,10 @@ class Custom_Color {
 						',
 
 				'hover_color' => '
-							.dpsp-button-style-3 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover .dpsp-network-icon,
-							.dpsp-button-style-3 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus .dpsp-network-icon,
-							.dpsp-button-style-3 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus,
-							.dpsp-button-style-3 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover {
+							.dpsp-button-style-3 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover .dpsp-network-icon,
+							.dpsp-button-style-3 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus .dpsp-network-icon,
+							.dpsp-button-style-3 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus,
+							.dpsp-button-style-3 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover {
 								border-color: %3$s !important;
 								background: %3$s !important;
 							}
@@ -163,25 +163,25 @@ class Custom_Color {
 			],
 			4 => [
 				'color'       => '
-							.dpsp-button-style-4 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:active):not(:hover) {
+							.dpsp-button-style-4 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:active):not(:hover) {
 								--customNetworkColor: %2$s;
 								--customNetworkHoverColor: %3$s;
 								background: %2$s;
 								border-color: %2$s;
 							}
-							.dpsp-button-style-4 .dpsp-networks-btns-%1$s .dpsp-network-btn .dpsp-network-icon {
+							.dpsp-button-style-4 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn .dpsp-network-icon {
 								border-color: %2$s;
 							}
-							.dpsp-button-style-4 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:active):not(:hover)  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
+							.dpsp-button-style-4 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:active):not(:hover)  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
 								fill: %2$s;
 							}
 						',
 
 				'hover_color' => '
-							.dpsp-button-style-4 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover .dpsp-network-icon,
-							.dpsp-button-style-4 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus .dpsp-network-icon,
-							.dpsp-button-style-4 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus,
-							.dpsp-button-style-4 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover {
+							.dpsp-button-style-4 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover .dpsp-network-icon,
+							.dpsp-button-style-4 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus .dpsp-network-icon,
+							.dpsp-button-style-4 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus,
+							.dpsp-button-style-4 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover {
 								border-color: %3$s !important;
 								background: %3$s !important;
 							}
@@ -189,21 +189,21 @@ class Custom_Color {
 			],
 			5 => [
 				'color'       => '
-							.dpsp-button-style-5 .dpsp-networks-btns-%1$s .dpsp-network-btn .dpsp-network-icon,
-							.dpsp-button-style-5 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:hover):not(:active) {
+							.dpsp-button-style-5 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn .dpsp-network-icon,
+							.dpsp-button-style-5 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:hover):not(:active) {
 								--customNetworkColor: %2$s;
 								--customNetworkHoverColor: %3$s;
 								border-color: %2$s;
 								color: %2$s;
 							}
-							.dpsp-button-style-5 .dpsp-networks-btns-%1$s .dpsp-network-btn  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
+							.dpsp-button-style-5 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
 								fill: %2$s;
 							}
 						',
 
 				'hover_color' => '
-							.dpsp-button-style-5 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover,
-							.dpsp-button-style-5 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus {
+							.dpsp-button-style-5 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover,
+							.dpsp-button-style-5 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus {
 								border-color: %3$s;
 								background: %3$s;
 							}
@@ -211,24 +211,24 @@ class Custom_Color {
 			],
 			6 => [
 				'color'       => '
-							.dpsp-button-style-6 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:hover):not(:active) {
+							.dpsp-button-style-6 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:hover):not(:active) {
 								--customNetworkColor: %2$s;
 								--customNetworkHoverColor: %3$s;
 								color: %2$s;
 							}
-							.dpsp-button-style-6 .dpsp-networks-btns-%1$s .dpsp-network-btn .dpsp-network-icon {
+							.dpsp-button-style-6 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn .dpsp-network-icon {
 								border-color: %2$s;
 								background: %2$s;
 							}
 						',
 
 				'hover_color' => '
-							.dpsp-button-style-6 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus,
-							.dpsp-button-style-6 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover {
+							.dpsp-button-style-6 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus,
+							.dpsp-button-style-6 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover {
 								color: %3$s;
 							}
-							.dpsp-button-style-6 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover .dpsp-network-icon,
-							.dpsp-button-style-6 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus .dpsp-network-icon {
+							.dpsp-button-style-6 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover .dpsp-network-icon,
+							.dpsp-button-style-6 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus .dpsp-network-icon {
 								border-color: %3$s;
 								background: %3$s;
 							}
@@ -237,29 +237,29 @@ class Custom_Color {
 
 			7 => [
 				'color'       => '
-							.dpsp-button-style-7 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:hover):not(:active) {
+							.dpsp-button-style-7 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:hover):not(:active) {
 								--customNetworkColor: %2$s;
 								--customNetworkHoverColor: %3$s;
 								color: %2$s;
 								border-color: %2$s;
 							}
-							.dpsp-button-style-7 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:active):not(:hover) .dpsp-network-icon {
+							.dpsp-button-style-7 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:active):not(:hover) .dpsp-network-icon {
 								border-color: %2$s;
 							}
-							.dpsp-button-style-7 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:active):not(:hover)  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
+							.dpsp-button-style-7 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:active):not(:hover)  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
 								fill: %2$s;
 							}
 						',
 
 				'hover_color' => '
-							.dpsp-button-style-7 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover,
-							.dpsp-button-style-7 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus {
+							.dpsp-button-style-7 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover,
+							.dpsp-button-style-7 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus {
 
 								color: %3$s;
 								border-color: %3$s;
 							}
-							.dpsp-button-style-7 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover .dpsp-network-icon,
-							.dpsp-button-style-7 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus .dpsp-network-icon {
+							.dpsp-button-style-7 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover .dpsp-network-icon,
+							.dpsp-button-style-7 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus .dpsp-network-icon {
 								border-color: %3$s;
 								background: %3$s;
 							}
@@ -267,24 +267,24 @@ class Custom_Color {
 			],
 			8 => [
 				'color'       => '
-							.dpsp-button-style-8 .dpsp-networks-btns-%1$s .dpsp-network-btn:not(:hover):not(:active) {
+							.dpsp-button-style-8 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:not(:hover):not(:active) {
 								--customNetworkColor: %2$s;
 								--customNetworkHoverColor: %3$s;
 								color: %2$s;
 							}
-							.dpsp-button-style-8 .dpsp-networks-btns-%1$s .dpsp-network-btn  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
+							.dpsp-button-style-8 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
 								fill: %2$s;
 							}
 						',
 
 				'hover_color' => '
-							.dpsp-button-style-8 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover,
-							.dpsp-button-style-8 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus {
+							.dpsp-button-style-8 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover,
+							.dpsp-button-style-8 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus {
 
 								color: %3$s;
 							}
-							.dpsp-button-style-8 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus .dpsp-network-icon svg,
-							.dpsp-button-style-8 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
+							.dpsp-button-style-8 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus .dpsp-network-icon svg,
+							.dpsp-button-style-8 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover  .dpsp-network-icon  .dpsp-network-icon-inner > svg {
 								fill: %3$s;
 							}
 						',
@@ -293,7 +293,7 @@ class Custom_Color {
 		if ( 'sidebar' === $location ) {
 			$variations[1] = [
 				'color'       => '
-					.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn {
+					.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn {
 					--customNetworkColor: %2$s;
 					--customNetworkHoverColor: %3$s;
 					background: %2$s;
@@ -301,8 +301,8 @@ class Custom_Color {
 					}',
 
 				'hover_color' => '
-					.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn:hover,
-					.dpsp-button-style-1 .dpsp-networks-btns-%1$s .dpsp-network-btn:focus {
+					.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:hover,
+					.dpsp-button-style-1 .dpsp-networks-btns-%1$s.dpsp-networks-btns-wrapper .dpsp-network-btn:focus {
 					border-color: %3$s !important;
 					background: %3$s !important;
 			}',

@@ -80,6 +80,11 @@ function get_general_settings() {
 	return $args;
 }
 
+/**
+ * Get the standard general subset of settings.
+ *
+ * @return array[]
+ */
 function put_general_settings() {
 	return Partials\get_partials_by_keys(
 		[
@@ -113,7 +118,6 @@ function put_general_settings() {
 			'shortening_service',
 			'debugger_enabled',
 			'legacy_javascript',
-			'inline_critical_css',
 			'tweets_have_username',
 			'twitter_username',
 			'facebook_username',

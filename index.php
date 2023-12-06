@@ -1,21 +1,21 @@
 <?php
 /**
- * Plugin Name:         Grow Social by Mediavine
- * Plugin URI:          https://marketplace.mediavine.com/grow-social-pro/
+ * Plugin Name:         Hubbub Lite (formerly Grow Social Pro)
+ * Plugin URI:          https://morehubbub.com/
  * Description:         Add beautiful social sharing buttons to your posts, pages and custom post types.
- * Version:             1.20.3
+ * Version:             1.30.0
 
  * Requires at least:   5.2
  * Requires PHP:        7.1
- * Author:              Mediavine
+ * Author:              NerdPress
  * Text Domain:         social-pug
- * Author URI:          https://marketplace.mediavine.com/grow-social-pro/
+ * Author URI:          https://morehubbub.com/
  * License:             GPL2
  */
 
 // Prevent direct access
 if ( ! defined( 'ABSPATH' ) ) {
-	exit( 'This plugin requires WordPress' );
+	exit( 'Oops, this file cannot be loaded on its own.' );
 }
 
 require_once __DIR__ . '/inc/functions-requirements.php';

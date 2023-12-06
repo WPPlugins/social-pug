@@ -157,7 +157,7 @@ body.dpsp-pagestyles {
 .dpsp-page-header {
   margin-left: -20px;
   color: #fff;
-  background: #41a4a9;
+  background: #F82E00;
   line-height: 60px;
 }
 .dpsp-page-header .dpsp-logo {
@@ -174,7 +174,8 @@ body.dpsp-pagestyles {
 .mv-grow-logo {
   display: inline-block;
   max-width: 80px;
-  padding-top: 0.25rem;
+  padding-top: 0.50rem;
+  padding-right: 1.25rem;
   vertical-align: top;
 }
 .dpsp-page-header:after {
@@ -324,7 +325,7 @@ body.dpsp-pagestyles {
   border-radius: 3em;
   outline: 0;
   color: #fff !important;
-  background: #41a4a9;
+  background: #F82E00;
   box-shadow: none !important;
   font-size: 13px;
   font-weight: 500;
@@ -1125,7 +1126,7 @@ body.dpsp-pagestyles {
 
 .dpsp-setting-field-checkbox input[type=checkbox]:checked + label span {
   border-color: transparent;
-  background: #41a4a9;
+  background: #F82E00;
 }
 
 .dpsp-setting-field-checkbox input[type=checkbox]:checked + label span:before {
@@ -1135,7 +1136,7 @@ body.dpsp-pagestyles {
 
 .dpsp-setting-field-radio input[type=radio]:checked + label span {
   border-color: transparent;
-  background: #41a4a9;
+  background: #F82E00;
 }
 
 .dpsp-setting-field-radio input[type=radio]:checked + label span:before {
@@ -2103,3 +2104,12 @@ body.post-type-attachment.post-php table .compat-field-pin_repin_id input {
 }
 
 @import 'layouts/admin-meta-boxes';
+
+/*
+    Added by NerdPress TODO: Place these styles in a more appropriate place
+*/
+
+#adminmenu li.toplevel_page_dpsp-social-pug .wp-menu-image img {
+  padding: 7px 0 0;
+  width: 21px;
+}

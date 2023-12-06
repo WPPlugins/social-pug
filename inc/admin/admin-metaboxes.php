@@ -27,13 +27,13 @@ function dpsp_meta_boxes() {
 	foreach ( $screens as $screen ) {
 		// Share option meta-box (Pro only)
 		if ( ! Social_Pug::is_free() ) {
-			add_meta_box( 'dpsp_share_options', __( 'Grow: Share Options', 'social-pug' ), 'dpsp_share_options_output', $screen, 'normal', 'core' );
+			add_meta_box( 'dpsp_share_options', __( 'Hubbub: Share Options', 'social-pug' ), 'dpsp_share_options_output', $screen, 'normal', 'core' );
 			// Share statistics meta-box
-			add_meta_box( 'dpsp_share_statistics', __( 'Grow: Share Statistics', 'social-pug' ), 'dpsp_share_statistics_output', $screen, 'normal', 'core' );
+			add_meta_box( 'dpsp_share_statistics', __( 'Hubbub: Share Statistics', 'social-pug' ), 'dpsp_share_statistics_output', $screen, 'normal', 'core' );
 		}
 		// Add debugger metabox
 		if ( ! empty( $settings['debugger_enabled'] ) ) {
-			add_meta_box( 'dpsp_post_debugger', __( 'Grow: Debug Log', 'social-pug' ), 'dpsp_post_debugger_output', $screen, 'normal', 'core' );
+			add_meta_box( 'dpsp_post_debugger', __( 'Hubbub: Debug Log', 'social-pug' ), 'dpsp_post_debugger_output', $screen, 'normal', 'core' );
 		}
 	}
 
@@ -113,7 +113,7 @@ function dpsp_share_options_output( $post ) {
 				$remaining_count = $maximum_count - $current_count;
 
 					echo '<label for="dpsp_share_options[custom_title]"><span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Title', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
-					dpsp_output_backend_tooltip( __( 'Add a title that will populate the "og:title" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn. The title of the post will be used if this field is empty.', 'social-pug' ), false );
+					dpsp_output_backend_tooltip( __( 'Add a title that will populate the "og:title" Open Graph meta tag. This will be used when users share your content on Facebook or LinkedIn. The title of the post will be used if this field is empty.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<textarea id="dpsp_share_options[custom_title]" name="dpsp_share_options[custom_title]" placeholder="' . esc_attr__( 'Write a social media title...', 'social-pug' ) . '">' . ( isset( $share_options['custom_title'] ) ? wp_kses_post( $share_options['custom_title'] ) : '' ) . '</textarea>';
 			echo '</div>';
@@ -126,7 +126,7 @@ function dpsp_share_options_output( $post ) {
 				$remaining_count = $maximum_count - $current_count;
 
 					echo '<label for="dpsp_share_options[custom_description]"><span class="dpsp-admin-icon dpsp-admin-icon-share">' . wp_kses( dpsp_get_svg_icon_output( 'share' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Social Media Description', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span>';
-					dpsp_output_backend_tooltip( __( 'Add a description that will populate the "og:description" Open Graph meta tag. This will be used when users share your content on Facebook, Google+ or LinkedIn.', 'social-pug' ), false );
+					dpsp_output_backend_tooltip( __( 'Add a description that will populate the "og:description" Open Graph meta tag. This will be used when users share your content on Facebook or LinkedIn.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<textarea id="dpsp_share_options[custom_description]" name="dpsp_share_options[custom_description]" placeholder="' . esc_html__( 'Write a social media description...', 'social-pug' ) . '">' . ( isset( $share_options['custom_description'] ) ? wp_kses_post( $share_options['custom_description'] ) : '' ) . '</textarea>';
 			echo '</div>';
@@ -182,7 +182,7 @@ function dpsp_share_options_output( $post ) {
 
 			echo '<label for="dpsp_share_options[custom_title_pinterest]"><span class="dpsp-admin-icon dpsp-admin-icon-pinterest">' . wp_kses( dpsp_get_svg_icon_output( 'pinterest' ), View_Loader::get_allowed_tags() ) . '</span>' . esc_html__( 'Pinterest Title', 'social-pug' ) . '<span class="dpsp-textarea-characters-remaining-wrapper" data-maximum-count="' . esc_attr( $maximum_count ) . '"><span class="dpsp-textarea-characters-remaining">' . esc_attr( $remaining_count ) . '</span> ' . esc_html__( 'Characters Remaining', 'social-pug' ) . '</span></label>';
 				echo '<textarea id="dpsp_share_options[custom_title_pinterest]" name="dpsp_share_options[custom_title_pinterest]" placeholder="' . esc_attr__( 'Write a custom Pinterest title...', 'social-pug' ) . '">' . ( isset( $share_options['custom_title_pinterest'] ) ? wp_kses_post( $share_options['custom_title_pinterest'] ) : '' ) . '</textarea>';
-				echo '<p class="description">' . esc_html__( 'Please note: Pinterest has unofficially switched from custom titles to Open Graph metadata to pull titles. You can add og:title using the Social Media Title field. The Custom Title field will be visible to show historic values.', 'social-pug' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'Pinterest has unofficially switched from custom titles to Open Graph metadata to pull titles. You can add og:title using the Social Media Title field. The Custom Title field will be visible to show historic values.', 'social-pug' ) . '</p>';
 			echo '</div>';
 
 			// Pinterest description
@@ -196,7 +196,7 @@ function dpsp_share_options_output( $post ) {
 				dpsp_output_backend_tooltip( __( 'Add a customized message that will be used when this post is shared on Pinterest.', 'social-pug' ), false );
 				echo '</label>';
 				echo '<textarea id="dpsp_share_options[custom_description_pinterest]" name="dpsp_share_options[custom_description_pinterest]" placeholder="' . esc_attr__( 'Write a custom Pinterest description...', 'social-pug' ) . '">' . ( isset( $share_options['custom_description_pinterest'] ) ? wp_kses_post( $share_options['custom_description_pinterest'] ) : '' ) . '</textarea>';
-				echo '<p class="description">' . esc_html__( 'Please Note: Pinterest has unofficially switched from custom descriptions to Open Graph metadata to pull descriptions. You can add the og:description using the Social Media Description field. The Custom Descriptions field will be visible to show historic values.', 'social-pug' ) . '</p>';
+				echo '<p class="description">' . esc_html__( 'Pinterest has unofficially switched from custom descriptions to Open Graph metadata to pull descriptions. You can add the og:description using the Social Media Description field. The Custom Descriptions field will be visible to show historic values.', 'social-pug' ) . '</p>';
 			echo '</div>';
 
 			// Twitter custom tweet
@@ -392,7 +392,7 @@ function dpsp_share_statistics_output( $post, array $config = [] ) {
 
 				echo '<h4>' . esc_html__( 'Social Shares Recovery', 'social-pug' ) . '</h4>';
 
-				echo wp_kses_post( dpsp_output_backend_tooltip( __( 'If you have modified the permalink for this particular post, add the previous URL variations for the post, so that Grow can recover the social shares for each individual URL.', 'social-pug' ), false ) );
+				echo wp_kses_post( dpsp_output_backend_tooltip( __( 'If you have modified the permalink for this particular post, add the previous URL variations for the post, so that Hubbub can recover the social shares for each individual URL.', 'social-pug' ), false ) );
 
 				echo '</div>';
 
@@ -511,10 +511,10 @@ function dpsp_refresh_share_counts() {
 
 	$valid_post_status = ! in_array( $post->post_status, [ 'future', 'draft', 'pending', 'trash', 'auto-draft' ], true );
 
-	if ( $valid_post_status ) {
+	$is_json_param    = filter_input( INPUT_POST, 'json', FILTER_VALIDATE_BOOLEAN );
+	$is_json_response = $is_json_param ? $is_json_param : false;
 
-		// Flush existing shares before pulling a new set
-		update_post_meta( $post_id, 'dpsp_networks_shares', '' );
+	if ( $valid_post_status ) {
 
 		$share_count_instance = Share_Counts::get_instance();
 		// Get social shares from the networks
@@ -540,8 +540,34 @@ function dpsp_refresh_share_counts() {
 		$messages->add_message('Only Published Posts can refresh share counts.', Admin_Messages::MESSAGE_TYPE_ERROR );
 	}
 
-	// Echos the share statistics
-	dpsp_share_statistics_output( $post, [ 'messages' => $messages ] );
+	if ( $is_json_response ) {
+		$last_updated = get_post_meta( $post_id, Share_Counts::LAST_UPDATED_META_KEY, true );
+		$result       = [
+			'errors'   => [],
+			'messages' => [],
+			'shares'   => [
+				'counts'       => Share_Counts::post_share_counts( $post_id ),
+				'last_updated' => $last_updated ? $last_updated : 0,
+				'total'        => Share_Counts::post_total_share_counts( $post_id ),
+			],
+		];
+		foreach ( $messages->get_messages() as $current_message_type => $current_messages ) {
+			foreach ( $current_messages as $current_message ) {
+				switch ( $current_message_type ) {
+					case Admin_Messages::MESSAGE_TYPE_ERROR:
+						$result['errors'][] = $current_message;
+						break;
+					default:
+						$result['messages'][] = $current_message;
+				}
+			}
+		}
+
+		echo wp_json_encode( $result );
+	} else {
+		// Echos the share statistics
+		dpsp_share_statistics_output( $post, [ 'messages' => $messages ] );
+	}
 	wp_die();
 }
 

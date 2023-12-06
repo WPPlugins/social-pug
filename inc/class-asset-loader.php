@@ -32,7 +32,7 @@ class Asset_Loader extends \Social_Pug {
 	public function init() {
 		add_filter( 'script_loader_tag', [ $this, 'add_async_attribute' ], 10, 2 );
 		add_filter( 'style_loader_tag', [ $this, 'add_async_styles' ], 10, 3 );
-		add_action( 'wp_head', [ $this, 'output_inline_styles' ] );
+		add_action( 'dpsp_post_enqueue_frontend_scripts', [ $this, 'output_inline_styles' ] );
 	}
 
 	/**
@@ -170,6 +170,6 @@ class Asset_Loader extends \Social_Pug {
 	 * Echo accumulated inline styles into the <head> of the document, this function called by wp_head hook.
 	 */
 	public function output_inline_styles() {
-		echo '<style type="text/css" data-source="Grow Social by Mediavine">' . esc_attr( apply_filters( 'dpsp_output_inline_style', '' ) ) . '</style>';
+		wp_add_inline_style(self::$style_handle, apply_filters( 'dpsp_output_inline_style', '' ));
 	}
 }
