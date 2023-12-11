@@ -1,8 +1,8 @@
 === Hubbub Lite (formerly Grow Social) ===
 Contributors: eatingrules, cdevroe, Mediavine, iova.mihai
 Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
-Requires at least: 4.7
-Tested up to: 6.4.1
+Requires at least: 5.3
+Tested up to: 6.4
 Requires PHP: 7.1
 Stable tag: trunk
 License: GPLv2 or later
@@ -106,8 +106,13 @@ You can place both the inline social share buttons and the floating sidebar soci
 == Changelog ==
 This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https://morehubbub.com/changelog).
 
+= 1.30.1 =
+* December 11, 2023
+* Fix: Fixed a security vulnerability. Thanks to Abdi Pranata for reporting it.
+* New: Technical requirements have increased to at least WordPress 5.3. 
+
 = 1.30.0 =
-* New: Rebranded from Grow Social to Hubbub (for more information visit morehubbub.com)
+* New: Rebranded from Grow Social to Hubbub (for more information [read our blog post](https://www.nerdpress.net/announcing-hubbub/))
 
 = 1.20.3 =
 * MISC: Update the tooltip content for the Grow button in the Floating Sidebar page's Select Networks settings.

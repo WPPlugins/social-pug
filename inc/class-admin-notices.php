@@ -32,15 +32,20 @@ class Admin_Notices {
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notices' ] );
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_initial_setup_nag' ] );
 		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_facebook_access_token_expired' ] );
-		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_google_plus_removal' ] );
-		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_grow_name_change' ] );
+		add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_grow_name_change_hubbub' ] );
 		add_action( 'admin_notices', [ $this, 'notify_license_status' ] );
-		add_action( 'admin_init', [ $this, 'dpsp_admin_notice_dismiss' ] );
+
+		/*
+			Only run this action if needed
+		*/
+		if ( filter_input( INPUT_GET, 'dpsp_admin_notice_dismiss' ) != null ) {
+			add_action( 'admin_init', [ $this, 'dpsp_admin_notice_dismiss' ] );
+		}
+
 		add_action( 'dpsp_first_activation', [ $this, 'dpsp_setup_activation_notices' ] );
 		add_filter( 'removable_query_args', [ $this, 'dpsp_removable_query_args' ] );
 
 		if ( ! \Social_Pug::is_free() ) {
-			add_action( 'admin_notices', [ $this, 'dpsp_admin_notice_jquery_deprecation' ] );
 			add_action( 'admin_notices', [ $this, 'dpsp_serial_admin_notification' ] );
 		}
 	}
@@ -183,119 +188,61 @@ class Admin_Notices {
 	}
 
 	/**
-	 * Add admin notice to anounce the removal of Google+.
-	 */
-	// TODO: Remove this notice re: Google+ entirely
-	function dpsp_admin_notice_google_plus_removal() {
-		// Do not display this notice if user cannot activate plugins
-		if ( ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
-
-		// Don't show this if the plugin has been activated after 4th of October 2019
-		if ( $this->was_first_activation_after( '2019-04-10 00:00:00' ) ) {
-			return;
-		}
-
-		// Do not display this notice for users that have dismissed it
-		if ( '' !== get_user_meta( get_current_user_id(), 'dpsp_admin_notice_google_plus_removal', true ) ) {
-			return;
-		}
-
-		$branding = \Social_Pug::get_branding_name();
-
-		// Echo the admin notice
-		echo '<div class="dpsp-admin-notice notice notice-error">';
-		// translators: %s Branding name, free or pro version
-		echo '<h4>' . sprintf( esc_html__( '%s Important Notification', 'social-pug' ), esc_html( $branding ) ) . '</h4>';
-		// translators: %s Branding name, free or pro version
-		echo '<p>' . sprintf( esc_html__( 'As you may already know, Google+ has shut down on April 2nd. As a result, with this latest update, %s no longer supports Google+ functionality.', 'social-pug' ), esc_html( $branding ) ) . '</p>';
-		echo '<p>' . esc_html__( 'Please make sure to verify your settings, your widgets, your shortcodes, and remove any Google+ buttons you may have placed within your website.', 'social-pug' ) . '</p>';
-		echo '<p><a href="' . esc_attr( add_query_arg( [ 'dpsp_admin_notice_google_plus_removal' => 1 ] ) ) . '">' . esc_html__( 'Thank you, I understand.', 'social-pug' ) . '</a></p>';
-		echo '</div>';
-	}
-
-	/**
 	 * Add admin notice to announce the name change.
 	 */
-	// TODO: Update this function to show the name change re: Hubbub from Grow Social Pro
-	function dpsp_admin_notice_grow_name_change() {
+	function dpsp_admin_notice_grow_name_change_hubbub() {
 		// Do not display this notice if user cannot activate plugins
 		if ( ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
 
-		// Don't show this if the plugin has been activated after 30th of November 2019
-		if ( $this->was_first_activation_after( '2019-11-30 00:00:00' ) ) {
+		// Don't show this if the plugin has been activated after December 7, 2023
+		if ( $this->was_first_activation_after( '2023-12-12 00:00:00' ) ) {
 			return;
 		}
 
 		// Do not display this notice for users that have dismissed it
-		if ( '' !== get_user_meta( get_current_user_id(), 'dpsp_admin_notice_grow_name_change', true ) ) {
+		if ( '' !== get_user_meta( get_current_user_id(), 'dpsp_admin_notice_grow_name_change_hubbub', true ) ) {
 			return;
 		}
 
 		// Echo the admin notice
-		echo '<div class="dpsp-admin-notice dpsp-admin-grow-notice notice notice-info">';
-		echo '<div class="notice-img-wrap" >';
-		echo '<img src="' . esc_url( DPSP_PLUGIN_DIR_URL . 'assets/dist/grow-logo-sq-navy.' . DPSP_VERSION . '.png' ) . '" />';
+		echo '<div class="dpsp-admin-notice dpsp-admin-grow-notice notice notice-info" style="height: 300px">';
+		echo '<div class="notice-img-wrap">';
+		echo '<img width="250" height="250" style="float: left;" src="' . esc_url( DPSP_PLUGIN_DIR_URL . 'assets/dist/hubbub-notice-name-image.' . DPSP_VERSION . '.png' ) . '" />';
 		echo '</div>';
 		echo '<div class="notice-text-wrap">';
-		echo '<h4>' . esc_html__( 'Social Pug is now Grow Social by Mediavine!', 'social-pug' ) . '</h4>';
-		echo '<p>' . esc_html__( 'You\'re going to notice some new paint and a new name today and we wanted to let you know what that\'s all about. The short version is that Grow Social by Mediavine is the same plugin you know and love but with a new, larger development team!', 'social-pug' ) . '</p>';
-		echo '<p><a href="https://www.mediavine.com/social-pug-is-now-grow-mediavines-new-social-sharing-buttons-marketplace-more/" target="_blank">' . esc_html__( 'Check out the blog post', 'social-pug' ) . '</a>' . esc_html__( ' for all the details on this development and our exciting plans to continue Growing an already awesome plugin.', 'social-pug' ) . '</p>';
-		echo '<p class="notice-subtext">' . esc_html__( '(Those who are familiar with Mediavine for our full-service ad management, rest assured that this plugin is totally independent of ads and available to anyone and everyone who wants to Grow their social presence.)', 'social-pug' ) . '</p>';
-		echo '<p><a href="' . esc_attr( add_query_arg( [ 'dpsp_admin_notice_grow_name_change' => 1 ] ) ) . '">' . esc_html__( 'Thank you, I understand.', 'social-pug' ) . '</a></p>';
+		echo '<h4>' . esc_html__( 'Grow Social is now Hubbub! 🎉', 'social-pug' ) . '</h4>';
+		echo '<p>' . esc_html__( 'If you updated your Grow Social plugin within the last few days you may have noticed a few things have changed. NerdPress has acquired the plugin from Mediavine, and we\'ve changed the name to Hubbub. We\'ll be making lots of improvements in order to make Hubbub even better for you and your site!', 'social-pug' ) . '</p>';
+		echo '<p><a href="https://www.nerdpress.net/announcing-hubbub/" target="_blank">' . esc_html__( 'Check out our blog post', 'social-pug' ) . '</a>' . esc_html__( ' for more information and answers to frequently asked questions.', 'social-pug' ) . '</p>';
+		echo '<p class="notice-subtext">' . esc_html__( 'At NerdPress, our motto is "WordPress support that feels like family." Our acquisition of Hubbub is one more step towards fulfilling our mission of helping people do what they love, so they can lead richer, more fulfilling lives.', 'social-pug' ) . '</p>';
+		echo '<p><a href="' . $this->dpsp_create_dimiss_notice_admin_url( 'dpsp_admin_notice_grow_name_change_hubbub' ) . '">' . esc_html__( 'Got it, thank you.', 'social-pug' ) . '</a></p>';
 		echo '</div>';
 		echo '</div>';
 	}
 
 	/**
-	 * Add admin notice to announce the deprecation of jQuery JS.
+	 * Create a secure cruft free Admin URL to the current page for dismissing Hubbub notices
+	 * List of known dismissable notices:
+	 * - dpsp_admin_notice_grow_name_change_hubbub
+	 * - dpsp_admin_notice_initial_setup_nag (works differently, see dpsp_admin_notice_dismiss() )
+	 * - deprecated: dpsp_admin_notice_twitter_counts
+	 * - deprecated: dpsp_admin_notice_renew_1
+	 * - deprecated: dpsp_admin_notice_recovery_system
+	 * - deprecated: dpsp_admin_notice_major_update_2_6_0
+	 * - deprecated: dpsp_admin_notice_google_plus_removal
+	 * - deprecated: dpsp_admin_notice_grow_name_change
+	 * - deprecated: dpsp_admin_notice_jquery_deprecation
+	 * TODO: Possibly clear deprecated values from user's database?
 	 */
-	// TODO: Remove this notification
-	function dpsp_admin_notice_jquery_deprecation() {
-		// Do not display this notice if user cannot activate plugins
-		if ( ! current_user_can( 'activate_plugins' ) ) {
-			return;
-		}
 
-		// Don't show this if the plugin has been activated after February 28 2021
-		if ( $this->was_first_activation_after( '2021-02-28 00:00:00' ) ) {
-			return;
-		}
-
-		// Do not display this notice for users that have dismissed it
-		if ( '' !== get_user_meta( get_current_user_id(), 'dpsp_admin_notice_optimized_js', true ) ) {
-			return;
-		}
-
-		$notice =
-			__( '<strong>Your Grow Social Pro by Mediavine JavaScript has been optimized!</strong>', 'social-pug' ) .
-			'</p><p>' .
-			__( 'The Legacy jQuery version of our JavaScript is now deprecated, and all users have been switched to the Optimized JavaScipt. ', 'social-pug' ) .
-			sprintf(
-				// translators: Link to contact Mediavine
-				__( 'If you find an issue with the optimized settings where you need to revert to the jQuery JavaScript, %s. ', 'social-pug' ),
-				'<a href="mailto:support@morehubbub.com">' . __( 'please contact Hubbub Support', 'social-pug' ) . '</a>'
-			) .
-			sprintf(
-				// translators: Link to settings
-				__( 'You can revert the JavaScript so on the %s.', 'social-pug' ),
-				'<a href="' . admin_url( 'admin.php?page=dpsp-settings' ) . '">' . __( 'Grow Settings page under Misc', 'social-pug' ) . '</a>'
-			) .
-			'</p><p>' .
-			__( '<strong>After July 2021, the jQuery JavaScript will be removed completely.</strong>', 'social-pug' ) .
-			'</p><p>' .
-			'<a href="' . esc_attr( add_query_arg( [ 'dpsp_admin_notice_optimized_js' => 1 ] ) ) . '">' . __( 'Thank you, I understand.', 'social-pug' ) . '</a>';
-
-		mv_grow_admin_error_notice( $notice, 'warning dpsp-admin-notice is-dismissible' );
+	function dpsp_create_dimiss_notice_admin_url( $action ) {
+		return esc_attr( add_query_arg( [ '_wpnonce' => wp_create_nonce( 'dpsp_admin_notice_dismiss_' . $action ), 'dpsp_admin_notice_dismiss' => $action ] ), remove_query_arg( ['_wpnonce', 'dpsp_admin_notice_dismiss' ], $_SERVER['REQUEST_URI'] ) );
 	}
 
 	/**
 	 * Add admin notice for initial setup help documentation
 	 */
-	// TODO: Update URL to guide
 	function dpsp_admin_notice_initial_setup_nag() {
 		// Do not display this notice if user cannot activate plugins
 		if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -309,7 +256,7 @@ class Admin_Notices {
 
 		// Echo the admin notice
 		echo '<div class="dpsp-admin-notice notice notice-info">';
-		echo '<a class="notice-dismiss" href="' . esc_attr( add_query_arg( [ 'dpsp_admin_notice_initial_setup_nag' => 1 ] ) ) . '"></a>';
+		echo '<a class="notice-dismiss" href="' . $this->dpsp_create_dimiss_notice_admin_url( 'dpsp_admin_notice_initial_setup_nag' ) . '"></a>';
 		echo '<h4>' . esc_html__( 'Hubbub Notification', 'social-pug' ) . '</h4>';
 		echo '<p>' . esc_html__( 'Would you like help getting started with Hubbub? Click the button below for a step-by-step guide to setting everything up!', 'social-pug' ) . '</p>';
 		echo '<p><a class="dpsp-button-primary" target="_blank" href="https://morehubbub.com/docs/getting-started-with-social-pro/">' . esc_html__( 'Learn how to set up Hubbub', 'social-pug' ) . '</a></p>';
@@ -327,36 +274,16 @@ class Admin_Notices {
 	 * Handle admin notices dismissals.
 	 */
 	function dpsp_admin_notice_dismiss() {
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_twitter_counts' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_twitter_counts', 1, true );
+		if ( ! wp_verify_nonce( filter_input( INPUT_GET, '_wpnonce' ), 'dpsp_admin_notice_dismiss_' . filter_input( INPUT_GET, 'dpsp_admin_notice_dismiss') ) ) {
+			wp_die( 'Sorry, the security token on this URL is invalid. If you believe you have gotten this message in error, please reach out to Hubbub Pro support.' );
 		}
 
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_renew_1' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_renew_1', 1, true );
-		}
+		$notice_to_dismiss = filter_input( INPUT_GET, 'dpsp_admin_notice_dismiss' );
 
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_recovery_system' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_recovery_system', 1, true );
-		}
-
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_major_update_2_6_0' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_major_update_2_6_0', 1, true );
-		}
-
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_google_plus_removal' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_google_plus_removal', 1, true );
-		}
-
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_grow_name_change' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_grow_name_change', 1, true );
-		}
-
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_optimized_js' ) ) ) {
-			add_user_meta( get_current_user_id(), 'dpsp_admin_notice_optimized_js', 1, true );
-		}
-
-		if ( ! empty( filter_input( INPUT_GET, 'dpsp_admin_notice_initial_setup_nag' ) ) ) {
+		if ( $notice_to_dismiss == 'dpsp_admin_notice_initial_setup_nag' ) {
 			update_option( 'dpsp_run_setup_info_nag', 'no' );
+		} else {
+			add_user_meta( get_current_user_id(), $notice_to_dismiss, 1, true );
 		}
 	}
 
