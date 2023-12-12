@@ -207,7 +207,7 @@ class Admin_Notices {
 		}
 
 		// Echo the admin notice
-		echo '<div class="dpsp-admin-notice dpsp-admin-grow-notice notice notice-info" style="height: 300px">';
+		echo '<div class="dpsp-admin-notice dpsp-admin-grow-notice notice notice-info" style="min-height: 300px">';
 		echo '<div class="notice-img-wrap">';
 		echo '<img width="250" height="250" style="float: left;" src="' . esc_url( DPSP_PLUGIN_DIR_URL . 'assets/dist/hubbub-notice-name-image.' . DPSP_VERSION . '.png' ) . '" />';
 		echo '</div>';
@@ -216,7 +216,7 @@ class Admin_Notices {
 		echo '<p>' . esc_html__( 'If you updated your Grow Social plugin within the last few days you may have noticed a few things have changed. NerdPress has acquired the plugin from Mediavine, and we\'ve changed the name to Hubbub. We\'ll be making lots of improvements in order to make Hubbub even better for you and your site!', 'social-pug' ) . '</p>';
 		echo '<p><a href="https://www.nerdpress.net/announcing-hubbub/" target="_blank">' . esc_html__( 'Check out our blog post', 'social-pug' ) . '</a>' . esc_html__( ' for more information and answers to frequently asked questions.', 'social-pug' ) . '</p>';
 		echo '<p class="notice-subtext">' . esc_html__( 'At NerdPress, our motto is "WordPress support that feels like family." Our acquisition of Hubbub is one more step towards fulfilling our mission of helping people do what they love, so they can lead richer, more fulfilling lives.', 'social-pug' ) . '</p>';
-		echo '<p><a href="' . $this->dpsp_create_dimiss_notice_admin_url( 'dpsp_admin_notice_grow_name_change_hubbub' ) . '">' . esc_html__( 'Got it, thank you.', 'social-pug' ) . '</a></p>';
+		echo '<p><a href="' . $this->dpsp_create_dimiss_notice_admin_url( 'dpsp_admin_notice_grow_name_change_hubbub' ) . '">' . esc_html__( 'Awesome - Click to dismiss this notice.', 'social-pug' ) . '</a></p>';
 		echo '</div>';
 		echo '</div>';
 	}

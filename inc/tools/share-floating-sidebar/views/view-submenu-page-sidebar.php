@@ -173,9 +173,6 @@
 
 		</div>
 
-		<?php
-		if ( ! \Social_Pug::is_free() ) {
-			?>
 		<!-- Share Counts -->
 		<div class="dpsp-card">
 
@@ -213,7 +210,6 @@
 			</div>
 
 		</div>
-		<?php } ?>
 
 		<!-- Custom Colors Settings -->
 		<div class="dpsp-card">

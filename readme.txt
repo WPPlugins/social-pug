@@ -64,17 +64,18 @@ We want to reach as many people as possible. Help us translate the plugin in you
 
 = Documentation =
 
-https://morehubbub.com/docs/
+[https://morehubbub.com/docs/](https://morehubbub.com/docs/)
 
 = Website =
 
-https://morehubbub.com/
+[https://morehubbub.com/](https://morehubbub.com/)
 
 == Installation ==
 
 1. Upload the social-pug folder to the '/wp-content/plugins/' directory
 1. Activate the plugin through the 'Plugins' menu in WordPress
-1. Activate each location where you wish the buttons to appear
+1. Choose Hubbub in your WordPress Admin menu and turn on each location where you wish the buttons to appear
+1. Under each tool (e.g. Floating Sidebar) you can choose individual settings
 
 
 == Frequently Asked Questions ==
@@ -85,13 +86,13 @@ We currently support Facebook, Twitter, Pinterest and LinkedIn as social sharing
 
 = Can I customize the social information that is being shared on social media? =
 
-By default Grow Social will use the post's title and featured image to populate what is being shared on the social platforms. If you wish to have full control on what gets shared when a visitor uses the social sharing buttons, please visit our website and check out Grow Social Pro.
+Hubbub Lite will use the post's title and featured image to populate what is being shared on social platforms. Hubbub Pro gives publishers full control of the exact text and images that are shared. Please visit our website and check out Hubbub Pro.
 
 = Will your social sharing plugin slow down my website? =
 
-No. Grow Social is a lightweight plugin that was built with efficiency in mind. Unlike other social sharing plugins, Grow Social will not slow down your website.
+No. Hubbub Lite and Pro are lightweight and built with efficiency in mind. And we will continue to work hard at making Hubbub speedy and reliable.
 
-= Can I place the social share buttons only on posts and pages? =
+= Can I only place the social share buttons on posts and pages? =
 
 You can place both the inline social share buttons and the floating sidebar social sharing buttons on any custom post type that your WordPress installation has registered. You are not limited to only posts and pages.
 
@@ -106,10 +107,14 @@ You can place both the inline social share buttons and the floating sidebar soci
 == Changelog ==
 This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https://morehubbub.com/changelog).
 
+= 1.30.2 =
+* December 12, 2023
+* Fix: Share count settings restored for floating sidebar and inline content tools.
+
 = 1.30.1 =
 * December 11, 2023
 * Fix: Fixed a security vulnerability. Thanks to Abdi Pranata for reporting it.
-* New: Technical requirements have increased to at least WordPress 5.3. 
+* New: Technical requirements have increased to at least WordPress 5.3.
 
 = 1.30.0 =
 * New: Rebranded from Grow Social to Hubbub (for more information [read our blog post](https://www.nerdpress.net/announcing-hubbub/))
@@ -130,7 +135,7 @@ This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https:
 * Fix inline content buttons not showing up before WPRM Jump to Recipe
 * Fix Grow bookmark button not saving state
 * Fix checking requirements on older WordPress versions causing fatal error
-* Remove share counts
+* Remove share counts (added back in Hubbub Lite 1.30.2)
 
 = 1.19.2 =
 * FEATURE: Add notice of Share Count Removal
@@ -375,5 +380,8 @@ This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https:
 
 == Upgrade Notice ==
 
+= 1.30.2 =
+Patches a security vulnerability (1.30.1) and restores share count settings.
+
 = 1.30.0 =
-* New: NerdPress has acquired Grow Social from Mediavine. Read our blog post: https://www.nerdpress.net/announcing-hubbub/
+* New: NerdPress has acquired Grow Social from Mediavine. Read our blog post: [https://www.nerdpress.net/announcing-hubbub/](https://www.nerdpress.net/announcing-hubbub/)

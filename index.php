@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:         Hubbub Lite (formerly Grow Social Pro)
+ * Plugin Name:         Hubbub Lite (formerly Grow Social)
  * Plugin URI:          https://morehubbub.com/
  * Description:         Add beautiful social sharing buttons to your posts, pages and custom post types.
- * Version:             1.30.1
+ * Version:             1.30.2
 
  * Requires at least:   5.3
  * Requires PHP:        7.1
