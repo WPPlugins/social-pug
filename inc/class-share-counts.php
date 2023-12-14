@@ -258,9 +258,6 @@ class Share_Counts extends \Social_Pug {
 	 * @return bool
 	 */
 	public static function are_counts_enabled() : bool {
-		if ( \Social_Pug::is_free() ) {
-			return false;
-		}
 		// Get all Tools
 		$tools = Toolkit::get_instance()->get_all();
 

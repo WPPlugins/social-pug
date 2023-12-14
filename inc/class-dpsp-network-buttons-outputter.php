@@ -293,9 +293,6 @@ class DPSP_Network_Buttons_Outputter {
 	 * @return bool
 	 */
 	private static function should_count_show( array $settings, string $network_slug, int $network_shares ) : bool {
-		if ( \Social_Pug::is_free() ) {
-			return false;
-		}
 		if ( ! isset( $settings['display']['show_count'] ) ) {
 			// Settings are not set for showing count
 			return false;

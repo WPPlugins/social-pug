@@ -107,6 +107,11 @@ You can place both the inline social share buttons and the floating sidebar soci
 == Changelog ==
 This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https://morehubbub.com/changelog).
 
+= 1.30.3 =
+* December 14, 2023
+* Fix: Share counts will now display by network as well as total numbers
+* Fix: Individual share counts increment properly again
+
 = 1.30.2 =
 * December 12, 2023
 * Fix: Share count settings restored for floating sidebar and inline content tools.
@@ -380,8 +385,5 @@ This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https:
 
 == Upgrade Notice ==
 
-= 1.30.2 =
-Patches a security vulnerability (1.30.1) and restores share count settings.
-
-= 1.30.0 =
-* New: NerdPress has acquired Grow Social from Mediavine. Read our blog post: [https://www.nerdpress.net/announcing-hubbub/](https://www.nerdpress.net/announcing-hubbub/)
+= 1.30.3 =
+Patches a security vulnerability (included in 1.30.1) and restores share count settings and views.
