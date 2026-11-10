@@ -22,6 +22,7 @@ class DPSP_Network_Buttons_Outputter {
 		'network_label'     => '',
 		'network_shares'    => 0,
 		'show_labels'       => true,
+		'show_labels_mobile' => true,
 		'show_share_counts' => true,
 	];
 
@@ -43,7 +44,7 @@ class DPSP_Network_Buttons_Outputter {
 		}
 		$data['post_details'] = self::get_post_details( $data );
 		// Start concatenating the output
-		$output = '<ul class="' . self::make_wrapper_classes( $data['settings'], $data['action'], $data['location'] ) . '" ' . Critical_Styles::get( 'button-list-wrapper', $location ) . '>';
+		$output = '<ul class="' . esc_attr( self::make_wrapper_classes( $data['settings'], $data['action'], $data['location'] ) ) . '" ' . Critical_Styles::get( 'button-list-wrapper', $location ) . '>';
 
 		// Array position for css classes, start off with first
 		$array_position = [ 'first' ];
@@ -51,6 +52,7 @@ class DPSP_Network_Buttons_Outputter {
 		end( $data['settings']['networks'] );
 		$last_key = key( $data['settings']['networks'] );
 		$networks = Networks::get_instance();
+		
 		foreach ( $data['settings']['networks'] as $network_slug => $network_data ) {
 			// Check if we are at the last position to for the css class
 			if ( $last_key === $network_slug ) {
@@ -105,7 +107,7 @@ class DPSP_Network_Buttons_Outputter {
 		}
 
 		// Get custom sharable content ( custom tweet, pinterest image and pinterest description )
-		$share_options = dpsp_maybe_unserialize( get_post_meta( $post_obj->ID, 'dpsp_share_options', true ) );
+		$share_options = dpsp_maybe_convert_post_meta_to_json( $post_obj->ID, 'dpsp_share_options', true );
 
 		if ( ! empty( $share_options['custom_tweet'] ) ) {
 			$post_details['custom_tweet'] = $share_options['custom_tweet'];
@@ -143,7 +145,7 @@ class DPSP_Network_Buttons_Outputter {
 		if ( ! empty( $location ) ) {
 			$wrapper_classes[] = 'dpsp-networks-btns-' . str_replace( '_', '-', $location );
 		}
-		$wrapper_classes[] = ( isset( $settings['display']['column_count'] ) ? 'dpsp-column-' . $settings['display']['column_count'] : '' );
+		$wrapper_classes[] = ( isset( $settings['display']['column_count'] ) ? 'dpsp-column-' . sanitize_html_class( $settings['display']['column_count'] ) : '' );
 		$wrapper_classes[] = ( isset( $settings['display']['icon_animation'] ) ? 'dpsp-has-button-icon-animation' : '' );
 
 		return implode( ' ', $wrapper_classes );
@@ -173,6 +175,7 @@ class DPSP_Network_Buttons_Outputter {
 
 		$button_data['show_share_counts'] = self::should_count_show( $data['settings'], $slug, ! empty( $data['post_details']['networks_shares_unfiltered'][ $slug ] ) && is_int($data['post_details']['networks_shares_unfiltered'][ $slug ]) ? $data['post_details']['networks_shares_unfiltered'][ $slug ] : 0 );
 		$button_data['show_labels']       = self::should_label_show( $data['settings'] );
+		$button_data['show_labels_mobile']       = self::should_label_show_mobile( $data['settings'] );
 
 		// Get the link of the button
 		$network_share_link = 'share' === $data['action'] ? self::get_button_share_link( $slug, $data ) : self::get_button_follow_link( $slug );
@@ -189,15 +192,26 @@ class DPSP_Network_Buttons_Outputter {
 		}
 		$button_data['button_classes'][] = $button_data['show_labels'] ? 'dpsp-has-label' : '';
 
+		$button_data['button_classes'][] = ! $button_data['show_labels_mobile'] ? 'dpsp-has-label-mobile' : '';
+
 		// Filter the button classes
 		$button_data['button_classes'] = apply_filters( 'dpsp_button_classes', $button_data['button_classes'], $data['location'], $button_data['network_shares'] );
 		$button_data['button_classes'] = esc_attr( implode( ' ', array_filter( $button_data['button_classes'] ) ) );
 
 		// Load pinterest and grow as a button when no href value is used
-		if ( ( 'pinterest' === $slug || 'grow' === $slug ) && 'share' === $data['action'] ) {
+		if ( ( 'pinterest' === $slug || 'grow' === $slug || 'mastodon' === $slug || 'messenger' === $slug ) && 'share' === $data['action'] ) {
 			$button_data['tag']            = 'button';
-			$button_data['href_attribute'] = 'data-href="' . $network_share_link . '"';
+			$button_data['href_attribute'] = 'data-href="' . esc_url( $network_share_link ) . '"';
 		} else {
+
+			if ( 'twitter' === $slug || 'x' === $slug ) { // See GH #1844
+				$network_share_link = 'mailto:'.$network_share_link;
+				$network_share_link = esc_url( $network_share_link );
+				$network_share_link = str_replace( 'mailto:', '', $network_share_link );
+			} else {
+				$network_share_link = esc_url( $network_share_link );
+			}
+
 			$button_data['tag']            = 'a';
 			$button_data['href_attribute'] = 'href="' . $network_share_link . '"';
 		}
@@ -302,7 +316,7 @@ class DPSP_Network_Buttons_Outputter {
 			// Network doesn't support share counts
 			return false;
 		}
-		if ( ! ( 0 < intval( $network_shares ) ) ) {
+		if ( 0 == intval( $network_shares ) ) {
 			//Shares are not more than zero
 			return false;
 		}
@@ -326,6 +340,16 @@ class DPSP_Network_Buttons_Outputter {
 	 */
 	private static function should_label_show( $settings ) {
 		return isset( $settings['display']['show_labels'] );
+	}
+
+	/**
+	 * Determine if the label for a button should show on mobile
+	 *
+	 * @param array $settings Array of settings for this location
+	 * @return bool
+	 */
+	private static function should_label_show_mobile( $settings ) {
+		return isset( $settings['display']['show_labels_mobile'] );
 	}
 
 	/**
@@ -359,8 +383,6 @@ class DPSP_Network_Buttons_Outputter {
 			if ( ! empty( $data['post_details']['post_custom_image_pinterest'] ) ) {
 				$post_image = $data['post_details']['post_custom_image_pinterest'];
 			}
-		} elseif ( 'yummly' === $network_slug ) {
-			$post_image = $data['post_details']['post_featured_image_url'];
 		}
 
 		// Filter values before getting the share links
@@ -381,7 +403,7 @@ class DPSP_Network_Buttons_Outputter {
 		$pinterest_description = '';
 
 		$post_obj      = dpsp_get_current_post();
-		$share_options = dpsp_maybe_unserialize( get_post_meta( $post_obj->ID, 'dpsp_share_options', true ) );
+		$share_options = dpsp_maybe_convert_post_meta_to_json( $post_obj->ID, 'dpsp_share_options', true );
 
 		// Set the custom Pinterest description of the post if it exists
 		if ( ! empty( $share_options['custom_description_pinterest'] ) ) {

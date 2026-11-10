@@ -16,7 +16,7 @@ class HTTP_Client_Exception extends Exception {
 	 * @param int            $code     The Exception code.
 	 * @param Throwable|null $previous The previous throwable used for the exception chaining.
 	 */
-	public function __construct( $message = '', $code = 400, Throwable $previous = null ) {
+	public function __construct( $message = '', $code = 400, ?Throwable $previous = null ) {
 		parent::__construct( $message, $code, $previous );
 	}
 }

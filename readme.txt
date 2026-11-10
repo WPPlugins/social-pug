@@ -1,100 +1,106 @@
-=== Hubbub Lite (formerly Grow Social) ===
-Contributors: eatingrules, cdevroe, Mediavine, iova.mihai
-Tags: social share, social sharing, social sharing buttons, social share buttons, social, social media, social share icon, social share counts, social sharing icon
+=== Hubbub Lite - Fast, free social sharing and follow buttons ===
+Contributors: eatingrules, cdevroe, nerdpressteam, iova.mihai
+Tags: social share, social sharing, social media, social network, social buttons
 Requires at least: 5.3
-Tested up to: 6.4
-Requires PHP: 7.1
-Stable tag: trunk
+Tested up to: 7.1
+Requires PHP: 7.2.24
+Stable tag: 1.36.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-The best social sharing plugin for your WordPress website and the only social sharing plugin you will ever need.
+Your content is worth sharing. Let's makes it easier!
 
 == Description ==
 
-New: NerdPress has acquired Grow Social from Mediavine. [Read our blog post](https://www.nerdpress.net/announcing-hubbub/)
+**Your content is worth sharing. Let’s make it easier.**
 
-**The Best Looking Social Sharing Buttons**
+Hubbub gives you simple, customizable social share and follow buttons that work right out of the box. No coding, no clutter. Just an easy way for visitors to share your content to tons of popular social media platforms, like Facebook, Pinterest, X, Threads, and more. Unlock additional growth features when you register for free or upgrade.
 
-Hubbub (formerly Grow Social by Mediavine) is one of the easiest to use social sharing plugins available. It lets you add highly customizable social share buttons that will integrate beautifully with your website's design, leading to increased interactions and social media shares.
+= What’s in Hubbub Lite: =
 
-The free version of the plugin comes with five of the biggest social media platforms, mainly Facebook, Twitter, Pinterest and LinkedIn.
+**⏩️ [Add social share buttons](https://morehubbub.com/share-buttons/):** Above your content, below your content. Add social share buttons wherever they make the most sense.
 
-For each social media platform you can customize the social share button to your liking. You can choose to have a simple social media icon share button, a share button with a bold label to catch the eye and even social sharing buttons with social share counts, so that you visitors have social media proof.
+**📍 Floating social share sidebar:** A tidy little toolbar that sticks with your readers as they scroll.
 
-You can place the social sharing buttons before and after the post content or have them follow your readers as they scroll up and down the page, in the form of a social media floating sidebar.
+**📊 Show off your share counts:** Social proof that shows visitors how many people love your content.
 
-**Social Share Count**: Display the posts social share count **( including Twitter )** to provide social media proof and increase your website's credibility.
+**🖼️ Crisp social icons**: Hubbub uses SVG icons so everything looks clean and sharp, on every screen, in every size.
 
-**Social Share Buttons Locations**: You can place the social sharing buttons in 4 different locations of your website. You can opt in to display them before and/or after the content of your posts on whichever post type you want. Also you can choose to display the social share buttons in a floating sidebar that follows the user as he/she scrolls the page. The floating sidebar can be placed on the left or on the right side of the screen.
+**📈 [Engagement Stats dashboard](https://morehubbub.com/dashboard/)** – Get a quick look at the most-shared content across your entire site. Plus, find out how many times your content has been saved by email when you get Hubbub Pro+!
 
-= Main Features =
-* **Before and After Content Social Share Buttons** - Place the social share buttons right before your content, after your content or both
-* **Floating Sidebar Social Share Buttons** - Make the social share buttons follow the user as he/she scrolls up and down your webpage by adding floating buttons on the left or right side of the screen
-* **Social Share Counts and Total Share Counts** - Display social share counts for all social media networks, including Twitter
-* **Editable Button Labels** - Edit the labels that appear in the share buttons, to maximize your engagement
-* **Retina Ready Sharp Share Icons** - Grow Social by Mediavine uses an icon font to display the best looking social media icons on any screen
+= Unlock Hubbub Lite for even more features, free! =
 
-= Premium Features =
-* **10+ Social Media Networks more** - Reach more people by adding any of the following social share networks Reddit, VK, Yummly, WhatsApp, Buffer, Telegram, Flipboard, Pocket, Tumblr and Email
-* **Mobile Sticky Footer Social Share Buttons** - Your website needs to be mobile ready and Grow Social by Mediavine is here to help
-* **Pop-Up Social Share Buttons** - Trigger a pop-up with the social sharing buttons when a user does an action 
-* **Custom Button Colors and Hover Colors** - The social networks colors are beautiful, but you don't have to limit yourself. Add any color to your social share buttons to match your website's design.
-* **Shortcode for Social Share Buttons** - Place the buttons anywhere in your template files or the body of your content with the [mv_grow_share] shortcode
-* **Link Shortening through Bitly** - Hide long URL's behind their shorter version with the Bitly integration
-* **Google Analytics UTM tracking** - Track the source of your incoming traffic with the help of the Google Analytics UTM parameters
-* **Social Media Follow Buttons Widget** - Place social media follow buttons for the following social media networks: Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly and Behance. Use the [mv_grow_follow] shortcode to place the follow buttons anywere in your template files
-* **Sharable Quotes ( Click to Tweet ) Feature** - Let your readers easily share a custom tweet with just one click
-* **Top Social Media Shared Posts Widget** - Want to showcase your most social shared articles? No problem. You can use this widget in any widget area to add your top shared posts
-* **Import / Export Settings** - Move all the settings from one website to another with just a few clicks
+**Register your copy of Hubbub Lite and get the following features:**
 
-= Powerful Social Sharing Features =
+**🌐 17+ more platforms for sharing:** Flipboard, Threads, Reddit, WhatsApp, Tumblr, and more (including email sharing).
 
-**Social Proof**
-Display social sharing counts for each social media network, for positive social media proof.
+📥 [**Follow buttons**](https://morehubbub.com/dashboard/)**:** Grow your followers on other platforms by linking your audience directly to Instagram, YouTube, Twitch, Behance, Apple Podcasts, Spotify and more.
 
-**Click to Tweet**
-Let your users share your posts on Twitter with just one click.
+= What’s in Hubbub Pro when you’re ready for more =
 
-**Social Media Custom Content**
-Customize the social media images and descriptions that your users share on their social media profiles.
+**📍 Additional Pinterest options:** Get specific with how your audience shares your content to Pinterest using hidden images, image hover buttons, and more.
 
-= Help us Translate =
-We want to reach as many people as possible. Help us translate the plugin in your language and get a 20% discount code for your premium purchases. Contact us here: support@morehubbub.com
+**📸 Control your social previews:** Customize the titles, descriptions, and images that show up when someone shares your post.
 
-= Documentation =
+**📱 Sticky mobile footer bar:** Buttons stay right where readers can tap them, perfect for readers on mobile devices.
 
-[https://morehubbub.com/docs/](https://morehubbub.com/docs/)
+**🎯 Pop-up share buttons:**  Trigger a sharing pop-up based on actions or timing (it’s subtle, not spammy).
 
-= Website =
+**📈 Show off your most-shared posts:** Add a widget that spotlights your most-shared content, automatically.
 
-[https://morehubbub.com/](https://morehubbub.com/)
+**👋 Best-in-class support:** Provided by the [helpful team of Nerds at NerdPress](https://www.nerdpress.net/).
+
+**And more!**
+
+= What’s in Hubbub Pro+ when you’re ready to go beyond Pro =
+
+**📧 [Save This](https://morehubbub.com/save-this/):** Grow your mailing list by inserting a highly customizable form into your content so visitors can save your content to their inbox.
+
+**🔍 [Find & Fix](https://morehubbub.com/find-and-fix/)**: See which blog posts are missing social sharing info and quickly update them without opening the full post.
+
+💡 [Learn more about Hubbub Pro and Pro+](https://morehubbub.com/)
+
+= Website and Documentation =
+
+* [Visit morehubbub.com](https://morehubbub.com/)
+* [Hubbub Support docs](https://morehubbub.com/docs/)
+
+Made with ❤️ and ☕ by [NerdPress](https://www.nerdpress.net/).
 
 == Installation ==
 
 1. Upload the social-pug folder to the '/wp-content/plugins/' directory
 1. Activate the plugin through the 'Plugins' menu in WordPress
-1. Choose Hubbub in your WordPress Admin menu and turn on each location where you wish the buttons to appear
+1. Choose Hubbub in your WordPress Admin menu and turn on each tool where you wish the buttons to appear
 1. Under each tool (e.g. Floating Sidebar) you can choose individual settings
+1. Need help? We have [support docs](https://morehubbub.com/docs/) to help you
 
 
 == Frequently Asked Questions ==
 
 = What social sharing buttons are supported? =
 
-We currently support Facebook, Twitter, Pinterest and LinkedIn as social sharing buttons in the free version. The Pro version adds many more social media networks for both social sharing and social follow.
+We currently support Facebook, Twitter, Pinterest and LinkedIn as social sharing buttons in Hubbub Lite. Hubbub Pro adds many more social media networks.
 
 = Can I customize the social information that is being shared on social media? =
 
-Hubbub Lite will use the post's title and featured image to populate what is being shared on social platforms. Hubbub Pro gives publishers full control of the exact text and images that are shared. Please visit our website and check out Hubbub Pro.
+Hubbub Lite will use the post's title and featured image to populate what is being shared on social platforms. Hubbub Pro gives publishers full control of the exact text and images that are shared. Please [visit our website](https://morehubbub.com/) and check out Hubbub Pro.
 
 = Will your social sharing plugin slow down my website? =
 
-No. Hubbub Lite and Pro are lightweight and built with efficiency in mind. And we will continue to work hard at making Hubbub speedy and reliable.
+No. Both Hubbub Lite and Pro are lightweight and built with efficiency in mind. And we will continue to work hard at making Hubbub speedy and reliable.
 
-= Can I only place the social share buttons on posts and pages? =
+= Can I place the social share buttons on custom post types? =
 
-You can place both the inline social share buttons and the floating sidebar social sharing buttons on any custom post type that your WordPress installation has registered. You are not limited to only posts and pages.
+Yes! You can place social share buttons on any custom post type that your WordPress installation has registered.
+
+= Can I import my data from other social sharing plugins? =
+
+Hubbub Pro has additional add-ons for migrating data from a few popular alternative plugins. Please see our website for the latest plugins we support.
+
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the Social Pug plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/9e5fb428-6e27-4a14-a57f-f4943e33ecb7). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 
 == Screenshots ==
@@ -105,7 +111,132 @@ You can place both the inline social share buttons and the floating sidebar soci
 
 
 == Changelog ==
-This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https://morehubbub.com/changelog).
+This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https://morehubbub.com/changelog/).
+
+= 1.36.3.2 =
+* November 10, 2026
+* Security: Share links and the Top Shared Posts widget no longer include text from password-protected posts.
+* Security: Added permission checks when registering Hubbub Lite and when turning tools on or off.
+* Fix: A fatal error when share counts were stored in a persistent object cache.
+* Fix: The Hubbub link in the WordPress admin command list now opens the Hubbub dashboard.
+* Fix: PHP deprecation notices on PHP 8.1 and 8.4.
+
+= 1.36.3.1 =
+* July 23, 2026
+* Security: Fixed a cross-site scripting vulnerability in the share shortcode.
+
+= 1.36.3 =
+* December 9, 2025
+* Fix: Addressed two PHP warnings.
+
+= 1.36.2 =
+* December 2, 2025
+* Fix: Circle and Rounded shape option on Inline Content Tool.
+* Fix: A change with libxml 2.14+ that caused an XML comment to be displayed (thanks for the help, [Deep Roots](https://deeprootshosting.com)!).
+* Tested up to WordPress 6.9
+
+= 1.36.1 =
+* November 4, 2025
+* New: Updated colors to match the NerdPress brand. :-) 
+* Fixes CVE-2025-12471. Our thanks to LionTree via WordFence.
+* Improvement: Share Count settings are more clear.
+* Improvement: Reduced CSS for faster load time.
+* Other fixes and improvements.
+
+= 1.36.0 =
+* October 6, 2025
+* New: Unlock all Sharing and Follow Buttons by registering your copy of Hubbub Lite for free!
+* Improvement: Added Aria labels to Pinterest Sharing Button.
+* Other fixes and adjustments including those related to _load_textdomain and Trellis theme and child themes.
+
+= 1.35.2 =
+* September 26, 2025
+* Fixes CVE-2025-58007. Our thanks to Que Thanh Tuan.
+
+= 1.35.1 =
+* July 2, 2025
+* Improvement: Engagement Stats supports Custom Post Types.
+* New: Added a filter `dpsp_filter_dashboard_post_types` to remove any Custom Post Types from dashboard features. [See filters](https://morehubbub.com/docs/hubbub-filters/).
+* Improvement: Several UI improvements to the new dashboard.
+* Other fixes and adjustments including those related to PHP 8.x.
+
+= 1.35.0 =
+* May 20, 2025
+- New: [Dashboard](https://morehubbub.com/dashboard/)! Quickly view the latest Hubbub news, share counts from all posts, and [Save This](https://morehubbub.com/save-this/) counts (Pro+ only).
+- Improvement: Better default settings for new users.
+- Improvement: Better compatiblity with similar third-party plugins.
+
+= 1.34.8 =
+* October 23, 2024
+* Fix: An issue with the plugin deactivation link.
+
+= 1.34.7 =
+* October 7, 2024
+* Fix: An issue with displaying individual share counts when setting a minumum.
+
+= 1.34.6 = 
+* October 2, 2024
+* Fix: An issue with total share counts.
+
+= 1.34.4 =
+* October 2, 2024
+* Fix: Possible XSS vulnerability in custom network labels. Thanks to Artykom K. for responsible disclosure.
+* Removed third-party plugin updater.
+
+= 1.34.3 =
+* July 16, 2024
+* Improvement: Better compatibility with the Feast plugin.
+* New Admin Notice: [Save This](https://morehubbub.com/save-this/) launches! A brand-new website growth tool has been added to Hubbub Pro. Learn more at [https://morehubbub.com/save-this/](https://morehubbub.com/save-this/)
+
+= 1.34.2 =
+* May 28, 2024
+* Fix: Several links to support docs in the header of each Hubbub settings page.
+* Other updates and improvements.
+
+= 1.34.1 = 
+* May 14, 2024
+* Fix: Fixed an issue with some sharing buttons not working properly.
+
+= 1.34.0 =
+* May 14, 2024
+* New: An option to show/hide button labels on desktop and mobile on the Inline Content Tool. Also available as an argument via the [hubbub_share] shortcode.
+* Improvement: Better compatibility with WP Rocket.
+* Improvement: Better compatibility with Cloudflare's Rocket Loader.
+* Fix: Clearing WP Rocket's cache clearing sometimes caused an error on hosts with PHP Warnings turned on.
+* Fix: Better compatibility with PHP 8.x.
+* Fix: Hubbub no longer includes a SPAN if the sharing tools are inactive or not enabled for the current post type.
+* Fix: Fixed an issue with share counts saving properly. Thanks Daniela!
+
+= 1.33.2 =
+* March 27, 2024
+* Improvement: Modernized how we store metadata which removed a potential third-party POP Chain vulnerability. Thanks to Wordfence for working with us.
+
+= 1.33.1 =
+* March 6, 2024
+* Fix: Fixed an issue where Open Graph tags would be included on password protected posts prior to viewer authentication as reported by WPScan.
+* Removed Google Fonts.
+
+= 1.33.0 =
+* January 31, 2024
+* New: Hubbub is quieter than ever. Admin Notices no longer appear on all WordPress Admin pages.
+* New: Hubbub menu badge. The Hubbub menu badge will let you know if you have any notifications that need attention.
+* Removed "formerly Grow Social" from the plugin's name and title bar. Shoutout to our friends at Mediavine!
+* Minor improvements to user interface and messaging.
+
+= 1.32.0 =
+* January 4, 2024
+* New: Twitter renamed to X and added X branding.  (Want to keep the old-school Twitter Icons? [Upgrade to Hubbub Pro](https://morehubbub.com/)!)
+* Fix: Fixed a potential XSS vulnerability as first reported to WPScan.
+* New: Hubbub version information now included in a meta tag to help with customer support.
+
+= 1.31.1 =
+* December 20, 2023
+* New: Hello Hubbub Lite blue! Hubbub Lite now has its own distinct style, to help distinguish it from Hubbub Pro.
+* Fix: Sharing by email now puts the page's title as the Subject line and the page's URL as the body of the message.
+* Fix: Share count options label is now more clear.
+* Fix: Filenames for JavaScript and CSS files within the plugin are now more cache-friendly. More updates for cache reliability coming soon!
+
+Important: If you have odd issues after updating, please clear all caches for your site and in your personal web browser. If you use WP Rocket's "Remove Unused CSS" feature, go to WP Rocket > Clear Unused CSS and then wait a few minutes while it rebuilds your files. If you aren't sure what caching you use, please contact your web host or post in [the support forums](https://wordpress.org/support/plugin/social-pug/).
 
 = 1.30.3 =
 * December 14, 2023
@@ -385,5 +516,5 @@ This changelog is for Hubbub Lite. Here is [the changelog for Hubbub Pro](https:
 
 == Upgrade Notice ==
 
-= 1.30.3 =
-Patches a security vulnerability (included in 1.30.1) and restores share count settings and views.
+= 1.33.1 =
+All of our updates include important bug fixes and security improvements. Please keep Hubbub Lite up-to-date.

@@ -10,7 +10,7 @@ exit;
 <!-- Feedback form button -->
 <div id="dpsp-feedback-button" class="dpsp-inactive">
 
-	<img src="<?php echo esc_url( DPSP_PLUGIN_DIR_URL . 'inc/admin/feedback-form/assets/src/img/corgi-100x100.png' ); ?>" />
+	<img src="<?php echo esc_url( DPSP_PLUGIN_DIR_URL . 'inc/admin/feedback-form/assets/src/img/corgi-100x100.png?' . DPSP_VERSION ); ?>" />
 	<span class="dpsp-close dashicons dashicons-no-alt"></span>
 
 </div>
@@ -22,7 +22,7 @@ exit;
 	<div id="dpsp-feedback-form-header">
 
 		<div id="dpsp-feedback-form-header-image">
-			<img src="<?php echo esc_url( DPSP_PLUGIN_DIR_URL . 'inc/admin/feedback-form/assets/src/img/corgi-100x100.png' ); ?>" />
+			<img src="<?php echo esc_url( DPSP_PLUGIN_DIR_URL . 'inc/admin/feedback-form/assets/src/img/corgi-100x100.png?' . DPSP_VERSION ); ?>" />
 		</div>
 
 		<strong><?php esc_html_e( "I'm here to help", 'social-pug' ); ?></strong>

@@ -3,7 +3,7 @@
         'name' => 'mediavine/mediavine-grow-pro',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'c77fbc9d114a6409e3c9c2985d5ba94f5a3d9632',
+        'reference' => '10fe59a1237565698d31b60b0f684c8db3761d9f',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'mediavine/mediavine-grow-pro' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'c77fbc9d114a6409e3c9c2985d5ba94f5a3d9632',
+            'reference' => '10fe59a1237565698d31b60b0f684c8db3761d9f',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -90,7 +90,9 @@ function dpsp_is_location_displayable( $location_slug ) {
 	$return = true;
 
 	// Get saved settings for the location
-	$settings = dpsp_get_location_settings( $location_slug );
+	// TODO: Make this more robust so that as we add tools, we don't need "location" in the slug
+	// This was modified for save this
+	$settings = ( $location_slug == 'email_save_this' ) ? get_option( 'dpsp_' . $location_slug ) : dpsp_get_location_settings( $location_slug );
 
 	if ( empty( $settings ) ) {
 		$return = false;
@@ -294,7 +296,13 @@ function dpsp_get_back_end_display_option( string $option_name ) : array {
  * @return string
  *
  */
-function dpsp_get_network_share_link( string $network_slug = '', string $post_url = null, string $post_title = null, string $post_description = null, string $post_image = null ) : string {
+function dpsp_get_network_share_link( 
+	string $network_slug = '',
+	?string $post_url = null, 
+	?string $post_title = null, 
+	?string $post_description = null,
+	?string $post_image = null ) : string {
+	
 	if ( empty( $network_slug ) ) {
 		return '';
 	}
@@ -431,11 +439,16 @@ function dpsp_default_settings() {
 
 		// General settings for all locations
 		$location_settings = [
-			'networks'          => [],
+			'networks'          => [
+				'facebook' 		=> ['label' => 'Facebook'],
+				'pinterest'  	=> ['label' => 'Pinterest'],
+				'email'  		=> ['label' => 'Email']
+			],
 			'button_style'      => 1,
 			'display'           => [
 				'shape' => 'rectangular',
 				'size'  => 'medium',
+				'spacing' => 'yes',
 			],
 			'post_type_display' => [
 				'post',
@@ -453,7 +466,9 @@ function dpsp_default_settings() {
 				$location_settings['display']['position']       = 'top';
 				$location_settings['display']['column_count']   = 'auto';
 				$location_settings['display']['icon_animation'] = 'yes';
+				$location_settings['display']['show_mobile']    = 'yes';
 				$location_settings['display']['show_labels']    = 'yes';
+				$location_settings['display']['show_labels_mobile']    = 'no';
 				break;
 
 			case 'sticky_bar':
@@ -468,12 +483,14 @@ function dpsp_default_settings() {
 			case 'pop_up':
 				$location_settings['display']['icon_animation'] = 'yes';
 				$location_settings['display']['show_labels']    = 'yes';
+				$location_settings['display']['show_labels_mobile']    = 'yes';
 				$location_settings['display']['title']          = __( 'Sharing is Caring', 'social-pug' );
-				$location_settings['display']['message']        = __( 'Help spread the word. You\'re awesome for doing it!', 'social-pug' );
+				$location_settings['display']['message']        = __( 'Help spread the word. Thank you!', 'social-pug' );
 				break;
 
 			case 'follow_widget':
 				$location_settings['display']['show_labels'] = 'yes';
+				$location_settings['display']['show_labels_mobile']    = 'yes';
 				$location_settings['display']['show_mobile'] = 'yes';
 				break;
 
@@ -482,58 +499,6 @@ function dpsp_default_settings() {
 		// Update option with values
 		update_option( 'dpsp_location_' . $location, $location_settings );
 	}
-}
-
-/**
- * Connects to DevPups to return the status of the serial key.
- */
-function dpsp_get_serial_key_status( $serial = '' ) {
-	// @TODO Determine if this function is still needed and delete if not
-	// Get serial from settings if the serial is not passed
-	if ( empty( $serial ) ) {
-		$dpsp_settings = Mediavine\Grow\Settings::get_setting( 'dpsp_settings' );
-		$serial        = ( isset( $dpsp_settings['product_serial'] ) ? $dpsp_settings['product_serial'] : '' );
-	}
-
-	if ( empty( $serial ) ) {
-		return null;
-	}
-
-	// Make request
-	$request = wp_remote_get(
-		add_query_arg(
-			[
-				'serial' => $serial,
-				'action' => 'check_serial',
-			],
-			'http://updates.devpups.com'
-		),
-		[ 'timeout' => 30 ]
-	);
-
-	if ( is_wp_error( $request ) ) {
-		$request = wp_remote_get(
-			add_query_arg(
-				[
-					'serial' => $serial,
-					'action' => 'check_serial',
-				],
-				'http://updates.devpups.com'
-			),
-			[
-				'timeout'   => 30,
-				'sslverify' => false,
-			]
-		);
-	}
-
-	if ( ( 200 === $request['response']['code'] ) && ! is_wp_error( $request ) && isset( $request['response']['code'] ) ) {
-		$serial_status = trim( $request['body'] );
-
-		return $serial_status;
-	}
-
-	return null;
 }
 
 /**
@@ -553,7 +518,7 @@ function dpsp_post_location_overwrite_option( $return, $location_slug, $settings
 	}
 
 	// Pull share options meta data
-	$share_options = dpsp_maybe_unserialize( get_post_meta( $post_obj->ID, 'dpsp_share_options', true ) );
+	$share_options = dpsp_maybe_convert_post_meta_to_json( $post_obj->ID, 'dpsp_share_options', true );
 
 	if ( ! empty( $share_options['locations_overwrite'] ) && is_array( $share_options['locations_overwrite'] ) && in_array( $location_slug, $share_options['locations_overwrite'], true ) ) {
 		return false;
@@ -683,7 +648,9 @@ function dpsp_get_svg_icon_output( $slug ) {
 }
 
 /**
- * Attempts to recursively unserialize the given value.
+ * 
+ * Deprecated March 2024
+ * Old description: Attempts to recursively unserialize the given value.
  *
  * @param mixed $value
  * @return mixed
@@ -700,6 +667,52 @@ function dpsp_maybe_unserialize( $value ) {
 		$value = maybe_unserialize( $value );
 		$type  = gettype( $value );
 		$index++;
+	}
+
+	return $value;
+}
+
+/**
+ * 
+ * Helper function to convert previously PHP serialized data 
+ * into JSON encoded strings and add a new post meta key
+ * with _json appended, leaving the old PHP serialized data
+ * in place.
+ * - If the value is already JSON encoded return the decoded obj.
+ * - If the value isn't serialized, return string
+ * json_decode returns associative arrays and goes 5 levels
+ * deep per dpsp_maybe_unserialize being recursive previously
+ * 
+ * @param mixed $value
+ * @return mixed
+ * 
+ */
+function dpsp_maybe_convert_post_meta_to_json( $id, $key ) {
+	if ( empty( $id ) || empty( $key ) ) {
+		return false;
+	}
+
+	// Check for JSON encoded key first,
+	// if not present, assume the old PHP serialized key exists
+	$value = get_post_meta( $id, $key . '_json', true );
+	$value = ( empty( $value ) || !$value ) ? get_post_meta( $id, $key, true ) : $value;
+
+	// If the value is an array it means it was serialized and has not yet
+	// been converted to JSON. Any other data format can be left as-is.
+	if ( is_array( $value ) || is_object( $value ) ) {
+		// Convert the data to JSON, store it, and return.
+		$json_encoded_value = json_encode( $value, JSON_UNESCAPED_UNICODE );
+
+		update_post_meta( $id, $key . '_json', $json_encoded_value ); // Append _json to create new key
+
+		$value = json_decode( $json_encoded_value, true, 5 );
+	} else {
+		// If this is JSON, decode it before returning.
+		$decoded = json_decode( $value, true, 5 );
+
+		if ( json_last_error() === JSON_ERROR_NONE ) {
+			$value = $decoded;
+		}
 	}
 
 	return $value;
@@ -731,9 +744,42 @@ function dpsp_get_svg_data_for_networks( $networks ) {
 }
 
 /**
+ * Determines if the string provided is valid JSON
+ * Used primarily to determine if a stored custom field value
+ * is already encoded JSON.
+ * 
+ * @param string $string A string, likely returned from the database, also likely a serialized PHP Object
+ * @return boolean
+ */
+function dpsp_is_json( $string ) {
+	try {
+		$result = json_decode( $string );
+	} catch (\Throwable $th) {
+		print_r($th);
+	}
+	return json_last_error() === JSON_ERROR_NONE;
+}
+
+/**
  * Register hooks for functions.php
  */
 function dpsp_register_functions() {
 	add_filter( 'dpsp_get_active_networks', 'dpsp_first_activation_active_networks', 10, 2 );
 	add_filter( 'dpsp_is_location_displayable', 'dpsp_post_location_overwrite_option', 10, 3 );
+}
+
+/** 
+ * Confirm Save This Tool email verification test
+ * Runs very early to enable redirect and remove query argument
+ */
+function dpsp_save_this_verify(){
+	// Confirm Verification request
+	if ( isset( $_GET['verify'] ) ) {
+		$dpsp_email_save_this = Mediavine\Grow\Settings::get_setting( 'dpsp_email_save_this', 'not_set' );
+		$dpsp_email_save_this = ( $dpsp_email_save_this == 'not_set' ) ? array() : $dpsp_email_save_this; // First run experience may not have set up defaults yet
+		$dpsp_email_save_this['verify_email_send_capability'] = ( $_GET['verify'] == 0 ) ? '' : 'yes';
+		update_option( 'dpsp_email_save_this', $dpsp_email_save_this );
+		wp_redirect( admin_url( 'admin.php?page=dpsp-email-save-this') );
+		exit;
+	}
 }

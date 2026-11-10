@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name:         Hubbub Lite (formerly Grow Social)
+ * Plugin Name:         Hubbub Lite
  * Plugin URI:          https://morehubbub.com/
- * Description:         Add beautiful social sharing buttons to your posts, pages and custom post types.
- * Version:             1.30.3
+ * Description:         Hubbub is a suite of website growth tools to help you add customizable social sharing & follow buttons, update missing social media metadata easily, and increase email newsletter signups.
+ * Version:             1.36.3.2
 
  * Requires at least:   5.3
- * Requires PHP:        7.1
+ * Requires PHP:        7.2.24
  * Author:              NerdPress
  * Text Domain:         social-pug
  * Author URI:          https://morehubbub.com/
@@ -39,4 +39,8 @@ function mv_grow_get_activation_path() {
 	return __FILE__;
 }
 
-Social_Pug::get_instance();
+if ( strpos( get_stylesheet(), '-trellis' ) ) {
+	\Social_Pug::get_instance();
+} else {
+	add_action('init', [ 'Social_Pug', 'get_instance' ], 0 );
+}

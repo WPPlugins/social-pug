@@ -70,7 +70,7 @@ class Icons {
 	 */
 	public function register_icon( Icon $icon ) {
 		if ( array_key_exists( $icon->get_slug(), $this->icons ) ) {
-			error_log( 'MV Grow Error: Attempting to add icon that already exists ' . $icon->get_slug() ); // @codingStandardsIgnoreLine
+			error_log( 'Hubbub Error: Attempting to add icon that already exists ' . $icon->get_slug() ); // @codingStandardsIgnoreLine
 
 			return false;
 		}

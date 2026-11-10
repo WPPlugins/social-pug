@@ -17,8 +17,21 @@ class Floating_Sidebar extends Tool {
 		$this->name          = __( 'Floating Sidebar', 'social-pug' );
 		$this->type          = 'share_tool';
 		$this->settings_slug = 'dpsp_location_sidebar';
-		$this->img           = 'assets/dist/tool-sidebar.' . DPSP_VERSION . '.png';
+		$this->img           = 'assets/dist/tool-sidebar.png?' . DPSP_VERSION;
 		$this->admin_page    = 'admin.php?page=dpsp-sidebar';
+
+               $this->settings_sanitization = array(
+			'display' => array(
+				'scroll_distance'          => 'number',
+				'stop_selector'            => 'string',
+				'minimum_individual_count' => 'number',
+				'minimum_count'            => 'number',
+				'custom_color'             => 'color',
+				'custom_hover_color'       => 'color',
+				'screen_size'              => 'number',
+			),
+		);
+
 		add_filter( 'dpsp_output_inline_style', [ $this, 'inline_styles' ] );
 		add_filter( 'mv_grow_frontend_data', [ $this, 'frontend_data' ] );
 	}

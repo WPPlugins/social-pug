@@ -109,7 +109,8 @@ class DPSP_Top_Shared_Posts extends WP_Widget {
 					] );  // @codingStandardsIgnoreLine — variables already run through escaping
 
 					// Display post excerpt
-					if ( 'yes' === $display_excerpt ) {
+					// Skip the excerpt of a password-protected post the visitor hasn't unlocked.
+					if ( 'yes' === $display_excerpt && ! post_password_required( $top_post ) ) {
 						echo '<p class="dpsp-top-shared-post-excerpt">';
 
 						$more_string = apply_filters( 'dpsp_top_shared_posts_excerpt_more', '' );

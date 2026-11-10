@@ -31,6 +31,7 @@ class Asset_Loader extends \Social_Pug {
 	 */
 	public function init() {
 		add_filter( 'script_loader_tag', [ $this, 'add_async_attribute' ], 10, 2 );
+		add_filter( 'script_loader_tag', [ $this, 'add_disable_cfrocket_attribute' ], 11, 2 );
 		add_filter( 'style_loader_tag', [ $this, 'add_async_styles' ], 10, 3 );
 		add_action( 'dpsp_post_enqueue_frontend_scripts', [ $this, 'output_inline_styles' ] );
 	}
@@ -48,6 +49,23 @@ class Asset_Loader extends \Social_Pug {
 		}
 
 		return $tag;
+	}
+
+	/**
+	 * Disable Cloudflare's Rocket Loader (not to be confused with WP Rocket) via data attributes on the script tag.
+	 *
+	 * @param $tag
+	 * @param $handle
+	 * @return string|string[]
+	 */
+	public function add_disable_cfrocket_attribute( $tag, $handle ) {
+
+		if ( substr( $handle, 0, strlen( self::$script_handle ) ) === self::$script_handle ) {
+			return str_replace( "src", ' data-cfasync="false" src', $tag );
+		} else {
+			return $tag;
+		}
+
 	}
 
 	/**
@@ -93,12 +111,21 @@ class Asset_Loader extends \Social_Pug {
 			}
 		} else {
 			if ( isset( $settings['legacy_javascript'] ) && $settings['legacy_javascript'] && ! $is_free ) {
-				wp_register_style( self::$style_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/style-frontend-pro-jquery.' . self::$VERSION . '.css', [], self::$VERSION );
-				wp_register_script( self::$script_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/front-end-pro-jquery.' . self::$VERSION . '.js', [ 'jquery' ], self::$VERSION, true );
+				wp_register_style( self::$style_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/style-frontend-pro-jquery.css', [], self::$VERSION );
+				wp_register_script( self::$script_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/front-end-pro-jquery.js', [ 'jquery' ], self::$VERSION, true );
 			} else {
-				wp_register_style( self::$style_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/style-frontend-pro.' . self::$VERSION . '.css', [], self::$VERSION );
-				wp_register_script( self::$script_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/' . $script_filename . '.' . self::$VERSION . '.js', [], self::$VERSION, true );
+				wp_register_style( self::$style_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/style-frontend-pro.css', [], self::$VERSION );
+				wp_register_script( self::$script_handle, DPSP_PLUGIN_DIR_URL . 'assets/dist/' . $script_filename . '.js', [], self::$VERSION, true );
 			}
+
+			wp_localize_script(
+				'dpsp-frontend-js-pro',
+				'dpsp_ajax_send_save_this_email',
+				array(
+					'ajax_url' 		=> admin_url( 'admin-ajax.php' ),
+					'dpsp_token'    => wp_create_nonce('dpsp_token'),
+				)
+			);
 		}
 	}
 
@@ -130,6 +157,7 @@ class Asset_Loader extends \Social_Pug {
 			'share_images',
 			'share_sticky_bar',
 			'share_pop_up',
+			'email_save_this',
 		];
 		$widget_tools      = [ 'follow_widget' ];
 		if ( is_singular() ) {
@@ -156,6 +184,7 @@ class Asset_Loader extends \Social_Pug {
 			'share_images',
 			'share_sticky_bar',
 			'share_pop_up',
+			'email_save_this',
 		];
 		if ( is_singular() ) {
 			$should_load = $should_load ? true : count( array_intersect( $single_only_tools, $active_tools ) ) > 0;

@@ -13,7 +13,6 @@ use Mediavine\Grow\Share_Counts;
  */
 function dpsp_get_output_network_buttons( $settings, $action = 'share', $location = '', $data = [] ) {
 	$output = DPSP_Network_Buttons_Outputter::get_render( $settings, $action, $location, $data );
-
 	return $output;
 }
 
@@ -33,6 +32,11 @@ function dpsp_get_output_total_share_count( $location = '', $networks = [] ) {
 	}
 
 	$total_shares = Share_Counts::post_total_share_counts( $post_obj->ID, $location );
+
+	if ( 0 == intval( $total_shares ) ) {
+		return '';
+	}
+
 	if ( is_null( $total_shares ) ) {
 		return '';
 	}
@@ -59,6 +63,7 @@ function dpsp_get_output_total_share_count( $location = '', $networks = [] ) {
  * 'size'                   - string (small/medium/large)
  * 'columns'                - string (auto) / int (from 1 to 6),
  * 'show_labels'            - bool
+ * 'show_labels_mobile'     - bool
  * 'button_spacing'         - bool
  * 'show_count'             - bool
  * 'show_total_count'       - bool
@@ -109,12 +114,17 @@ function dpsp_get_share_buttons( $args = [] ) {
 
 	// Set columns
 	if ( ! empty( $args['columns'] ) ) {
-		$settings['display']['column_count'] = $args['columns'];
+		$settings['display']['column_count'] = sanitize_html_class( $args['columns'] );
 	}
 
 	// Show labels
 	if ( isset( $args['show_labels'] ) ) {
 		$settings['display']['show_labels'] = ( ! empty( $args['show_labels'] ) ? 'yes' : 'no' );
+	}
+
+	// Show labels mobile
+	if ( isset( $args['show_labels_mobile'] ) ) {
+		$settings['display']['show_labels_mobile'] = ( ! empty( $args['show_labels_mobile'] ) ? 'yes' : 'no' );
 	}
 
 	// Button spacing
@@ -194,6 +204,7 @@ function dpsp_get_share_buttons( $args = [] ) {
 	$wrapper_classes[] = ( isset( $settings['display']['column_count'] ) ? 'dpsp-column-' . $settings['display']['column_count'] : '' );
 	$wrapper_classes[] = ( isset( $settings['display']['spacing'] ) ? 'dpsp-has-spacing' : '' );
 	$wrapper_classes[] = ( isset( $settings['display']['show_labels'] ) || isset( $settings['display']['show_count'] ) ? '' : 'dpsp-no-labels' );
+	$wrapper_classes[] = ( isset( $settings['display']['show_labels_mobile'] ) || isset( $settings['display']['show_count'] ) ? '' : 'dpsp-no-labels-mobile' );
 	$wrapper_classes[] = ( isset( $settings['display']['show_count'] ) ? 'dpsp-has-buttons-count' : '' );
 	$wrapper_classes[] = ( isset( $settings['display']['show_mobile'] ) ? 'dpsp-show-on-mobile' : 'dpsp-hide-on-mobile' );
 

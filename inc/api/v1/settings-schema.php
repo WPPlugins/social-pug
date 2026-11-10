@@ -35,6 +35,7 @@ function get_tool_settings() : array {
 					'show_count',
 					'show_count_total',
 					'show_labels',
+					'show_labels_mobile',
 					'show_mobile',
 					'size',
 					'spacing',
@@ -99,12 +100,12 @@ function get_general_settings() : array {
 			'vimeo_username',
 			'soundcloud_username',
 			'twitch_username',
-			'yummly_username',
 			'behance_username',
 			'xing_username',
 			'github_username',
 			'telegram_username',
 			'medium_username',
+			'flipboard_username',
 		] );
 }
 

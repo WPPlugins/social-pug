@@ -334,11 +334,12 @@ class Share_Counts extends \Social_Pug {
 	 * @return array
 	 */
 	public static function post_share_counts( int $post_id ) : array {
-		$meta_shares = dpsp_maybe_unserialize( get_post_meta( $post_id, 'dpsp_networks_shares', true ) );
-		if ( is_string( $meta_shares ) && strpos( $meta_shares, '1:' ) === 0 ) {
-			$meta_shares[0] = 's';
-			$meta_shares = dpsp_maybe_unserialize( $meta_shares );
-		}
+		$meta_shares = dpsp_maybe_convert_post_meta_to_json( $post_id, 'dpsp_networks_shares', true );
+		// The below is likely no longer needed.
+		// if ( is_string( $meta_shares ) && strpos( $meta_shares, '1:' ) === 0 ) {
+		// 	$meta_shares[0] = 's';
+		// 	$meta_shares = dpsp_maybe_unserialize( $meta_shares );
+		// }
 
 		$shares      = is_array( $meta_shares ) ? $meta_shares : [];
 		return apply_filters( 'dpsp_get_post_share_counts', $shares, $post_id );
@@ -361,8 +362,8 @@ class Share_Counts extends \Social_Pug {
 			$post_id = $post_obj->ID;
 		}
 
-		$total_share_meta = dpsp_maybe_unserialize( get_post_meta( $post_id, 'dpsp_networks_shares_total', true ) );
-		$total_shares     = $total_share_meta ? $total_share_meta : [];
+		$total_share_meta = dpsp_maybe_convert_post_meta_to_json( $post_id, 'dpsp_networks_shares_total', true );
+		$total_shares     = $total_share_meta ? $total_share_meta : 0;
 
 		/**
 		 * Filter total shares before returning them.
@@ -519,7 +520,11 @@ class Share_Counts extends \Social_Pug {
 		$share_count_total = $share_counts->get_count_total();
 
 		// Update post meta with all shares
+		// For backwards compatibilty pre 2.21.0 / 1.33.2
 		$shares_updated = update_post_meta( $current_post->ID, 'dpsp_networks_shares', $updated_shares );
+
+		// Update JSON (which is what is used post 2.21.0 / 1.33.2 )
+		$shares_updated_json = update_post_meta( $current_post->ID, 'dpsp_networks_shares_json', json_encode( $updated_shares, JSON_UNESCAPED_UNICODE ) );
 
 		// Update post meta with total share counts
 		$totals_updated = update_post_meta( $current_post->ID, 'dpsp_networks_shares_total', $share_count_total );
@@ -634,7 +639,7 @@ class Share_Counts extends \Social_Pug {
 		}
 
 		if ( ctype_digit( (string) $location_settings['display']['minimum_count'] ) && intval( $location_settings['display']['minimum_count'] ) > intval( $total_shares ) ) {
-			$total_shares = null;
+			$total_shares = 0;
 		}
 
 		return $total_shares;

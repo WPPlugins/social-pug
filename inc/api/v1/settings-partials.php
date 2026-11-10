@@ -114,6 +114,11 @@ function get_settings_partials() {
 			'description' => esc_html__( 'Whether to show labels or not', 'mediavine' ),
 
 		],
+		'show_labels_mobile'                         => [
+			'type'        => 'boolean',
+			'description' => esc_html__( 'Whether to show labels on mobile or not', 'mediavine' ),
+
+		],
 		'show_mobile'                         => [
 			'type'        => 'boolean',
 			'description' => esc_html__( 'Whether to show on mobile or not', 'mediavine' ),
@@ -370,10 +375,6 @@ function get_settings_partials() {
 			'type'        => 'string',
 			'description' => esc_html__( 'Twitch Username', 'mediavine' ),
 		],
-		'yummly_username'                     => [
-			'type'        => 'string',
-			'description' => esc_html__( 'Yummly Username', 'mediavine' ),
-		],
 		'behance_username'                    => [
 			'type'        => 'string',
 			'description' => esc_html__( 'Behance Username', 'mediavine' ),
@@ -393,6 +394,10 @@ function get_settings_partials() {
 		'medium_username'                     => [
 			'type'        => 'string',
 			'description' => esc_html__( 'Medium Username', 'mediavine' ),
+		],
+		'flipboard_username'                  => [
+			'type'        => 'string',
+			'description' => esc_html__( 'Flipboard Username', 'mediavine' ),
 		],
 	];
 }

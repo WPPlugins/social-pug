@@ -5,7 +5,7 @@ namespace Mediavine\Grow;
 use Social_Pug;
 
 /**
- * Class Settings_API handles the API for changing Grow Social Settings
+ * Class Settings_API handles the API for changing Hubbub Settings
  */
 class Settings_API {
 

@@ -12,7 +12,7 @@ function dpsp_tool_share_sticky_bar( $tools = [] ) {
 		'name'               => __( 'Sticky Bar', 'social-pug' ),
 		'type'               => 'share_tool',
 		'activation_setting' => 'dpsp_location_sticky_bar[active]',
-		'img'                => 'assets/dist/tool-mobile.' . DPSP_VERSION . '.png',
+		'img'                => 'assets/dist/tool-mobile.png?' . DPSP_VERSION,
 		'admin_page'         => 'admin.php?page=dpsp-sticky-bar',
 	];
 

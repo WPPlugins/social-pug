@@ -140,6 +140,10 @@ class Frontend_Content {
 			return $content;
 		}
 
+		if ( doing_action( 'before_feast_layout' ) || doing_action( 'genesis_header' ) || doing_action( 'genesis_after_header' ) || doing_action( 'genesis_footer' ) || doing_action( 'genesis_sidebar' ) || doing_action( 'kadence_before_sidebar' ) || doing_action( 'kadence_before_footer' ) || doing_action('kadence_dynamic_sidebar_content') || doing_action('kadence_after_header') ) {
+			return $content;
+		}
+
 		$this->check_content_filters();
 
 		if ( doing_filter( 'the_content' ) ) {
@@ -194,9 +198,11 @@ class Frontend_Content {
 			 */
 			$blocked_filters = apply_filters( 'dpsp_output_the_content_callback', $blocked_filters );
 
-			foreach ( $wp_current_filter as $filter ) {
-				if ( in_array( $filter, $blocked_filters, true ) ) {
-					return true;
+			if ( is_array( $blocked_filters ) ) {
+				foreach ( $wp_current_filter as $filter ) {
+					if ( in_array( $filter, $blocked_filters, true ) ) {
+						return true;
+					}
 				}
 			}
 		}
@@ -332,11 +338,16 @@ class Frontend_Content {
 		$wrapper_classes[] = ( isset( $settings['display']['size'] ) ? 'dpsp-size-' . $settings['display']['size'] : 'dpsp-size-medium' );
 		$wrapper_classes[] = ( isset( $settings['display']['spacing'] ) ? 'dpsp-has-spacing' : '' );
 		$wrapper_classes[] = ( isset( $settings['display']['show_labels'] ) || isset( $settings['display']['show_count'] ) ? '' : 'dpsp-no-labels' );
+		$wrapper_classes[] = ( isset( $settings['display']['show_labels_mobile'] ) || isset( $settings['display']['show_count'] ) ? '' : 'dpsp-no-labels-mobile' );
 		$wrapper_classes[] = ( isset( $settings['display']['show_count'] ) ? 'dpsp-has-buttons-count' : '' );
 		$wrapper_classes[] = ( isset( $settings['display']['show_mobile'] ) ? 'dpsp-show-on-mobile' : 'dpsp-hide-on-mobile' );
 
-		$wrapper_classes[] = ( isset( $settings['show_total_count'] ) && $settings['show_total_count'] ? 'dpsp-show-total-share-count' : '' );
-		$wrapper_classes[] = ( isset( $settings['show_total_count'] ) && $settings['show_total_count'] ? ( ! empty( $settings['display']['total_count_position'] ) ? 'dpsp-show-total-share-count-' . $settings['display']['total_count_position'] : 'dpsp-show-total-share-count-before' ) : '' );
+		$total_share_count = dpsp_get_output_total_share_count( 'content' );
+
+		if ( ! empty( $total_share_count ) ) {
+			$wrapper_classes[] = ( isset( $settings['show_total_count'] ) && $settings['show_total_count'] ? 'dpsp-show-total-share-count' : '' );
+			$wrapper_classes[] = ( isset( $settings['show_total_count'] ) && $settings['show_total_count'] ? ( ! empty( $settings['display']['total_count_position'] ) ? 'dpsp-show-total-share-count-' . $settings['display']['total_count_position'] : 'dpsp-show-total-share-count-before' ) : '' );
+		}
 
 		// Button styles
 		$wrapper_classes[] = ( isset( $settings['button_style'] ) ? 'dpsp-button-style-' . $settings['button_style'] : '' );

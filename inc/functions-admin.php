@@ -21,32 +21,92 @@ function dpsp_admin_header() {
 	echo wp_kses( dpsp_get_admin_header( $page ), View_Loader::get_allowed_tags() );
 }
 
+/** 
+ * Saves and activates Hubbub Lite license
+ */
+function dpsp_ajax_lite_save_and_activate_license() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		echo 0;
+		wp_die();
+	}
+
+	$dpsp_nonce_lite_save_and_activate_license = filter_input( INPUT_POST, 'dpsp_nonce_lite_save_and_activate_license' );
+	if ( empty( $dpsp_nonce_lite_save_and_activate_license ) || ! wp_verify_nonce( $dpsp_nonce_lite_save_and_activate_license, 'dpsp_nonce_lite_save_and_activate_license' ) ) {
+		error_log('Nonce failed');
+		echo 0;
+		wp_die();
+	}
+
+	$license_key = filter_input( INPUT_POST, 'license_key' );
+
+	if ( empty( $license_key ) ) {
+		error_log('empty license');
+		echo 0;
+		wp_die();
+	}
+
+	require_once 'class-activation-lite.php';
+
+	$dpsp_settings   = Mediavine\Grow\Settings::get_setting( 'dpsp_settings', 'not_set' );
+	$mv_grow_license = Mediavine\Grow\Settings::get_setting( 'mv_grow_license', null );
+
+	$dpsp_settings['mv_grow_license'] = $license_key;
+	$mv_grow_license = $license_key;
+
+	update_option( 'dpsp_settings', $dpsp_settings );
+	update_option( 'mv_grow_license', $mv_grow_license );
+
+	$hubbub_activation_lite = new \Mediavine\Grow\ActivationLite;
+	$hubbub_activation_lite->check_license();
+
+	echo 1;
+	wp_die();
+}
+
 /**
  * Returns the HTML of the plugin admin header.
  *
  * @param string $page The current page that the header will appear on
  */
 function dpsp_get_admin_header( string $page ) : string {
-	$logo_base_url 		= plugins_url() . '/social-pug/assets/dist/hubbub-logo-white.' . MV_GROW_VERSION . '.svg';
-	// $logo_base_url = 'https://grow-img-host.grow.me/grow-logo-icon-white-RGB.svg'; // TODO: Swap out with Hubbub Logo
 
-	// translators: %1$s is replaced by the type of logo (e.g. Grow Social).
+	$is_lite_registered = false;
+
+	if ( ! Social_Pug::is_free() ) {
+		$hubbub_activation 	= new \Mediavine\Grow\Activation;
+		$license_tier 		= $hubbub_activation->get_license_tier();
+	} else {
+		$license_tier 		= 'Lite';
+
+		$hubbub_activation_lite = new \Mediavine\Grow\ActivationLite;
+		if ( $hubbub_activation_lite->is_lite_registered() ) {
+			$is_lite_registered = true;
+		}
+	}
+	
+	$logo_base_url 		= DPSP_PLUGIN_DIR_URL . 'assets/dist/hubbub-logo-white.svg?' . MV_GROW_VERSION;
+
+	// translators: %1$s is replaced by the type of logo (e.g. Hubbub).
 	$logo_alt           = esc_attr( sprintf( __( '%1$s logo', 'mediavine' ), __( 'Hubbub', 'mediavine' ) ) );
 	$logo_src           = esc_attr( $logo_base_url );
-	$html_version       = esc_html(MV_GROW_VERSION );
+	$html_version       = esc_html( MV_GROW_VERSION );
+	$html_version		.= ( $is_lite_registered ) ? ' Unlocked' : '';
 	$documentation_href = esc_attr( dpsp_get_documentation_link( $page ) );
+	$html_tier 			= esc_html( ( ! $license_tier ) ? 'Pro' : ucfirst( $license_tier ) );
+	$unlock_class		= ( ! Social_Pug::is_free() || $is_lite_registered ) ? ' hidden' : '';
 
 	$result = /** @lang HTML */ <<<HTML
 <div class="dpsp-page-header">
 	<span class="dpsp-logo">
 	<img alt="{$logo_alt}" class="mv-grow-logo" src="{$logo_src}">
 
-	<span class="dpsp-logo-inner">Hubbub Lite (formerly Grow Social)</span>
+	<span class="dpsp-logo-inner">Hubbub {$html_tier}</span>
 	<small class="dpsp-version">v.{$html_version}</small>
 	</span>
 
 	<nav>
-	<a href="{$documentation_href}" target="_blank"><i class="dashicons dashicons-book"></i>Documentation</a>
+	<a href="#" id="dpsp-button-unlock-features" class="{$unlock_class}" title="Register Hubbub Lite to unlock additional features free" target="_blank">🔓 Get More Features Free</a>
+	<a href="{$documentation_href}" title="Read our Support Doc for help with this Hubbub settings page" target="_blank"><i class="dashicons dashicons-book"></i>Need help?</a>
 	</nav>
 	</div>
 HTML;
@@ -60,7 +120,6 @@ HTML;
  *
  * @return string
  */
-// TODO: Replace URLs in this function with Hubbub website URLs when we have them
 function dpsp_get_documentation_link( string $page ) : string {
 	$page = str_replace( 'dpsp-', '', $page );
 
@@ -69,26 +128,42 @@ function dpsp_get_documentation_link( string $page ) : string {
 			$url = 'https://morehubbub.com/docs/how-to-add-social-sharing-buttons-as-a-floating-sidebar/';
 			break;
 		case 'content':
-			$url = 'https://morehubbub.com/docs/how-to-add-social-share-buttons-before-and-after-your-post-s-content';
+			$url = 'https://morehubbub.com/docs/how-to-add-social-share-buttons-before-and-after-your-posts-content/';
 			break;
 		case 'sticky-bar':
 		case 'mobile':
-			$url = 'https://morehubbub.com/docs/sticky-bar-sharing-buttons';
+			$url = 'https://morehubbub.com/docs/sticky-bar-sharing-buttons/';
 			break;
 		case 'pinterest-images':
-			$url = 'https://morehubbub.com/docs/how-to-add-a-pin-it-button-to-your-post-s-images';
+			$url = 'https://morehubbub.com/docs/how-to-add-a-pin-it-button-to-your-posts-images/';
+			break;
+		case 'dashboard':
+			$url = 'https://morehubbub.com/docs/how-to-use-the-hubbub-dashboard/';
 			break;
 		case 'follow-widget':
-			$url = 'https://morehubbub.com/docs/using-the-follow-widget-in-grow-social-pro';
+			$url = 'https://morehubbub.com/docs/using-the-follow-widget-in-social-pro/';
+			break;
+		case 'pop-up':
+			$url = 'https://morehubbub.com/docs/pop-up-sharing-buttons/';
+			break;
+		case 'settings':
+			$url = 'https://morehubbub.com/docs/social-pro-general-settings/';
+			break;
+		case 'toolkit':
+			$url = 'https://morehubbub.com/docs/getting-started-with-hubbub-pro/';
+			break;
+		case 'email-save-this':
+			$url = 'https://morehubbub.com/docs/how-to-use-save-this/';
 			break;
 		case 'import-export':
-		case 'pop-up':
+			$url = 'https://morehubbub.com/docs/import-export/';
+			break;
 		default:
 			$url = 'https://morehubbub.com/docs/';
 			break;
 	}
 
-	return $url;
+	return $url . '?utm_source=hubbub_plugin&utm_content=settings_page_header_button';
 }
 
 /**
@@ -135,15 +210,48 @@ function dpsp_output_tool_box( string $tool_slug, array $tool ) : void {
 		// Tool admin page
 		echo '<a class="dpsp-tool-settings" href="' . esc_url( admin_url( $tool['admin_page'] ) ) . '"><i class="dashicons dashicons-admin-generic"></i>' . esc_html__( 'Settings', 'social-pug' ) . '</a>';
 
-		// Tool activation switch
-		echo '<div class="dpsp-switch small">';
+		if ( ! Social_Pug::is_free() ) {
+			$hubbub_activation 	= new \Mediavine\Grow\Activation;
+			$license_tier 		= $hubbub_activation->get_license_tier();
+		} else {
+			$license_tier 		= 'Lite';
 
-		echo( (bool) $tool_active ? '<span>' . esc_html__( 'Active', 'social-pug' ) . '</span>' : '<span>' . esc_html__( 'Inactive', 'social-pug' ) . '</span>' );
+			$hubbub_activation_lite = new \Mediavine\Grow\ActivationLite;
+			if ( $hubbub_activation_lite->is_lite_registered() ) {
+				$license_tier .= '+';
+			}
+		}
 
-		echo '<input id="dpsp-' . esc_attr( $tool_slug ) . '-active" data-tool="' . esc_attr( $tool_slug ) . '" data-tool-activation="' . esc_attr( ! empty( $tool['activation_setting'] ) ? $tool['activation_setting'] : '' ) . '" class="cmn-toggle cmn-toggle-round" type="checkbox" value="1"' . ( $tool_active ? 'checked' : '' ) . ' />';
-		echo '<label for="dpsp-' . esc_attr( $tool_slug ) . '-active"></label>';
+		$show_switch = true;
 
-		echo '</div>';
+		if ( $tool_slug == 'follow_widget' && $license_tier == 'Lite' ) {
+			echo '<p style="text-align: center; font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Add Follow Buttons to your website</p>';
+			echo '<div style="text-align: center"><a style="margin-bottom: 10px;" class="dpsp-button-secondary dpsp-button-unlock-hubbub-lite" id="dpsp-button-unlock-features-follow-widget-tool" target="_blank" href="" title="Register Hubbub Lite to unlock additional features free">🔓 Get More Features Free</a></div>';
+
+			$show_switch = false;
+		}
+
+		if ( $tool_slug == 'email_save_this' && ( $license_tier == 'pro' || ! $license_tier ) ) {
+			echo '<p style="text-align: center; font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Upgrade to Plus or Priority to get Save This</p>';
+			echo '<div style="text-align: center"><a style="margin-bottom: 10px;" class="dpsp-button-primary" target="_blank" href="https://morehubbub.com/save-this/?utm_source=hubbub_plugin&utm_content=save_this_announce_learn_more_button" title="Learn more about the Save This tool and our Pro+ and Priority licenses">Learn More</a><br/>';
+			$check_license_url = esc_attr( add_query_arg( [ '_wpnonce' => wp_create_nonce( 'dpsp_check_license' ), 'dpsp_check_license' => 'dpsp_check_license' ] ), remove_query_arg( ['_wpnonce', 'dpsp_check_license' ], $_SERVER['REQUEST_URI'] ) );
+			echo 'Already upgraded? <a style="text-decoration: underline; color: #2271b1;" class="dpsp-get-license" href="' . $check_license_url . '">Refresh your license.</a></div>';
+
+			$show_switch = false;
+		}
+		
+		if ( $show_switch ) {
+			// Tool activation switch
+			echo '<div class="dpsp-switch small">';
+
+			echo( (bool) $tool_active ? '<span>' . esc_html__( 'Active', 'social-pug' ) . '</span>' : '<span>' . esc_html__( 'Inactive', 'social-pug' ) . '</span>' );
+			echo '<input id="dpsp-' . esc_attr( $tool_slug ) . '-active" data-tool="' . esc_attr( $tool_slug ) . '" data-tool-activation="' . esc_attr( ! empty( $tool['activation_setting'] ) ? $tool['activation_setting'] : '' ) . '" class="cmn-toggle cmn-toggle-round" type="checkbox" value="1"' . ( $tool_active ? 'checked' : '' ) . ' />';
+			echo '<label for="dpsp-' . esc_attr( $tool_slug ) . '-active"></label>';
+
+			echo '</div>';
+		}
+
+		
 	} else {
 		if ( empty( $tool['url'] ) ) {
 			$tool['url'] = $grow_url;
@@ -337,8 +445,20 @@ function dpsp_output_selectable_networks( array $networks = [], array $settings_
 			$output .= '<li>';
 			$output .= '<div class="dpsp-network-item" data-network="' . $network_slug . '" data-network-name="' . $network->get_name() . '" ' . ( isset( $settings_networks[ $network_slug ] ) ? 'data-checked="true"' : '' ) . '>';
 			$output .= '<div class="dpsp-network-item-checkbox dpsp-icon-ok">' . dpsp_get_svg_icon_output( 'ok' ) . '</div>';
-			$output .= '<div class="dpsp-network-item-name-wrapper dpsp-network-' . $network_slug . ' dpsp-background-color-network-' . $network_slug . '">';
-			$output .= '<span class="dpsp-list-icon dpsp-list-icon-social dpsp-icon-' . $network_slug . ' dpsp-background-color-network-' . $network_slug . '">' . dpsp_get_svg_icon_output( $network_slug ) . '</span>';
+			
+			/** 
+			 * Get settings to determine Twitter or X
+			 */
+			$network_slug_background_color = $network_slug;
+			if ( $network_slug == 'twitter' ):
+				$settings = \Mediavine\Grow\Settings::get_setting( 'dpsp_settings', [] );
+				if ( empty($settings['twitter_4ever']) ) :
+					$network_slug_background_color = 'x';
+				endif;
+			endif;
+
+			$output .= '<div class="dpsp-network-item-name-wrapper dpsp-network-' . $network_slug . ' dpsp-background-color-network-' . $network_slug_background_color . '">';
+			$output .= '<span class="dpsp-list-icon dpsp-list-icon-social dpsp-icon-' . $network_slug_background_color . ' dpsp-background-color-network-' . $network_slug_background_color . '">' . dpsp_get_svg_icon_output( $network_slug ) . '</span>';
 			$output .= '<h4>' . $network->get_name() . '</h4>';
 			$output .= '</div>';
 			if ( ! empty( $tooltip ) ) {
@@ -352,6 +472,12 @@ function dpsp_output_selectable_networks( array $networks = [], array $settings_
 	$output .= '</ul>';
 	$output .= '<div id="dpsp-networks-selector-footer" class="dpsp-card-footer">';
 	$output .= '<a href="#" class="dpsp-button-primary">' . esc_html__( 'Apply Selection', 'social-pug' ) . '</a>';
+	if ( \Social_Pug::is_free() ) {
+		$hubbub_activation_lite = new \Mediavine\Grow\ActivationLite;
+		if ( ! $hubbub_activation_lite->is_lite_registered() ) {
+			$output .= '<a href="#" class="dpsp-button-secondary dpsp-button-unlock-hubbub-lite" id="dpsp-button-unlock-features-network-selector">' . esc_html__( '🔓 Unlock More Networks Free!', 'social-pug' ) . '</a>';
+		}
+	}
 	$output .= '</div>';
 	$output .= '</div>';
 
@@ -367,7 +493,7 @@ function dpsp_output_selectable_networks( array $networks = [], array $settings_
  *
  * @return string
  */
-function dpsp_output_sortable_networks( array $networks, string $settings_name = '' ) : string {
+function dpsp_output_sortable_networks( array $networks, string $settings_name = '', array $missing_accounts = [] ) : string {
 	$networks_container = Networks::get_instance();
 	$output             = '<ul class="dpsp-social-platforms-sort-list sortable">';
 	$current_network    = 1;
@@ -383,12 +509,35 @@ function dpsp_output_sortable_networks( array $networks, string $settings_name =
 			// The sort handle
 			$output .= '<div class="dpsp-sort-handle"><!-- --></div>';
 
+			/** 
+			 * Get settings to determine Twitter or X
+			 */
+			$network_slug_background_color = $network_slug;
+			$network_label = $networks[ $network_slug ]['label'] ? $networks[ $network_slug ]['label'] : $network->get_label(); // This will load the default label, unless they've customized it
+			if ( $network_slug == 'twitter' ):
+				$settings = \Mediavine\Grow\Settings::get_setting( 'dpsp_settings', [] );
+				if ( empty($settings['twitter_4ever']) ) :
+					$network_slug_background_color = 'x';
+					if ( $network_label == 'Twitter' ) : // This means the person didn't customize the label, make it X
+						$network_label = 'X';
+					endif;
+				else :
+					if ( $network_label == 'X' ) : // The person has switched back to Twitter from X, and didn't customize the label
+						$network_label = 'Twitter';
+					endif;
+				endif;
+			endif;
+
 			// The social network icon
-			$output .= '<div class="dpsp-list-icon dpsp-list-icon-social dpsp-icon-' . esc_attr( $network_slug ) . ' dpsp-background-color-network-' . esc_attr( $network_slug ) . '">' . dpsp_get_svg_icon_output( $network_slug ) . '</div>';
+			$output .= '<div class="dpsp-list-icon dpsp-list-icon-social dpsp-icon-' . esc_attr( $network_slug_background_color ) . ' dpsp-background-color-network-' . esc_attr( $network_slug_background_color ) . '">' . dpsp_get_svg_icon_output( $network_slug ) . '</div>';
+
+			if ( $settings_name == 'dpsp_location_follow_widget' && in_array( $network_slug, $missing_accounts ) ) {
+				$output .= '<div class="dpsp-list-icon-social-missing-account" title="Network information missing in settings.">⚠️</div>';
+			}
 
 			// The label edit field
 			$output .= '<div class="dpsp-list-input-wrapper">';
-			$output .= '<input type="text" placeholder="' . __( 'This button has no label text.', 'social-pug' ) . '" name="' . esc_attr( $settings_name ) . '[networks][' . $network_slug . '][label]" value="' . ( $networks[ $network_slug ]['label'] ? $networks[ $network_slug ]['label'] : $network->get_label() ) . '" />';
+			$output .= '<input type="text" placeholder="' . __( 'This button has no label text.', 'social-pug' ) . '" name="' . esc_attr( $settings_name ) . '[networks][' . $network_slug . '][label]" value="' . ( esc_attr( $network_label ) ) . '" />';
 			$output .= '</div>';
 
 			// List item actions
@@ -566,23 +715,26 @@ function dpsp_add_submenu_page_sidebar() {
 	echo '<div id="dpsp-settings-sidebar-social-pug-pro" class="dpsp-card">';
 	echo '<div class="dpsp-card-inner">';
 
-	echo '<img data-pin-nopin="true" src="' . esc_url( DPSP_PLUGIN_DIR_URL . 'assets/dist/social-pug-upgrade.' . DPSP_VERSION . '.png' ) . '" />';
+	echo '<img data-pin-nopin="true" alt="A creator makes the heart symbol with his two fingers." src="' . esc_url( DPSP_PLUGIN_DIR_URL . 'assets/dist/hubbub-upgrade.png?' . DPSP_VERSION ) . '" />';
 
-	echo '<h3>' . esc_html__( 'Skyrocket your social media marketing', 'social-pug' ) . '</h3>';
+	echo '<h3>' . esc_html__( 'Upgrade to Pro, Pro+, or Priority', 'social-pug' ) . '</h3>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add a "Pin It" button that appears when visitors hover your in-post images.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Force a custom image to be shared on Pinterest when using the Pinterest button.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add unlimited hidden Pinterest images to your posts and pages.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . __( 'New: <a href="https://morehubbub.com/save-this/?utm_source=hubbub_plugin&utm_content=save_this_announce_sidebar_button_lite" title="Learn more about the Save This tool" target="_blank">Save This</a>! Add a form users can save the current page via email and add them to your mailing list.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Share to Threads, Mastodon, and 17+ other social networks!', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Attract users to your social media profiles with our Follow Buttons Widget and follow shortcode. You can place it in your sidebar, template files, or anywhere on your site. Buttons include Facebook, X, Pinterest, Threads, Mastodon, LinkedIn, Reddit, Instagram, YouTube, Flipboard, Vimeo, SoundCloud, Twitch, and Behance.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Make your website mobile-friendly with sticky footer social share buttons.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Trigger a pop-up with the social sharing buttons when a user starts to scroll, arrives at the bottom of a post or begins to leave your site.', 'social-pug' ) . '</p>';
-	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Attract users to your social media profiles with our Follow Buttons Widget and follow shortcode. You can place it in your sidebar, template files, or anywhere on your site. Buttons include Facebook, Twitter, Pinterest, LinkedIn, Reddit, Instagram, YouTube, Vimeo, SoundCloud, Twitch, Yummly, and Behance.', 'social-pug' ) . '</p>';
-	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add a "Pin It" button that appears when visitors hover your in-post images.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add custom pin descriptions and repin IDs to your in-post images.', 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( "Recover your lost social share counts if you've ever changed your permalink structure.", 'social-pug' ) . '</p>';
 	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Add unlimited "Click to Tweet" boxes so that your users can share your content on Twitter with just one click.', 'social-pug' ) . '</p>';
-	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Get immediate help with priority support.', 'social-pug' ) . '</p>';
-	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'And much, much more...', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'Optionally revert X icons to old-school Twitter icons.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . __( 'Get help with support provided by <a href="https://www.nerdpress.net/" title="NerdPress - WordPress support that feels like family">NerdPress</a>.', 'social-pug' ) . '</p>';
+	echo '<p>' . wp_kses_post( $icon ) . esc_html__( 'And more...', 'social-pug' ) . '</p>';
 
 	echo '</div>';
-	echo '<div class="dpsp-card-footer"><a class="dpsp-button-primary" href="' . esc_url( $url ) . '" target="_blank">' . esc_html__( 'Upgrade to Pro', 'social-pug' ) . '</a></div>';
+	echo '<div class="dpsp-card-footer"><a class="dpsp-button-primary" href="' . esc_url( $url ) . '" target="_blank">' . esc_html__( 'Upgrade', 'social-pug' ) . '</a></div>';
 	echo '</div>';
 }
 

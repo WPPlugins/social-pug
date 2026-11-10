@@ -16,8 +16,19 @@ class Inline_Content extends Tool {
 		$this->name          = __( 'Inline Content', 'social-pug' );
 		$this->type          = 'share_tool';
 		$this->settings_slug = 'dpsp_location_content';
-		$this->img           = 'assets/dist/tool-content.' . DPSP_VERSION . '.png';
+		$this->img           = 'assets/dist/tool-content.png?' . DPSP_VERSION;
 		$this->admin_page    = 'admin.php?page=dpsp-content';
+
+               $this->settings_sanitization = array(
+			'display' => array(
+				'screen_size'              => 'number',
+				'minimum_individual_count' => 'number',
+				'minimum_count'            => 'number',
+				'custom_color'             => 'color',
+				'custom_hover_color'       => 'color',
+				'message'                  => 'text',
+			),
+		);
 		add_filter( 'dpsp_output_inline_style', [ $this, 'inline_styles' ] );
 	}
 
@@ -89,8 +100,7 @@ class Inline_Content extends Tool {
 			$styles .= '
 				@media screen and ( max-width : ' . $mobile_screen_width . 'px ) {
 					.dpsp-content-wrapper.dpsp-hide-on-mobile,
-					.dpsp-share-text.dpsp-hide-on-mobile,
-					.dpsp-content-wrapper .dpsp-network-label {
+					.dpsp-share-text.dpsp-hide-on-mobile {
 						display: none;
 					}
 					.dpsp-has-spacing .dpsp-networks-btns-wrapper li {

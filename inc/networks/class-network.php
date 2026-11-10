@@ -144,7 +144,7 @@ class Network {
 	 */
 	public function get_share_link( $url, $title = '', $image = '', $description = '' ) {
 		if ( empty( $this->share_format ) ) {
-			error_log( 'MV Grow Error: Attempting to get share link from non shareable network ' . $this->name ); // @codingStandardsIgnoreLine
+			error_log( 'Hubbub Error: Attempting to get share link from non shareable network ' . $this->name ); // @codingStandardsIgnoreLine
 
 			return '';
 		}

@@ -12,7 +12,7 @@ function dpsp_tool_share_sidebar( $tools = [] ) {
 		'name'               => __( 'Floating Sidebar', 'social-pug' ),
 		'type'               => 'share_tool',
 		'activation_setting' => 'dpsp_location_sidebar[active]',
-		'img'                => 'assets/dist/tool-sidebar.' . DPSP_VERSION . '.png',
+		'img'                => 'assets/dist/tool-sidebar.png?' . DPSP_VERSION,
 		'admin_page'         => 'admin.php?page=dpsp-sidebar',
 	];
 

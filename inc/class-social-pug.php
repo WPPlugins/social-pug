@@ -12,7 +12,7 @@ class Social_Pug {
 	public const API_NAMESPACE = 'mv-grow-social/v1';
 
 	/** @var string|null Build tool sets this. */
-	const VERSION = '1.30.3';
+	const VERSION = '1.36.3.2';
 
 	/** @var string|null Version number for this release. @deprecated Use MV_GROW_VERSION */
 	public static $VERSION;
@@ -70,6 +70,7 @@ class Social_Pug {
 			// If the build tool has run, use its version.
 			self::$VERSION = self::VERSION; // @codingStandardsIgnoreLine
 			define( 'MV_GROW_VERSION', self::VERSION );
+			define( 'HUBBUB_VERSION', self::VERSION );
 			return;
 		}
 		// Pull version from the plugin bootstrap file
@@ -80,6 +81,7 @@ class Social_Pug {
 		$version = ! empty( $version ) ? $version : '99';
 		self::$VERSION = $version; // @codingStandardsIgnoreLine
 		define( 'MV_GROW_VERSION', $version );
+		define( 'HUBBUB_VERSION', $version );
 	}
 
 	/**
@@ -130,6 +132,11 @@ class Social_Pug {
 		$this->setup_integrations();
 		$this->setup_free_tools();
 
+		$hubbub_activation_lite = new \Mediavine\Grow\ActivationLite;
+		if ( $hubbub_activation_lite->is_lite_registered() ) {
+			require_once( __DIR__ . '/networks/class-pro-networks.php' );
+		}
+
 		$this->asset_loader     = \Mediavine\Grow\Asset_Loader::get_instance();
 		$this->frontend_data    = \Mediavine\Grow\Frontend_Data::get_instance();
 		$this->networks         = \Mediavine\Grow\Networks::get_instance();
@@ -142,11 +149,14 @@ class Social_Pug {
 		// Activation & deativation hooks.
 		register_activation_hook( mv_grow_get_activation_path(), 'dpsp_default_settings' );
 		register_activation_hook( mv_grow_get_activation_path(), 'dpsp_set_cron_jobs' );
+		register_activation_hook( mv_grow_get_activation_path(), 'dpsp_check_serial_key_status' );
 		register_deactivation_hook( mv_grow_get_activation_path(), 'dpsp_stop_cron_jobs' );
 
 		add_action( 'init', [ $this, 'init_translation' ] );
 		add_action( 'admin_menu', [ $this, 'add_main_menu_page' ], 10 );
-		add_action( 'admin_menu', [ $this, 'remove_main_menu_page' ], 25 );
+		add_action( 'admin_init', [ $this, 'add_hubbub_admin_menu_item_badge' ] );
+		add_action( 'admin_menu', [ $this, 'remove_main_menu_page' ], 9999 );
+		add_action( 'admin_init', [ $this, 'redirect_main_menu_page' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'init_admin_scripts' ], 100 );
 		add_action( 'wp_enqueue_scripts', [ $this->asset_loader, 'register_front_end_scripts' ] );
 		add_action( 'wp_enqueue_scripts', [ $this->asset_loader, 'enqueue_scripts' ] );
@@ -154,8 +164,21 @@ class Social_Pug {
 		add_action( 'admin_init', [ $this, 'update_database' ] );
 		add_filter( 'body_class', [ $this, 'add_body_class' ] );
 
+		// Save This Verification settings update
+		add_action( 'admin_init', 'dpsp_save_this_verify', 10 );
+
+		// Exclude Hubbub from WP Rocket's Delay JavaScript
+		add_filter( 'rocket_delay_js_exclusions', [ $this, 'add_hubbub_wp_rocket_delay_js_exclusion' ] );
+
+		// Exclude Hubbub from Perfmatters Delay JavaScript
+		add_filter( 'perfmatters_delay_js_exclusions', [ $this, 'add_hubbub_perfmatters_delay_js_exclusion' ] );
+
 		// Set up Facebook Authorization
-		add_action( 'admin_init', 'dpsp_capture_authorize_facebook_access_token' );
+		//add_action( 'admin_init', 'dpsp_capture_authorize_facebook_access_token' );
+
+		// Set up OAuth Authorization capture
+		add_action( 'admin_init', 'dpsp_capture_oauth_access_token' );
+
 		// Add a class to the admin body to tell plugin pages apart
 		add_filter( 'admin_body_class', [ $this, 'admin_body_class' ] );
 
@@ -190,14 +213,16 @@ class Social_Pug {
 		dpsp_register_admin_widgets();
 		dpsp_register_admin_debugger();
 		dpsp_register_admin_settings();
+		dpsp_register_admin_dashboard();
 		dpsp_register_admin_toolkit();
 
-		// Version-specific feature registration.
-		if ( class_exists( '\Mediavine\Grow\Shortcodes' ) && ! self::is_free() ) {
+		if ( file_exists( DPSP_PLUGIN_DIR . '/inc/tools/share-pop-up/class-pop-up.php' ) && ! self::is_free() ) {
 			$this->register_pro_features();
 		} else {
 			$this->register_free_features();
 		}
+
+		add_action( 'wp_head', [ $this, 'add_hubbub_meta_tag' ] );
 
 		// This must happen after register_free_features() otherwise pro notices will show up on free
 		$this->admin_notices = \Mediavine\Grow\Admin_Notices::get_instance();
@@ -215,10 +240,14 @@ class Social_Pug {
 
 		$this->setup_pro_tools();
 
-		add_action( 'admin_init', 'Mediavine\Grow\Intercom::get_instance' );
+		// If Pro, check if license is valid before allowing plugin update
+		add_filter('upgrader_pre_install', [ $this, 'pre_upgrade_check_license' ], 10, 2);
 
 		// Register Gutenberg editor assets
 		add_action( 'enqueue_block_editor_assets', [ $this, 'init_gutenberg_scripts' ] );
+
+		// Register Block editor assets for IFrame / WP 6.7
+		add_action( 'enqueue_block_assets', [ $this, 'init_block_assets' ] );
 
 		dpsp_register_follow_widget();
 		dpsp_register_import_export();
@@ -230,22 +259,41 @@ class Social_Pug {
 		dpsp_register_social_shares_recovery();
 		dpsp_register_utm_tracking();
 		dpsp_register_click_tweet();
-
+		
 		dpsp_register_images_pinterest();
 		dpsp_register_pop_up();
 		dpsp_register_sticky_bar();
+
+		// /** Required for "Save This" Editor Block */
+		add_action( 'init', 'dpsp_register_save_this_block' );
+
+		/* Save This tool (which is different from the Block) */
+		dpsp_register_email_save_this();
+		add_filter( 'the_content', 'dpsp_output_front_end_email_save_this', 10 );
+		add_filter( 'hubbub_save_this_the_content', 'dpsp_filter_the_content_email_save_this' );
+		add_filter( 'query_vars', 'dpsp_add_query_vars_email_save_this' );
+
 	}
 
 	/**
 	 * Register Free-only features.
 	 */
 	public function register_free_features() {
-		add_action( 'dpsp_enqueue_admin_scripts', 'dpsp_enqueue_admin_scripts_feedback' );
+		//add_action( 'dpsp_enqueue_admin_scripts', 'dpsp_enqueue_admin_scripts_feedback' );
 		//add_action( 'admin_footer', 'dpsp_output_feedback_form' );
 		//add_action( 'wp_ajax_dpsp_ajax_send_feedback', 'dpsp_ajax_send_feedback' );
 		add_action( 'dpsp_submenu_page_bottom', 'dpsp_add_submenu_page_sidebar' );
 		add_action( 'admin_menu', 'dpsp_register_extensions_subpage', 102 );
 		add_filter( 'mv_grow_is_free', '__return_true' );
+
+		$hubbub_activation_lite = new \Mediavine\Grow\ActivationLite;
+		if ( $hubbub_activation_lite->is_lite_registered() ) {
+			\Mediavine\Grow\Shortcodes::register_shortcodes();
+			dpsp_register_follow_widget();
+		}
+
+		// Unlock Features Modal
+		add_action( 'wp_ajax_dpsp_ajax_lite_save_and_activate_license', 'dpsp_ajax_lite_save_and_activate_license' );
 	}
 
 	/**
@@ -273,6 +321,7 @@ class Social_Pug {
 			new \Mediavine\Grow\Tools\Import_Export(),
 			new \Mediavine\Grow\Tools\Follow_Widget(),
 			new \Mediavine\Grow\Tools\Sticky_Bar(),
+			new \Mediavine\Grow\Tools\Email_Save_This(),
 		];
 		$tool_container->add( $tools );
 		foreach ( $tools as $tool ) {
@@ -290,11 +339,33 @@ class Social_Pug {
 			new \Mediavine\Grow\Tools\Inline_Content(),
 			new \Mediavine\Grow\Tools\Floating_Sidebar(),
 		];
+
+		$hubbub_activation_lite = new \Mediavine\Grow\ActivationLite;
+		if ( $hubbub_activation_lite->is_lite_registered() ) {
+			$tools[] = new \Mediavine\Grow\Tools\Follow_Widget();
+		}
+
 		$tool_container->add( $tools );
 		foreach ( $tools as $tool ) {
 			$this->settings_api->register_setting( $tool );
 		}
 		$this->tools = $tool_container;
+	}
+
+	/**
+	 * Add Hubbub to WP Rocket's Delay JavaScript Exclusion List
+	 */
+	public function add_hubbub_wp_rocket_delay_js_exclusion( $excluded = array() ) {
+		$excluded[] = 'social-pug';
+		return $excluded;
+	}
+
+	/**
+	 * Add Hubbub to Perfmatters Delay JavaScript Exclusion List
+	 */
+	public function add_hubbub_perfmatters_delay_js_exclusion( $excluded = array() ) {
+		$excluded[] = 'social-pug';
+		return $excluded;
 	}
 
 	public static function assets_url() {
@@ -330,9 +401,33 @@ class Social_Pug {
 	 */
 	public function add_main_menu_page() {
 
-		//add_menu_page( __( 'Hubbub (formerly Grow Social)', 'social-pug' ), __( 'Hubbub', 'social-pug' ), 'manage_options', 'dpsp-social-pug', '', 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI0LjAuMCwgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCAyMCAyMCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgMjAgMjA7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4KPHN0eWxlIHR5cGU9InRleHQvY3NzIj4KCS5zdDB7ZmlsbDojMjMxRjIwO30KPC9zdHlsZT4KPGc+Cgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMC4wOSw3LjE1Yy0wLjAzLDAuMTktMC42Niw0Ljc0LDEuODksNy4yOWMxLjcsMS43MSw0LjMsMi4wMSw1Ljg5LDIuMDFjMC4zNywwLDAuNjgtMC4wMiwwLjkyLTAuMDMKCQljLTAuNDctMC4xNS0xLjM1LTAuNDYtMi4zLTAuOTlDNS43MSwxNSw1LjAyLDE0LjUsNC40NSwxMy45NmMtMC43Mi0wLjY5LTEuMjYtMS40NS0xLjYtMi4yN0MyLjQ5LDEwLjgxLDIuMzQsOS44MiwyLjQsOC43NQoJCWMwLjA0LTAuNzksMC4yLTEuNjMsMC40OC0yLjVjLTAuMi0wLjAxLTAuMzktMC4wMS0wLjU3LTAuMDFjLTAuNzksMC0xLjMzLDAuMDctMS4zOSwwLjA4bC0wLjcyLDAuMUwwLjA5LDcuMTV6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNC42OSwzLjQzTDQuMzIsNC4wNUM0LjI4LDQuMTIsMy44Nyw0LjgyLDMuNDksNS44NGMwLjg3LDAuMDgsMS42NywwLjI1LDIuNCwwLjQ5CgkJQzYuMjMsNS42NSw2LjY4LDQuOTYsNy4yNCw0LjNDNi4yNiwzLjg0LDUuNDgsMy42Myw1LjQsMy42MUw0LjY5LDMuNDN6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMy4yNywxMS41MWMxLjEzLDIuNzUsNC4zNCw0LjA0LDUuNTQsNC40M2MtMC4xMi0wLjEtMC4yOC0wLjI0LTAuNDYtMC40Yy0wLjEzLTAuMTItMC4yOC0wLjI3LTAuNDMtMC40MgoJCWMtMC4yNy0wLjI3LTAuNTYtMC41OS0wLjg1LTAuOTZjLTAuNTYtMC43LTEuMDEtMS40Mi0xLjMzLTIuMTRjLTAuNC0wLjkxLTAuNjEtMS44Mi0wLjYtMi43MWMwLTAuNywwLjEzLTEuNDIsMC4zOS0yLjEzCgkJYzAuMDMtMC4wNywwLjA1LTAuMTQsMC4wOC0wLjIxQzUuNjQsNi44OSw1LjY3LDYuODIsNS43LDYuNzVDNS4wNSw2LjU0LDQuNCw2LjQxLDMuNzksNi4zM0MzLjcyLDYuMzIsMy42NCw2LjMxLDMuNTcsNi4zMQoJCUMzLjQ5LDYuMywzLjQyLDYuMjksMy4zNCw2LjI4QzMuMzIsNi4zNiwzLjMsNi40MywzLjI3LDYuNUMzLjI1LDYuNTcsMy4yMyw2LjY1LDMuMjEsNi43MkMyLjgxLDguMTMsMi42MSw5Ljg5LDMuMjcsMTEuNTF6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTAuNTksMi44MmwtMC41OC0wLjQ0TDkuNDIsMi44MkM5LjM2LDIuODcsOC43MiwzLjM1LDcuOTgsNC4xNUM4Ljc0LDQuNTYsOS40Miw1LjAyLDEwLDUuNTMKCQljMC41OC0wLjUxLDEuMjYtMC45NiwyLjAzLTEuMzZDMTEuMjksMy4zNiwxMC42NSwyLjg3LDEwLjU5LDIuODJ6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNNi41Myw2LjU5QzYuNiw2LjYyLDYuNjcsNi42NSw2Ljc0LDYuNjhDNy4zMiw2Ljk2LDcuODQsNy4zLDguMjksNy43MWMwLjI2LTAuNTQsMC42MS0xLjA2LDEuMDUtMS41NAoJCUM5LjM5LDYuMTEsOS40NSw2LjA1LDkuNSw2QzkuNTUsNS45NCw5LjYsNS44OSw5LjY2LDUuODRDOS4xNSw1LjM5LDguNiw1LjAyLDguMDcsNC43MkM4LDQuNjgsNy45Myw0LjY1LDcuODcsNC42MQoJCUM3LjgsNC41Nyw3LjczLDQuNTQsNy42Niw0LjVjLTAuMDUsMC4wNi0wLjEsMC4xMi0wLjE1LDAuMTdDNy40Nyw0Ljc0LDcuNDIsNC44LDcuMzgsNC44NkM3LDUuMzQsNi42Miw1Ljg5LDYuMzIsNi41CgkJQzYuMzksNi41Myw2LjQ2LDYuNTUsNi41Myw2LjU5eiIvPgoJPHBhdGggY2xhc3M9InN0MCIgZD0iTTYuMDQsNy4xMkM2LjAxLDcuMTksNS45OSw3LjI2LDUuOTYsNy4zM2MwLDAsMCwwLDAsMEM1Ljc0LDcuOTUsNS42LDguNjIsNS42LDkuMzEKCQljLTAuMDEsMi45NiwyLjQ0LDUuMzYsMy40MSw2LjJjLTAuMDctMC4xNS0wLjE3LTAuMzMtMC4yNy0wLjU1Yy0wLjA4LTAuMTctMC4xNi0wLjM1LTAuMjQtMC41NmMtMC4xMi0wLjMxLTAuMjUtMC42Ni0wLjM2LTEuMDQKCQljLTAuMjUtMC44MS0wLjQtMS42MS0wLjQ0LTIuMzZjLTAuMDUtMC44NSwwLjAzLTEuNjQsMC4yNC0yLjM3YzAuMDItMC4wOCwwLjA1LTAuMTcsMC4wOC0wLjI1YzAsMCwwLTAuMDEsMC0wLjAxCgkJQzguMDQsOC4zLDguMDcsOC4yMiw4LjEsOC4xNWMtMC40Ny0wLjQ1LTEtMC43OS0xLjU2LTEuMDZjMCwwLDAsMCwwLDBDNi40Nyw3LjA2LDYuNDEsNy4wMyw2LjM0LDdjMCwwLDAsMCwwLDAKCQlDNi4yNyw2Ljk3LDYuMiw2Ljk0LDYuMTMsNi45MUM2LjEsNi45OCw2LjA3LDcuMDUsNi4wNCw3LjEyQzYuMDQsNy4xMiw2LjA0LDcuMTIsNi4wNCw3LjEyeiIvPgoJPHBhdGggY2xhc3M9InN0MCIgZD0iTTE1LjMxLDMuNDVMMTQuNiwzLjYzYy0wLjA4LDAuMDItMC44NSwwLjIyLTEuODQsMC42OGMwLjU1LDAuNjYsMC45OSwxLjMzLDEuMzMsMi4wMQoJCWMwLjE3LTAuMDYsMC4zNC0wLjExLDAuNTEtMC4xNmMwLjU5LTAuMTYsMS4yMi0wLjI3LDEuODgtMC4zM2MtMC4zNy0xLjAxLTAuNzYtMS42OS0wLjgtMS43NkwxNS4zMSwzLjQ1eiIvPgoJPHBhdGggY2xhc3M9InN0MCIgZD0iTTEzLjQ1LDYuNTdjMC4wNy0wLjAzLDAuMTQtMC4wNiwwLjIxLTAuMDljLTAuMy0wLjYtMC42Ni0xLjE0LTEuMDMtMS42MWMtMC4wNS0wLjA2LTAuMDktMC4xMi0wLjE0LTAuMTgKCQljLTAuMDUtMC4wNi0wLjEtMC4xMi0wLjE1LTAuMThjLTAuMDcsMC4wMy0wLjEzLDAuMDctMC4yLDAuMTFjLTAuMDcsMC4wNC0wLjEzLDAuMDctMC4yLDAuMTFjLTAuNTMsMC4zLTEuMDksMC42Ny0xLjYxLDEuMTEKCQljMC4wNSwwLjA1LDAuMTEsMC4xMSwwLjE2LDAuMTZjMC4wNSwwLjA2LDAuMSwwLjExLDAuMTUsMC4xN2MwLjQyLDAuNDcsMC43NywwLjk4LDEuMDMsMS41MWMwLjQ1LTAuNCwwLjk4LTAuNzQsMS41Ny0xLjAyCgkJQzEzLjMxLDYuNjMsMTMuMzgsNi42LDEzLjQ1LDYuNTd6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTAuMzEsNi40OEMxMC4zMSw2LjQ4LDEwLjMxLDYuNDgsMTAuMzEsNi40OGMtMC4wNS0wLjA2LTAuMS0wLjExLTAuMTYtMC4xN2MwLDAsMCwwLDAsMAoJCUMxMC4xLDYuMjUsMTAuMDUsNi4yLDkuOTksNi4xNUM5Ljk0LDYuMiw5Ljg5LDYuMjUsOS44Myw2LjMxYzAsMCwwLDAsMCwwYy0wLjA1LDAuMDUtMC4xLDAuMTEtMC4xNiwwLjE3YzAsMCwwLDAsMCwwCgkJQzkuMjYsNi45Myw4LjksNy40NSw4LjY0LDguMDRDOC42Myw4LjA2LDguNjIsOC4wOCw4LjYxLDguMDljMC4wNywwLjAzLDAuMTMsMC4wNywwLjE4LDAuMTNsMCwwYzAsMCwwLDAsMCwwCgkJYzAsMCwwLjAxLDAuMDEsMC4wMSwwLjAxYzAuMDYsMC4wNiwwLjExLDAuMTMsMC4xNiwwLjJjMC40LDAuNTEsMC43MywxLjA5LDAuOTksMS43NWMwLjI3LTAuNjcsMC42MS0xLjI3LDEuMDMtMS43OQoJCWMwLjA1LTAuMDcsMC4xMS0wLjEzLDAuMTctMC4yYzAuMDYtMC4wNiwwLjExLTAuMTIsMC4xNy0wLjE4QzExLjA2LDcuNDMsMTAuNzEsNi45MiwxMC4zMSw2LjQ4eiIvPgoJPHBhdGggY2xhc3M9InN0MCIgZD0iTTguNzMsOC44N0M4LjcsOC44Miw4LjY2LDguNzgsOC42Miw4LjczQzguNjEsOC43Miw4LjYsOC43LDguNiw4LjY5QzguNTUsOC42Myw4LjUsOC41OCw4LjQ1LDguNTIKCQlDOC40Myw4LjU5LDguNCw4LjY2LDguMzgsOC43M2MwLDAuMDEtMC4wMSwwLjAzLTAuMDEsMC4wNEM4LjM1LDguODQsOC4zNCw4LjksOC4zMiw4Ljk2QzguMzEsOC45OSw4LjMxLDkuMDIsOC4zLDkuMDUKCQljLTAuNTcsMi40NCwwLjQ5LDUsMS4wMiw2LjA3Yy0wLjAxLTAuMTctMC4wMy0wLjM4LTAuMDMtMC42MWMtMC4wMS0wLjE5LTAuMDEtMC4zOSwwLTAuNjFjMC4wMS0wLjM0LDAuMDItMC43MiwwLjA3LTEuMTIKCQljMC4wNC0wLjM0LDAuMDgtMC42NywwLjE1LTAuOThjMC4wMy0wLjE3LDAuMDctMC4zNCwwLjExLTAuNTFjMC4wNC0wLjE0LDAuMDctMC4yOCwwLjExLTAuNDJjLTAuMjEtMC42Ni0wLjUxLTEuMzItMC45My0xLjkxCgkJQzguNzcsOC45Myw4Ljc1LDguOSw4LjczLDguODd6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QwIiBkPSJNMTcuMDksNi4yNmMtMC4wNywwLTAuMTUsMC4wMS0wLjIzLDAuMDFjLTAuMDgsMC0wLjE1LDAuMDEtMC4yMywwLjAyYy0wLjcyLDAuMDYtMS41NCwwLjE5LTIuMzUsMC40NgoJCWMtMC4wNywwLjAyLTAuMTQsMC4wNS0wLjIyLDAuMDdjLTAuMDcsMC4wMy0wLjE0LDAuMDUtMC4yMSwwLjA4Yy0wLjA3LDAuMDMtMC4xNCwwLjA2LTAuMjEsMC4wOWMtMC4wNywwLjAzLTAuMTQsMC4wNi0wLjIxLDAuMDkKCQljLTAuNTYsMC4yNi0xLjEsMC42LTEuNTcsMS4wNGMtMC4wNSwwLjA1LTAuMTEsMC4xLTAuMTYsMC4xNWMtMC4wMSwwLjAxLTAuMDEsMC4wMS0wLjAyLDAuMDJjLTAuMDYsMC4wNi0wLjEyLDAuMTItMC4xOCwwLjE5CgkJYy0wLjA2LDAuMDctMC4xMSwwLjEzLTAuMTcsMC4yYy0wLjA1LDAuMDYtMC4xLDAuMTMtMC4xNSwwLjE5Yy0wLjQ2LDAuNjItMC43NywxLjMtMC45OSwyYy0wLjA0LDAuMTQtMC4wOCwwLjI4LTAuMTIsMC40MgoJCWMtMC4wMywwLjEyLTAuMDYsMC4yMy0wLjA4LDAuMzVjLTAuMDEsMC4wNS0wLjAyLDAuMTEtMC4wMywwLjE2Yy0wLjAxLDAuMDMtMC4wMSwwLjA1LTAuMDIsMC4wOGMtMC4wMywwLjEzLTAuMDUsMC4yNi0wLjA3LDAuNAoJCWMtMC4wMSwwLjA4LTAuMDIsMC4xNi0wLjAzLDAuMjRDOS43LDEzLjUzLDkuNzMsMTQuNDQsOS43NywxNWMwLjAyLDAuMzIsMC4wNSwwLjUzLDAuMDYsMC41OGMwLDAsMCwwLDAsMGMwLDAsMCwwLDAsMC4wMQoJCWwwLjAyLDAuMTdsMC4wMiwwLjE0bDAuMDEsMC4xbDAuMDMsMC4xOGwwLjAxLDAuMDRsMCwwLjAybDAsMC4wMmwwLjAxLDAuMDVsMC4xMiwwLjAybDAuMSwwLjAxbDAuMDEsMGwwLjAyLDBsMC4wMSwwbDAuMTgsMC4wMwoJCWwwLjAxLDBsMC4wMSwwbDAuMDIsMGwwLDBsMC4yNCwwLjAzYzAuMDYsMC4wMSwwLjU5LDAuMDgsMS4zNiwwLjA4YzEuNTksMCw0LjIzLTAuMyw1Ljk0LTIuMDNjMi41NS0yLjU3LDEuOS03LjEzLDEuODgtNy4zMgoJCWwtMC4xMS0wLjcybC0wLjczLTAuMWMtMC4wNi0wLjAxLTAuNTktMC4wOC0xLjM2LTAuMDhDMTcuNDcsNi4yNCwxNy4yOSw2LjI1LDE3LjA5LDYuMjZ6IE0xNi41NywxMy4xCgkJYy0xLjIyLDEuMjQtMy4yNywxLjQ1LTQuNTQsMS40NWMtMC4xMiwwLTAuMjQsMC0wLjM0LTAuMDFjLTAuMDYtMS4zNiwwLjE0LTMuNjIsMS40LTQuODljMS4yMi0xLjI0LDMuMjctMS40NSw0LjU0LTEuNDUKCQljMC4xMiwwLDAuMjMsMCwwLjM0LDAuMDFDMTguMDIsOS40MSwxNy45MSwxMS43NCwxNi41NywxMy4xeiIvPgo8L2c+Cjwvc3ZnPgo=' );
-		add_menu_page( __( 'Hubbub (formerly Grow Social)', 'social-pug' ), __( 'Hubbub (Grow)', 'social-pug' ), 'manage_options', 'dpsp-social-pug', '', plugins_url() . '/social-pug/assets/dist/hubbub-icon-admin-menu.' . MV_GROW_VERSION . '.svg' );
+		add_menu_page( __( 'Hubbub', 'social-pug' ),
+						__( 'Hubbub', 'social-pug' ),
+						'manage_options',
+						'dpsp-social-pug',
+						'',
+						'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz48c3ZnIGlkPSdMYXllcl8xJyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PGRlZnM+PHN0eWxlPi5jbHMtMSwuY2xzLTJ7c3Ryb2tlLXdpZHRoOjBweDt9LmNscy0ye2ZpbGw6I2E0YWFhZjt9PC9zdHlsZT48L2RlZnM+PHBhdGggY2xhc3M9J2Nscy0yJyBkPSdtMzAuNzUsMjkuMjRsLTYuMDctNS45OS0xOC4zNS0uMDVMMS4yNSw4LjIyLDMwLjc1LDIuNzZ2MjEuNWgtMS40MlY0LjQ5djE3LjI3aDEuNDJ2Ny40OFonLz48cGF0aCBjbGFzcz0nY2xzLTEnIGQ9J20xMy4zLDE5LjI2di05LjExaDIuMDd2My40MmgzLjc2di0zLjQyaDIuMDh2OS4xMWgtMi4wOHYtMy44NWgtMy43NnYzLjg1aC0yLjA3WicvPjwvc3ZnPg=='
+					);
 
+	}
+
+	/**
+	 * Pro only: Adds a badge to the Hubbub menu if the user has notices that require attention
+	 * 
+	 */
+	public function add_hubbub_admin_menu_item_badge() {
+		if ( \Social_Pug::is_free() || wp_doing_ajax() ) return;
+		
+		$numberOfNotices = \Mediavine\Grow\Admin_Notices::dpsp_count_hubbub_admin_notices();
+		if ( $numberOfNotices == 0 ) return;
+		
+		global $menu;
+	
+    	foreach( $menu as $key => $value ) :
+        	if( 'dpsp-social-pug' == $value[2] ) :
+            	$menu[$key][0] .= ' <span class="update-plugins"><span class="plugin-count count-' . $numberOfNotices . '">' . $numberOfNotices . '</span></span>';
+			endif;
+		endforeach;
 	}
 
 	/**
@@ -340,9 +435,28 @@ class Social_Pug {
 	 *
 	 */
 	public function remove_main_menu_page() {
-
 		remove_submenu_page( 'dpsp-social-pug', 'dpsp-social-pug' );
+	}
 
+	/**
+	 * Send the main menu page's own URL to the first Hubbub page.
+	 *
+	 * The top-level page has no screen of its own, so admin.php?page=dpsp-social-pug
+	 * stopped with "Cannot load dpsp-social-pug." WordPress's admin command list
+	 * offers that URL as "Hubbub".
+	 */
+	public function redirect_main_menu_page() {
+		global $plugin_page, $submenu;
+
+		if ( 'dpsp-social-pug' !== $plugin_page || wp_doing_ajax() ) {
+			return;
+		}
+
+		$first = ! empty( $submenu['dpsp-social-pug'] ) ? reset( $submenu['dpsp-social-pug'] ) : null;
+		$slug  = ( is_array( $first ) && ! empty( $first[2] ) ) ? $first[2] : 'dpsp-toolkit';
+
+		wp_safe_redirect( admin_url( 'admin.php?page=' . rawurlencode( $slug ) ) );
+		exit;
 	}
 
 	/**
@@ -360,7 +474,7 @@ class Social_Pug {
 
 			wp_register_script(
 				'dpsp-touch-punch-js',
-				DPSP_PLUGIN_DIR_URL . 'assets/dist/jquery.ui.touch-punch.min.' . MV_GROW_VERSION . '.js',
+				DPSP_PLUGIN_DIR_URL . 'assets/dist/jquery.ui.touch-punch.min.js',
 				[
 					'jquery-ui-sortable',
 					'jquery',
@@ -371,23 +485,35 @@ class Social_Pug {
 			wp_enqueue_style( 'wp-color-picker' );
 		}
 
-		wp_register_style( 'dpsp-dashboard-style-pro', DPSP_PLUGIN_DIR_URL . 'assets/dist/style-dashboard-pro.' . self::$VERSION . '.css', [], self::$VERSION );
+		wp_register_style( 'dpsp-dashboard-style-pro', DPSP_PLUGIN_DIR_URL . 'assets/dist/style-dashboard-pro.css', [], self::$VERSION );
 		wp_enqueue_style( 'dpsp-dashboard-style-pro' );
 
 		wp_register_script(
 			'dpsp-dashboard-js-pro',
-			DPSP_PLUGIN_DIR_URL . 'assets/dist/dashboard-pro.' . self::$VERSION . '.js',
+			DPSP_PLUGIN_DIR_URL . 'assets/dist/dashboard-pro.js',
 			[
 				'jquery-ui-sortable',
 				'jquery',
 			],
 			self::$VERSION
 		);
+		wp_localize_script(
+			'dpsp-dashboard-js-pro',
+			'dpsp_ajax',
+			array(
+				'ajax_url' 					=> admin_url( 'admin-ajax.php' ),
+				'hubbub_save_this_verify'   => wp_create_nonce('hubbub_save_this_verify'),
+				'hubbub_dashboard_quick_edit' => wp_create_nonce('hubbub_dashboard_quick_edit'),
+				'hubbub_dashboard_quick_edit_save' => wp_create_nonce('hubbub_dashboard_quick_edit_save'),
+			)
+		);
 		wp_enqueue_script( 'dpsp-dashboard-js-pro' );
 
-		wp_register_style( 'dpsp-frontend-style-pro', DPSP_PLUGIN_DIR_URL . 'assets/dist/style-frontend-pro.' . self::$VERSION . '.css', [], self::$VERSION );
+		wp_register_style( 'dpsp-frontend-style-pro', DPSP_PLUGIN_DIR_URL . 'assets/dist/style-frontend-pro.css', [], self::$VERSION );
 		wp_enqueue_style( 'dpsp-frontend-style-pro' );
-
+		
+		wp_enqueue_media();
+		
 	}
 
 	/**
@@ -402,7 +528,7 @@ class Social_Pug {
 			return false;
 		}
 		$IS_DEVELOPMENT = apply_filters( 'mv_grow_dev_mode', false );
-		$script_url     = $IS_DEVELOPMENT ? DPSP_PLUGIN_DIR_URL . 'assets/dist/dev-entry.js' : DPSP_PLUGIN_DIR_URL . 'assets/dist/block-editor.' . self::$VERSION . '.js';
+		$script_url     = $IS_DEVELOPMENT ? DPSP_PLUGIN_DIR_URL . 'assets/dist/dev-entry.js' : DPSP_PLUGIN_DIR_URL . 'assets/dist/block-editor.js';
 		wp_enqueue_script(
 			'dpsp-block-editor',
 			$script_url,
@@ -418,6 +544,19 @@ class Social_Pug {
 			self::$VERSION
 		);
 
+	}
+
+	/**
+	 * Enqueue scripts that are specific to the Block Editor's new IFrame (WP 6.7+)
+	 */
+	public function init_block_assets() {
+		if ( is_admin() ) { // just in case
+			wp_register_style( 'dpsp-dashboard-style-pro', DPSP_PLUGIN_DIR_URL . 'assets/dist/style-dashboard-pro.css', [], self::$VERSION );
+			wp_enqueue_style( 'dpsp-dashboard-style-pro' );
+
+			wp_register_style( 'dpsp-frontend-style-pro', DPSP_PLUGIN_DIR_URL . 'assets/dist/style-frontend-pro.css', [], self::$VERSION );
+			wp_enqueue_style( 'dpsp-frontend-style-pro' );
+		}
 	}
 
 	/**
@@ -487,8 +626,19 @@ class Social_Pug {
 			return $classes;
 		}
 
-		return $classes . ' dpsp-pagestyles';
+		if ( $this->is_free() ) : 
+			return $classes . ' dpsp-pagestyles hubbub-lite';
+		else :
+			return $classes . ' dpsp-pagestyles hubbub-pro';
+		endif;
 
+	}
+
+	/**
+	 * Adds meta tag to HEAD containing Hubbub Pro/Lite version information
+	 */
+	public function add_hubbub_meta_tag() {
+		echo '<meta name="hubbub-info" description="' . self::get_branding_name() . ' ' . DPSP_VERSION . '">';
 	}
 
 	/**
@@ -497,10 +647,63 @@ class Social_Pug {
 	 */
 	public function add_plugin_action_links( $links ) {
 
-		$links[] = '<a href="' . esc_url( get_admin_url( null, 'admin.php?page=dpsp-toolkit' ) ) . '">' . __( 'Settings', 'social-pug' ) . '</a>';
+		$all_links = array(
+			'<a href="' . esc_url( get_admin_url( null, 'admin.php?page=dpsp-toolkit' ) ) . '">' . __( 'Settings', 'social-pug' ) . '</a>',
+			'<a target="_blank" href="https://morehubbub.com/docs/" title="Read Support Docs">' . __( 'Docs', 'social-pug' ) . '</a>',
+			'<a target="_blank" href="https://morehubbub.com/docs/upgrading-your-hubbub-pro-license/" title="Upgrade your license">' . __( 'Upgrade', 'social-pug' ) . '</a>'
+		);
 
-		return $links;
+		if ( isset( $links['deactivate'] ) ) {
+			$all_links[] = $links['deactivate'];
+		}
 
+		return $all_links;
+
+	}
+
+	/**
+	 * 
+	 * If license is empty, invalid, or expired, do not allow plugin update
+	 * 
+	 * @return boolean or WP_Error
+	 * 
+	 * See docs: https://developer.wordpress.org/reference/hooks/upgrader_pre_install/
+	 */
+	public function pre_upgrade_check_license( $return, $plugin ) {
+		if ( is_wp_error( $return ) ) :
+			return $return;
+		endif;
+		
+		if ( isset( $plugin['plugin'] ) && $plugin['plugin'] == 'social-pug/index.php' ) :
+
+			$license_key 		= get_option( 'mv_grow_license' );
+
+			if ( empty( $license_key) ) return new WP_Error( 'hubbub-pro-license-empty', __('A valid Hubbub Pro license key is required to update the plugin. Please add your license key in <a href="' . admin_url( 'admin.php?page=dpsp-settings' ) . '">Hubbub > Settings</a> and try again.') );
+
+			$license_status      = get_option( 'mv_grow_license_status' );
+			$license_status_date = get_option( 'mv_grow_license_status_date' );
+
+			if ( ! $license_status || empty( $license_status ) ) return new WP_Error( 'hubbub-pro-expired', __('The status of your Hubbub Pro license key is unknown. Please update your license key in <a href="' . admin_url( 'admin.php?page=dpsp-settings' ) . '">Hubbub > Settings</a> and try again.') );
+			
+			switch ( $license_status ) {
+				case 'disabled':
+					return new WP_Error( 'hubbub-pro-license-disabled', __('The license key for Hubbub Pro disabled. Please <a href="' . admin_url( 'admin.php?page=dpsp-settings' ) . '">reinstate your license</a> and try updating the plugin again.') );
+					break;
+				case 'expired':
+					return new WP_Error( 'hubbub-pro-license-expired', __('The license key for Hubbub Pro has expired. Please <a href="' . admin_url( 'admin.php?page=dpsp-settings' ) . '">renew your license</a> and try updating the plugin again.') );
+					break;
+				case 'valid':
+					return $return; // Allow the plugin update to proceed
+					break;
+				case 'invalid':
+					return new WP_Error( 'hubbub-pro-license-invalid', __('The license key for Hubbub Pro is invalid. Please <a href="' . admin_url( 'admin.php?page=dpsp-settings' ) . '">update the license key</a> and try updating the plugin again.') );
+					break;
+				default: // Allow the plugin update to proceed
+					return $return;
+			}
+		endif;
+
+		return $return;
 	}
 
 	/**
@@ -525,6 +728,69 @@ class Social_Pug {
 	 */
 	public function is_pro() : bool {
 		return ! self::is_free();
+	}
+
+	/**
+	 * Are plus-level features available?
+	 *
+	 * @return bool
+	 */
+	public static function is_pro_plus() : bool {
+
+		if ( self::is_free() ) {
+			return false;
+		}
+
+		$hubbub_activation 	= new \Mediavine\Grow\Activation;
+		$license_tier 		= $hubbub_activation->get_license_tier();
+
+		if ( ! empty( $license_tier ) && $license_tier != 'pro' && $license_tier != 'priority' ) { 
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Are plus-level or above features available?
+	 *
+	 * @return bool
+	 */
+	public static function is_pro_plus_or_above() : bool {
+
+		if ( self::is_free() ) {
+			return false;
+		}
+
+		$hubbub_activation 	= new \Mediavine\Grow\Activation;
+		$license_tier 		= $hubbub_activation->get_license_tier();
+
+		if ( ! empty( $license_tier ) && $license_tier != 'pro' ) { 
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Are priority-level features available?
+	 *
+	 * @return bool
+	 */
+	public static function is_priority() : bool {
+
+		if ( self::is_free() ) {
+			return false;
+		}
+
+		$hubbub_activation 	= new \Mediavine\Grow\Activation;
+		$license_tier 		= $hubbub_activation->get_license_tier();
+
+		if ( ! empty( $license_tier ) && $license_tier != 'pro' && $license_tier != 'pro+' ) { 
+			return true;
+		}
+
+		return false;
 	}
 
 	/**

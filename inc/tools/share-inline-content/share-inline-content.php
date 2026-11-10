@@ -11,7 +11,7 @@ function dpsp_tool_share_inline_content( $tools = [] ) {
 		'name'               => __( 'Inline Content', 'social-pug' ),
 		'type'               => 'share_tool',
 		'activation_setting' => 'dpsp_location_content[active]',
-		'img'                => 'assets/dist/tool-content.' . DPSP_VERSION . '.png',
+		'img'                => 'assets/dist/tool-content.png?' . DPSP_VERSION,
 		'admin_page'         => 'admin.php?page=dpsp-content',
 	];
 

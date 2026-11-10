@@ -25,7 +25,7 @@ class Status_Schema {
 					'type'        => 'boolean',
 				],
 				'version' => [
-					'description' => esc_html__( 'Current Grow Social version', 'mediavine' ),
+					'description' => esc_html__( 'Current Hubbub version', 'mediavine' ),
 					'pattern'     => '^[\\d]+\\.[\\d]+\\.[\\d]$',
 					'type'        => [ 'null', 'string' ],
 				],
